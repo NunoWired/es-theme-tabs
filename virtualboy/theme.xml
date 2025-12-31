@@ -13,7 +13,7 @@
 			<maxSize>0.96 3</maxSize>
 			<delay>2</delay>
 			<effect>none</effect>
-			<zIndex>11</zIndex>
+			<zIndex>2</zIndex>
 		</video>
   </view>
 

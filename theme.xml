@@ -2441,7 +2441,6 @@ GitHub:      	https://github.com/20GotoTen/es-theme-retrofix-mini
 		<include name="Unique (default)"/>
 		<include name="Red Buttons"/>
 		<include name="Blue Buttons"/>
-		<include name="Buttons"/>
 		<include name="Cyan Buttons"/>
 		<include name="Green Buttons"/>
 		<include name="Yellow Buttons"/>
@@ -2450,7 +2449,7 @@ GitHub:      	https://github.com/20GotoTen/es-theme-retrofix-mini
 		<include name="Snes"/>
 		<include name="Neo Geo"/>
 		<include name="Neo Geo Pocket Color"/>
-		<include name="Mega Drive / 32x / CD"/>
+		<include name="Mega Drive / 32x / Mega CD"/>
 		<include name="Atari 800 / 2600 / 5200"/>
 		<include name="Atari 7800"/>
 		<include name="Atari Jaguar"/>

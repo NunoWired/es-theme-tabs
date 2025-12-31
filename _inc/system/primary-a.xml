@@ -23,7 +23,7 @@
 			<path ifSubset="buttonSet:Mega Drive / 32x / Mega CD">./../../megadrive/_inc/a-button.png</path>
 			<path ifSubset="buttonSet:Atari 800 / 2600 / 5200">./../../atari2600/_inc/a-button.png</path>
 			<path ifSubset="buttonSet:Atari 7800">./../../atari7800/_inc/a-button.png</path>
-			<path ifSubset="buttonSet:Atari Jaguar">./../../jaguar/_inc/a-button.png</path>
+			<path ifSubset="buttonSet:Atari Jaguar">./../../atarijaguar/_inc/a-button.png</path>
 			<path ifSubset="buttonSet:NES">./../../nes/_inc/a-button.png</path>
 			<path ifSubset="buttonSet:PC Engine / PC Engine CD">./../../pcengine/_inc/a-button.png</path>
 			<path ifSubset="buttonSet:Super Grafx">./../../supergrafx/_inc/a-button.png</path>
@@ -31,15 +31,12 @@
 			<path ifSubset="buttonSet:GameBoy Advance">./../../gba/_inc/a-button.png</path>
 			<path ifSubset="buttonSet:Nintendo 64">./../../n64/_inc/a-button.png</path>
 			<path ifSubset="buttonSet:3DO">./../../3do/_inc/a-button.png</path>
-			<path ifSubset="buttonSet:Odyssey 2 / Videopac">./../../o2em/_inc/a-button.png</path>
+			<path ifSubset="buttonSet:Odyssey 2 / Videopac">./../../videopacplus/_inc/a-button.png</path>
 			<path ifSubset="buttonSet:Dreamcast">./../../dreamcast/_inc/a-button.png</path>
 			<path ifSubset="buttonSet:Wii">./../../wii/_inc/a-button.png</path>
-
-
-			<path ifSubset="buttonSet:Gamecube">./../../gamecube/_inc/a-button.png</path>
+			<path ifSubset="buttonSet:Gamecube">./../../gc/_inc/a-button.png</path>
 			<path ifSubset="buttonSet:MSX">./../../msx/_inc/a-button.png</path>
 			<path ifSubset="buttonSet:Vectrex">./../../vectrex/_inc/a-button.png</path>
-
 			<path ifSubset="artworkregion:US">./../../${system.theme}/_inc/a-button-us.png</path>
 			<zIndex>100</zIndex>
 		</image>
