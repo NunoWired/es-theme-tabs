@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	Modo Claro (opcao "Cores do tema" nas configuracoes do tema).
+	So entra quando "Claro" esta selecionado; o padrao continua escuro.
+	A faixa lateral com os logos dos sistemas continua escura de proposito:
+	quase todos os logos tem partes brancas, feitos para fundo escuro.
+-->
+<theme>
+
+	<!-- Menus do EmulationStation.
+	     selectedColor e a cor do texto da linha selecionada: o tema escuro nao
+	     define, e o padrao do Batocera e branco, que some no fundo claro.
+	     Os icones dos menus (setas, chaves liga/desliga, checkbox) seguem as
+	     cores do texto, entao tambem ficam escuros. -->
+	<view name="menu">
+		<menuBackground name="menubg">
+			<color>f2f2f2ff</color>
+		</menuBackground>
+		<menuText name="menutitle">
+			<color>111111ff</color>
+		</menuText>
+		<menuText name="menufooter">
+			<color>555555ff</color>
+		</menuText>
+		<menuText name="menutext">
+			<color>2a2a2aff</color>
+			<selectedColor>000000ff</selectedColor>
+			<separatorColor>00000000</separatorColor>
+			<selectorColor>c4c4c4ff</selectorColor>
+			<selectorColorEnd>c4c4c4ff</selectorColorEnd>
+		</menuText>
+		<menuTextSmall name="menutextsmall">
+			<color>4a4a4aff</color>
+		</menuTextSmall>
+		<menuGroup name="menugroup">
+			<color>111111ff</color>
+			<separatorColor>00000000</separatorColor>
+			<backgroundColor>00000000</backgroundColor>
+		</menuGroup>
+	</view>
+
+	<!-- Tela principal (sistemas) -->
+	<view name="system">
+		<image name="background" extra="true">
+			<path>./../assets/light/splashbg.png</path>
+			<path ifSubset="aspect-ratio:4-3">./../assets/light/4-3-ratio/splashbg.png</path>
+			<path ifSubset="aspect-ratio:16-9">./../assets/light/splashbg.png</path>
+		</image>
+
+		<!-- A arte de cada sistema fica igual ao tema escuro (mesmo degrade
+		     escuro e texto branco "X Games available"): um degrade claro por
+		     cima atrapalhava a leitura de alguns logos. -->
+
+		<helpsystem name="help">
+			<textColor>1e1e1e</textColor>
+		</helpsystem>
+	</view>
+
+	<!-- Tela de jogos (carrossel) -->
+	<view name="grid">
+		<image name="lightbackground" extra="true">
+			<path>./../assets/light/splashbg.png</path>
+			<path ifSubset="aspect-ratio:4-3">./../assets/light/4-3-ratio/splashbg.png</path>
+			<path ifSubset="aspect-ratio:16-9">./../assets/light/splashbg.png</path>
+			<pos>0 0</pos>
+			<origin>0 0</origin>
+			<size>1 1</size>
+			<linearSmooth>true</linearSmooth>
+			<zIndex>0</zIndex>
+		</image>
+
+		<!-- Placa escura atras do logo do sistema, para os logos com partes brancas -->
+		<image name="logoplate" extra="true">
+			<path>./../assets/light/logoplate.svg</path>
+			<origin>0.5 0.5</origin>
+			<pos>0.10 0.08</pos>
+			<pos ifSubset="aspect-ratio:4-3">0.145 0.08</pos>
+			<pos ifSubset="aspect-ratio:16-9">0.10 0.08</pos>
+			<size>0.15 0.13</size>
+			<size ifSubset="aspect-ratio:4-3">0.23 0.15</size>
+			<size ifSubset="aspect-ratio:16-9">0.15 0.13</size>
+			<color>1e1e1eff</color>
+			<linearSmooth>true</linearSmooth>
+			<zIndex>29</zIndex>
+		</image>
+
+		<!-- Jogos ao lado: clareados (meio transparentes) em vez de escurecidos -->
+		<gridtile name="default">
+			<imageColor>ffffff66</imageColor>
+		</gridtile>
+
+		<text name="md_name">
+			<color>1e1e1eff</color>
+		</text>
+
+		<!-- Relogio, wi-fi e bateria em cinza escuro: esconde o stackpanel branco
+		     do theme.xml e mostra uma copia completa com outro nome (o Batocera
+		     nao mescla os filhos de um stackpanel redefinido). -->
+		<stackpanel name="system-indicators" extra="true">
+			<visible>false</visible>
+		</stackpanel>
+
+		<stackpanel name="system-indicators-light" extra="true">
+			<size>0.97 0.045</size>
+			<separator>15</separator>
+			<fontSize>0.035</fontSize>
+			<pos>0 0.041666666666667</pos><!-- 0 20 -->
+			<orientation>horizontal</orientation>
+			<reverse>true</reverse>
+			<zIndex>50</zIndex>
+
+			<batteryIcon name="batteryicon">
+				<maxSize>1 1</maxSize>
+				<color>2a2a2a</color>
+				<linearSmooth>true</linearSmooth>
+				<full>./../system/battery-icon-100.svg</full>
+				<at75>./../system/battery-icon-75.svg</at75>
+				<at50>./../system/battery-icon-50.svg</at50>
+				<at25>./../system/battery-icon-25.svg</at25>
+				<empty>./../system/battery-icon-0.svg</empty>
+				<incharge>./../system/battery-icon-charging.svg</incharge>
+			</batteryIcon>
+
+			<batteryText name="batterytext">
+				<color>2a2a2a</color>
+				<fontSize>0.035</fontSize>
+				<fontPath>./../fonts/RedHatDisplay-Bold.ttf</fontPath>
+				<lineSpacing>1</lineSpacing>
+			</batteryText>
+
+			<networkIcon name="system-network-icon">
+				<maxSize>1 1</maxSize>
+				<color>2a2a2a</color>
+				<linearSmooth>true</linearSmooth>
+				<networkIcon>./../system/network-icon-on.svg</networkIcon>
+				<planemodeIcon>./../system/network-icon-off.svg</planemodeIcon>
+			</networkIcon>
+
+			<clock name="system-clock">
+				<color>2a2a2a</color>
+				<fontPath>./../fonts/RedHatDisplay-Bold.ttf</fontPath>
+				<fontSize>0.035</fontSize>
+				<lineSpacing>1</lineSpacing>
+			</clock>
+		</stackpanel>
+	</view>
+
+</theme>

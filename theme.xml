@@ -14,14 +14,15 @@ GitHub:      	https://github.com/20GotoTen/es-theme-retrofix-mini
 	<formatVersion>7</formatVersion>
 
 	<variables>
-		<subset.animations>Animations</subset.animations>
-		<subset.mainVideoDelay>Main menu video delay</subset.mainVideoDelay>
-		<subset.systemVideoDelay>System views video delay</subset.systemVideoDelay>
-		<subset.primaryButton>Primary button graphic</subset.primaryButton>
-		<subset.secondaryButton>Secondary button graphic</subset.secondaryButton>
-		<subset.artworkregion>System logos</subset.artworkregion>
+		<subset.animations>Animações</subset.animations>
+		<subset.mainVideoDelay>Atraso do vídeo na tela principal</subset.mainVideoDelay>
+		<subset.systemVideoDelay>Atraso do vídeo na tela de jogos</subset.systemVideoDelay>
+		<subset.primaryButton>Ícone do botão principal</subset.primaryButton>
+		<subset.secondaryButton>Ícone do botão secundário</subset.secondaryButton>
+		<subset.artworkregion>Logos dos sistemas</subset.artworkregion>
 		<subset.gameArtwork>Imagem do jogo</subset.gameArtwork>
-		<subset.buttonSet>Button Set</subset.buttonSet>
+		<subset.colorScheme>Cores do tema</subset.colorScheme>
+		<subset.buttonSet>Conjunto de botões</subset.buttonSet>
 		<theme.systemName>contains(lower({game:systemName}), 'sega cd') ? 'Mega-CD' : {game:systemName} ||
 			{game:systemName} == 'Mame' ? 'M.A.M.E.' : {game:systemName} || {game:systemName} == 'Super Nintendo Entertainment System' ? 'Super Nintendo' : {game:systemName}|| {game:systemName} == 'Nintendo Entertainment System' ? 'NES' : {game:systemName}</theme.systemName> <!-- thanks to Pajarorrojo the the help! -->
 
@@ -34,17 +35,17 @@ GitHub:      	https://github.com/20GotoTen/es-theme-retrofix-mini
 
 
 	<subset name="mainVideoDelay" displayName="${subset.mainVideoDelay}">
-		<include name="5 Seconds"/>
-		<include name="2 Seconds"/>
-		<include name="1 Second"/>
-		<include name="Video off"/>
+		<include name="5 Seconds" displayName="5 segundos"/>
+		<include name="2 Seconds" displayName="2 segundos"/>
+		<include name="1 Second" displayName="1 segundo"/>
+		<include name="Video off" displayName="Vídeo desligado"/>
 	</subset>
 
 	<subset name="systemVideoDelay" displayName="${subset.systemVideoDelay}">
-		<include name="5 Seconds"/>
-		<include name="2 Seconds"/>
-		<include name="1 Second"/>
-		<include name="Video off"/>
+		<include name="5 Seconds" displayName="5 segundos"/>
+		<include name="2 Seconds" displayName="2 segundos"/>
+		<include name="1 Second" displayName="1 segundo"/>
+		<include name="Video off" displayName="Vídeo desligado"/>
 	</subset>
 
 	<subset name="gameArtwork" displayName="${subset.gameArtwork}">
@@ -55,10 +56,10 @@ GitHub:      	https://github.com/20GotoTen/es-theme-retrofix-mini
 	</subset>
 
 	<subset name="artworkregion" displayName="${subset.artworkregion}">
-		<include name="MIX"/>
-		<include name="JP"/>
-		<include name="US"/>
-		<include name="EU"/>
+		<include name="MIX" displayName="Misto"/>
+		<include name="JP" displayName="Japão (JP)"/>
+		<include name="US" displayName="EUA (US)"/>
+		<include name="EU" displayName="Europa (EU)"/>
 	</subset>
 
 
@@ -70,8 +71,8 @@ GitHub:      	https://github.com/20GotoTen/es-theme-retrofix-mini
 		<include if="{screen.ratio} == '16/9'" name="16-9" displayName="16:9 (${theme.detected})" />
 	</subset>
 	<subset name="aspect-ratio" displayName="${theme.aspect-ratio}">
-		<include name="16-9" displayName="16:9 widescreen" />
-		<include name="4-3" displayName="4:3 standard" />
+		<include name="16-9" displayName="16:9 (tela larga)" />
+		<include name="4-3" displayName="4:3 (padrão)" />
 	</subset>
 
 
@@ -233,11 +234,17 @@ GitHub:      	https://github.com/20GotoTen/es-theme-retrofix-mini
 
 	<!-- ----------------- System view properties ------------ -->
 
+	<!-- Relogio, wi-fi e bateria no canto superior direito, na tela principal
+	     (system) e na tela de jogos (grid).
+	     Cada tela tem a definicao completa: o Batocera nao mescla filhos de um
+	     stackpanel redefinido em outro bloco, e tambem nao aceita ifSubset dentro
+	     dos filhos: vale sempre a ultima cor, e ainda aparecia uma bateria a mais,
+	     esticada (a "listra"). Por isso aqui e sempre branco;
+	     no modo Claro, _inc/system/light.xml esconde este stackpanel e mostra
+	     outro, "system-indicators-light", com as cores escuras. -->
+
+	<!-- Tela principal: sempre branco (fica sobre a arte do sistema) -->
 	<view name="system">
-
-
-		<!-- -------- START stackpanel implementation for system screen ------ -->
-
 		<stackpanel name="system-indicators" extra="true">
 			<size>0.97 0.045</size>
 			<separator>15</separator>
@@ -245,8 +252,6 @@ GitHub:      	https://github.com/20GotoTen/es-theme-retrofix-mini
 			<pos>0 0.041666666666667</pos><!-- 0 20 -->
 			<orientation>horizontal</orientation>
 			<reverse>true</reverse>
-
-
 
 			<batteryIcon name="batteryicon">
 				<maxSize>1 1</maxSize>
@@ -259,7 +264,6 @@ GitHub:      	https://github.com/20GotoTen/es-theme-retrofix-mini
 				<empty>./_inc/system/battery-icon-0.svg</empty>
 				<incharge>./_inc/system/battery-icon-charging.svg</incharge>
 			</batteryIcon>
-
 
 			<batteryText name="batterytext">
 				<color>ffffff</color>
@@ -276,14 +280,63 @@ GitHub:      	https://github.com/20GotoTen/es-theme-retrofix-mini
 				<planemodeIcon>./_inc/system/network-icon-off.svg</planemodeIcon>
 			</networkIcon>
 
-<clock name="system-clock">
+			<clock name="system-clock">
 				<color>ffffff</color>
 				<fontPath>./_inc/fonts/RedHatDisplay-Bold.ttf</fontPath>
 				<fontSize>0.035</fontSize>
 				<lineSpacing>1</lineSpacing>
 			</clock>
+		</stackpanel>
+	</view>
 
-		</stackpanel> <!-- -------- END stackpanel implementation for system screen ------ -->
+	<!-- Tela de jogos: acima do carrossel e do logo, abaixo do video -->
+	<view name="grid">
+		<stackpanel name="system-indicators" extra="true">
+			<size>0.97 0.045</size>
+			<separator>15</separator>
+			<fontSize>0.035</fontSize>
+			<pos>0 0.041666666666667</pos><!-- 0 20 -->
+			<orientation>horizontal</orientation>
+			<reverse>true</reverse>
+			<zIndex>50</zIndex>
+
+			<batteryIcon name="batteryicon">
+				<maxSize>1 1</maxSize>
+				<color>ffffff</color>
+				<linearSmooth>true</linearSmooth>
+				<full>./_inc/system/battery-icon-100.svg</full>
+				<at75>./_inc/system/battery-icon-75.svg</at75>
+				<at50>./_inc/system/battery-icon-50.svg</at50>
+				<at25>./_inc/system/battery-icon-25.svg</at25>
+				<empty>./_inc/system/battery-icon-0.svg</empty>
+				<incharge>./_inc/system/battery-icon-charging.svg</incharge>
+			</batteryIcon>
+
+			<batteryText name="batterytext">
+				<color>ffffff</color>
+				<fontSize>0.035</fontSize>
+				<fontPath>./_inc/fonts/RedHatDisplay-Bold.ttf</fontPath>
+				<lineSpacing>1</lineSpacing>
+			</batteryText>
+
+			<networkIcon name="system-network-icon">
+				<maxSize>1 1</maxSize>
+				<color>ffffff</color>
+				<linearSmooth>true</linearSmooth>
+				<networkIcon>./_inc/system/network-icon-on.svg</networkIcon>
+				<planemodeIcon>./_inc/system/network-icon-off.svg</planemodeIcon>
+			</networkIcon>
+
+			<clock name="system-clock">
+				<color>ffffff</color>
+				<fontPath>./_inc/fonts/RedHatDisplay-Bold.ttf</fontPath>
+				<fontSize>0.035</fontSize>
+				<lineSpacing>1</lineSpacing>
+			</clock>
+		</stackpanel>
+	</view>
+
+	<view name="system">
 
 		
 
@@ -507,15 +560,15 @@ GitHub:      	https://github.com/20GotoTen/es-theme-retrofix-mini
 
 
 		<text name="system-count" extra="true">
-			<text>{system:total} Games available</text>
+			<text>{system:total} jogos disponíveis</text>
 			<visible>{system:total} &gt; 1 ? 1 : 0</visible>
 		</text>
 		<text name="system-count-single" extra="true">
-			<text>1 Game available</text>
+			<text>1 jogo disponível</text>
 			<visible>{system:total} == 1 ? 1 : 0</visible>
 		</text>
 		<text name="system-count-null" extra="true">
-			<text>No games available</text>
+			<text>Nenhum jogo disponível</text>
 			<visible>{system:total} == 0 ? 1 : 0</visible>
 
 		</text>
@@ -655,6 +708,39 @@ GitHub:      	https://github.com/20GotoTen/es-theme-retrofix-mini
 			<zIndex>40</zIndex>
 		</text>
 
+		<!-- Trofeu a esquerda do nome, so para jogos com RetroAchievements.
+		     O stackpanel vai da borda esquerda ate o centro da tela e alinha
+		     os filhos pela direita (reverse). O primeiro filho e uma copia
+		     invisivel do nome com metade do tamanho da fonte: ocupa metade da
+		     largura do nome real, entao o trofeu fica logo antes do inicio do
+		     nome centralizado, qualquer que seja o tamanho do nome. -->
+		<stackpanel name="cheevos-indicator" extra="true">
+			<pos>0 0.855</pos>
+			<size>0.5 0.05</size>
+			<orientation>horizontal</orientation>
+			<reverse>true</reverse>
+			<separator>0.02</separator>
+			<zIndex>40</zIndex>
+
+			<text name="cheevos-spacer" extra="true">
+				<text>{game:name}</text>
+				<fontPath>./_inc/fonts/RedHatDisplay-Regular.ttf</fontPath>
+				<fontSize>0.030</fontSize>
+				<fontSize ifSubset="aspect-ratio:4-3">0.025</fontSize>
+				<fontSize ifSubset="aspect-ratio:16-9">0.030</fontSize>
+				<color>00000000</color>
+				<visible>{game:cheevos}</visible>
+			</text>
+
+			<image name="cheevos-trophy" extra="true">
+				<path>./_inc/images/trophy.svg</path>
+				<maxSize>1 1</maxSize>
+				<color>f5c542ff</color>
+				<linearSmooth>true</linearSmooth>
+				<visible>{game:cheevos}</visible>
+			</image>
+		</stackpanel>
+
 		<text name="md_publisher">
 			<visible>false</visible>
 		</text>
@@ -724,22 +810,28 @@ GitHub:      	https://github.com/20GotoTen/es-theme-retrofix-mini
 
 	<!-- --- Subsets --- -->
 
+<!-- Escuro e o visual padrao; Claro sobrepoe as cores com _inc/system/light.xml -->
+<subset name="colorScheme" displayName="${subset.colorScheme}">
+	<include name="Escuro"/>
+	<include name="Claro">./_inc/system/light.xml</include>
+</subset>
+
 <subset name="animations" displayName="${subset.animations}">
-	<include name="Animations on">./_inc/system/animations.xml</include>
-	<include name="Main Menu only">./_inc/system/animations-lite.xml</include>
-	<include name="Animations off"/>
+	<include name="Animations on" displayName="Animações ligadas">./_inc/system/animations.xml</include>
+	<include name="Main Menu only" displayName="Só na tela principal">./_inc/system/animations-lite.xml</include>
+	<include name="Animations off" displayName="Animações desligadas"/>
 </subset>
 
 
 
 
 	<subset name="buttonSet" displayName="${subset.buttonSet}">
-		<include name="Unique (default)"/>
-		<include name="Red Buttons"/>
-		<include name="Blue Buttons"/>
-		<include name="Cyan Buttons"/>
-		<include name="Green Buttons"/>
-		<include name="Yellow Buttons"/>
+		<include name="Unique (default)" displayName="Único (padrão)"/>
+		<include name="Red Buttons" displayName="Botões vermelhos"/>
+		<include name="Blue Buttons" displayName="Botões azuis"/>
+		<include name="Cyan Buttons" displayName="Botões ciano"/>
+		<include name="Green Buttons" displayName="Botões verdes"/>
+		<include name="Yellow Buttons" displayName="Botões amarelos"/>
 		<include name="Master System"/>
 		<include name="SG-1000"/>
 		<include name="Snes"/>

@@ -7,7 +7,7 @@
    <image name="startSet" extra="static"></image>
 
      <text name="browseGames" extra="static">
-    <text>Browse images</text>
+    <text>Explorar imagens</text>
  <color>ffffff</color>
       <pos>0.365 0.915</pos>
       <origin>0 1</origin>

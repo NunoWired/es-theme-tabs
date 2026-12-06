@@ -6,7 +6,7 @@
   <view name="system">
    <image name="startSet" extra="static"></image>
    <text name="browseGames" extra="static">
-    <text>Browse apps</text>
+    <text>Explorar aplicativos</text>
     <pos>0.3239583333333333 0.933</pos>
     <origin>0 1</origin>
     <maxSize>1 0.05</maxSize>

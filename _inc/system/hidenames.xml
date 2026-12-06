@@ -1,6 +1,8 @@
 <theme>
 	<formatVersion>7</formatVersion>
-	<include>./../theme.xml</include>
+	<!-- Sem <include> do theme.xml principal aqui: todo <sistema>/theme.xml ja
+	     inclui ./../theme.xml antes deste arquivo; incluir de novo so fazia o
+	     tema ser lido duas vezes. -->
 
 	<view name="system, grid">
 

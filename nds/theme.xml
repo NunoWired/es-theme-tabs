@@ -13,7 +13,6 @@
       <pos>0.229166666666667 0</pos>
       <origin>0 0.1</origin>
       <size>0.770833333333333 2</size>
-      <delay>2</delay>
       <effect>none</effect>
       <zIndex>2</zIndex>
     </video>
