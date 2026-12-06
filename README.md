@@ -39,8 +39,10 @@ Credits:
   `_inc/pastas/controle-padrao.webp`) are taken unmodified from the
   [iconic-es](https://github.com/Delgan/iconic-es) theme by Delgan, released under
   [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
-- Controller silhouettes (`systems/*/_inc/silhueta.webp`) were made for this theme from the
-  iconic-es controller images above (filled shapes, 30% black).
+- Controller line art (`systems/*/_inc/silhueta.svg`, `auto/*/_inc/silhueta.svg`, "Controller
+  silhouettes" option) is taken from the [Carbon](https://github.com/fabricecaruso/es-theme-carbon)
+  theme by Rookervik (Eric Hettervik), based on "simple" by Nils Bonenberger, licensed under
+  CC BY-NC-SA. Change: the fully transparent gradient of the Mega Drive and MSU-MD drawings was removed.
 - Console images (`systems/*/_inc/console.webp`) are taken from the
   [Neutral](https://github.com/Mattersons/es-theme-neutral) theme by Mattersons (based on Carbon
   by Fabrice Caruso), licensed under CC BY-NC-SA 4.0. Changes: cropped, resized and converted to WebP.

@@ -67,15 +67,19 @@ class Fonte:
         self.glifos, self.cmap = f.getGlyphSet(), f.getBestCmap()
         self.upm, self.cap = f['head'].unitsPerEm, f['OS/2'].sCapHeight
 
+    def glifo(self, c):
+        """Glyph name for c; characters missing from the font become '?'."""
+        return self.cmap.get(ord(c)) or self.cmap[ord('?')]
+
     def largura(self, texto, tamanho):
-        return sum(self.glifos[self.cmap[ord(c)]].width for c in texto) * tamanho / self.upm
+        return sum(self.glifos[self.glifo(c)].width for c in texto) * tamanho / self.upm
 
     def contorno(self, texto, tamanho, x, base):
         """Path commands for the text, starting at x, on the baseline."""
         e = tamanho / self.upm
         caneta = SVGPathPen(self.glifos)
         for c in texto:
-            g = self.cmap[ord(c)]
+            g = self.glifo(c)
             self.glifos[g].draw(TransformPen(caneta, (e, 0, 0, -e, x, base)))
             x += self.glifos[g].width * e
         return caneta.getCommands()
@@ -125,7 +129,26 @@ def grava(caminho, conteudo):
     with open(caminho, 'w', encoding='utf-8', newline='') as f:
         f.write(conteudo)
 
-for pasta_sis, (nome, cor, cor_texto) in SISTEMAS.items():
+# Every other folder in systems/ and auto/ gets a tab too: name from
+# tools/sistemas.py (systems) or tools/textos.py ABAS (collections, English on
+# aba.svg), color spread around the color wheel (golden angle) so neighbors differ.
+import colorsys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from sistemas import NOMES  # noqa: E402
+from textos import ABAS as _ABAS  # noqa: E402
+
+def cor_gerada(i):
+    r, g, b = colorsys.hls_to_rgb(((i * 137.508) % 360) / 360, 0.36, 0.48)
+    return '#%02x%02x%02x' % (round(r * 255), round(g * 255), round(b * 255))
+
+TODOS = dict(SISTEMAS)
+outros = sorted([f'systems/{d}' for d in os.listdir(os.path.join(RAIZ, 'systems'))] +
+                [f'auto/{d}' for d in os.listdir(os.path.join(RAIZ, 'auto'))])
+for i, p in enumerate(q for q in outros if q not in SISTEMAS):
+    nome = NOMES.get(p.split('/', 1)[1]) or (_ABAS[p][0] if p in _ABAS else p.split('/', 1)[1])
+    TODOS[p] = (nome, cor_gerada(i), BRANCO)
+
+for pasta_sis, (nome, cor, cor_texto) in TODOS.items():
     base = os.path.join(RAIZ, pasta_sis, '_inc')
     grava(os.path.join(base, 'aba.svg'), aba(nome, cor, cor_texto))
     grava(os.path.join(base, 'pasta.svg'), pasta(cor))
@@ -176,7 +199,7 @@ def sem_imagem():
             + '\n  '.join(partes) + '\n</svg>\n')
 
 grava(os.path.join(RAIZ, '_inc', 'images', 'sem-imagem.svg'), sem_imagem())
-print(f'{len(SISTEMAS)} systems + default + logo')
+print(f'{len(TODOS)} folders ({len(SISTEMAS)} with their own color) + default + logo')
 
 # Translated versions of the collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -198,7 +221,7 @@ def logo_favoritos(nome, f):
 
 pulados = set()
 for pasta_sis, nomes in ABAS.items():
-    _, cor, cor_texto = SISTEMAS[pasta_sis]
+    _, cor, cor_texto = TODOS[pasta_sis]
     base = os.path.join(RAIZ, pasta_sis, '_inc')
     for codigo, nome in zip(CODIGOS, nomes):
         f = fonte_do_idioma(codigo)
