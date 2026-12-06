@@ -7,10 +7,6 @@
 			<path>./_inc/mainlogo.svg</path>
 			<path>./_inc/logo-preto.svg</path>
 		</image>
-		<image name="pasta-controle" extra="true">
-			<path ifSubset="folderArt:logo">./_inc/logo-preto.svg</path>
-			<path ifSubset="folderArt:logo-colorido">./_inc/logo-preto.svg</path>
-		</image>
 		<text name="pasta-total" extra="true">
 			<color>1e1e1eff</color>
 		</text>

@@ -58,6 +58,7 @@ SISTEMAS = {
     'systems/psp':          ('PSP',                  '#222831', BRANCO),
     'auto/auto-allgames':   ('Todos os Jogos',       '#455a64', BRANCO),
     'auto/auto-favorites':  ('Favoritos',            '#b8901e', BRANCO),
+    'auto/auto-retroachievements': ('Conquistas Retrô', '#1d3f73', BRANCO),
 }
 PADRAO = ('', '#5a5f66', BRANCO)
 
@@ -210,14 +211,38 @@ ESTRELA = ('<g transform="translate(7 7.5) scale(0.26)"><path d="M50.00 2.00 L61
            'L95.65 35.17 L69.02 56.18 L78.21 88.83 L50.00 70.00 L21.79 88.83 L30.98 56.18 '
            'L4.35 35.17 L38.24 33.82 Z" fill="#ffffff"/></g>')
 
-def logo_favoritos(nome, f):
-    """Star + name, white, in italics."""
+# Trophy (Material Design "emoji_events" icon, Apache 2.0), 24 x 24, for RetroAchievements
+TROFEU = ('<g transform="translate(6 6) scale(1.17)"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94.63 1.5 1.98 2.63 3.61 2.96V19H7v2h10v-2h-4v-3.1c1.63-.33 2.98-1.46 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z" fill="#ffffff"/></g>')
+
+def logo_icone(nome, f, icone=None, comentario='Favorites collection'):
+    """Icon (star by default) + name, white, in italics."""
     tamanho = 22
     larg = 40 + f.largura(nome, tamanho) + 8
     d = f.contorno(nome, tamanho, 0, 0)
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {larg:.1f} 40">\n'
-            f'  <!-- Favorites collection -->\n  {ESTRELA}\n'
+            f'  <!-- {comentario} -->\n  {icone or ESTRELA}\n'
             f'  <g transform="translate(40 27.5) skewX(-10)"><path d="{d}" fill="#ffffff"/></g>\n</svg>\n')
+
+def logo_favoritos(nome, f):
+    return logo_icone(nome, f)
+
+# RetroAchievements collection art (folder image): golden trophy in a badge,
+# like the RetroAchievements badge on the covers
+def arte_conquistas():
+    estrelas = ''.join(
+        f'<path transform="translate({x} {y}) scale({s})" d="M0 -10 L2.4 -3.1 L9.5 -3.1 L3.8 1.2 '
+        f'L5.9 8.1 L0 3.9 L-5.9 8.1 L-3.8 1.2 L-9.5 -3.1 L-2.4 -3.1 Z" fill="#ffe08a"/>'
+        for x, y, s in ((120, 150, 1.6), (480, 140, 2.0), (500, 430, 1.3), (95, 420, 1.1)))
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">\n'
+            f'  <!-- RetroAchievements collection, made by tools/gerar-pastas.py -->\n'
+            f'  <circle cx="300" cy="300" r="250" fill="#0b1a33" fill-opacity="0.85"/>\n'
+            f'  <circle cx="300" cy="300" r="225" fill="none" stroke="#f5c542" stroke-width="18"/>\n'
+            f'  <circle cx="300" cy="300" r="196" fill="none" stroke="#f5c542" stroke-opacity="0.35" stroke-width="4"/>\n'
+            f'  <path transform="translate(156 150) scale(12)" d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94.63 1.5 1.98 2.63 3.61 2.96V19H7v2h10v-2h-4v-3.1c1.63-.33 2.98-1.46 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z" fill="#b8860b"/>\n'
+            f'  <path transform="translate(150 144) scale(12)" d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94.63 1.5 1.98 2.63 3.61 2.96V19H7v2h10v-2h-4v-3.1c1.63-.33 2.98-1.46 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z" fill="#f5c542"/>\n'
+            f'  {estrelas}\n</svg>\n')
+
+grava(os.path.join(RAIZ, 'auto', 'auto-retroachievements', '_inc', 'arte.svg'), arte_conquistas())
 
 pulados = set()
 for pasta_sis, nomes in ABAS.items():
@@ -229,8 +254,9 @@ for pasta_sis, nomes in ABAS.items():
             pulados.add(codigo)
             continue
         grava(os.path.join(base, f'aba-{codigo}.svg'), aba(nome, cor, cor_texto, f))
-        if pasta_sis == 'auto/auto-favorites':
-            logo = logo_favoritos(nome, f)
+        if pasta_sis in ('auto/auto-favorites', 'auto/auto-retroachievements'):
+            logo = (logo_favoritos(nome, f) if pasta_sis == 'auto/auto-favorites' else
+                    logo_icone(nome, f, TROFEU, 'RetroAchievements collection'))
             grava(os.path.join(base, f'logo-branco-{codigo}.svg'), logo)
             if codigo == 'en':
                 grava(os.path.join(base, 'logo-branco.svg'), logo)

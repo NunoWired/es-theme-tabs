@@ -45,10 +45,10 @@ Structure:
 	     saved on the device: do not rename them) -->
 	<subset name="folderArt" displayName="${subset.folderArt}">
 		<include name="controles" displayName="${folder.controllers}"/>
-		<include name="silhuetas" displayName="${folder.silhouettes}"/>
+		<include name="controles-colorido" displayName="${folder.controllers.color}"/>
 		<include name="consoles" displayName="${folder.consoles}"/>
-		<include name="logo" displayName="${folder.logo}"/>
-		<include name="logo-colorido" displayName="${folder.colorlogo}"/>
+		<include name="consoles-colorido" displayName="${folder.consoles.color}"/>
+		<include name="silhuetas" displayName="${folder.silhouettes}"/>
 	</subset>
 
 	<subset name="gameArtwork" displayName="${subset.gameArtwork}">
@@ -385,24 +385,24 @@ Structure:
 
 		<!-- System controller (iconic-es), on the right; without it, a generic folder -->
 		<image name="pasta-controle" extra="true">
-			<!-- "Folder image" option: controller (iconic-es), controller line art (Carbon),
-			     console (Neutral), or white or colored system logo.
-			     Collections have no colored logo: white one. Without
-			     the system's own file, a generic folder. -->
+			<!-- "Folder image" option: controller (iconic-es), console (Neutral) or
+			     controller line art (Carbon); the "-colorido" options only change the
+			     small logo at the top (see pasta-logo). arte.svg: the RetroAchievements
+			     collection's own art (trophy). Without the system's own file, a
+			     generic folder. -->
 			<path>./_inc/pastas/controle-padrao.webp</path>
 			<path ifSubset="folderArt:controles">./systems/${system.theme}/_inc/controle.webp</path>
+			<path ifSubset="folderArt:controles-colorido">./systems/${system.theme}/_inc/controle.webp</path>
 			<path ifSubset="folderArt:controles">./auto/${system.theme}/_inc/controle.webp</path>
+			<path ifSubset="folderArt:controles-colorido">./auto/${system.theme}/_inc/controle.webp</path>
+			<path ifSubset="folderArt:controles">./auto/${system.theme}/_inc/arte.svg</path>
+			<path ifSubset="folderArt:controles-colorido">./auto/${system.theme}/_inc/arte.svg</path>
+			<path ifSubset="folderArt:consoles">./systems/${system.theme}/_inc/console.webp</path>
+			<path ifSubset="folderArt:consoles-colorido">./systems/${system.theme}/_inc/console.webp</path>
+			<path ifSubset="folderArt:consoles">./auto/${system.theme}/_inc/arte.svg</path>
+			<path ifSubset="folderArt:consoles-colorido">./auto/${system.theme}/_inc/arte.svg</path>
 			<path ifSubset="folderArt:silhuetas">./systems/${system.theme}/_inc/silhueta.svg</path>
 			<path ifSubset="folderArt:silhuetas">./auto/${system.theme}/_inc/silhueta.svg</path>
-			<path ifSubset="folderArt:consoles">./systems/${system.theme}/_inc/console.webp</path>
-			<path ifSubset="folderArt:logo">./systems/${system.theme}/_inc/mainlogo.svg</path>
-			<path ifSubset="folderArt:logo">./auto/${system.theme}/_inc/mainlogo.svg</path>
-			<path ifSubset="folderArt:logo">./systems/${system.theme}/_inc/logo-branco.svg</path>
-			<path ifSubset="folderArt:logo">./auto/${system.theme}/_inc/logo-branco.svg</path>
-			<path ifSubset="folderArt:logo">./auto/${system.theme}/_inc/logo-branco-${tema.idioma}.svg</path>
-			<path ifSubset="folderArt:logo-colorido">./systems/${system.theme}/_inc/mainlogo.svg</path>
-			<path ifSubset="folderArt:logo-colorido">./auto/${system.theme}/_inc/logo-branco.svg</path>
-			<path ifSubset="folderArt:logo-colorido">./auto/${system.theme}/_inc/logo-branco-${tema.idioma}.svg</path>
 			<origin>0.5 0.5</origin>
 			<pos>0.77 0.53</pos>
 			<maxSize>0.42 0.62</maxSize>
@@ -410,21 +410,22 @@ Structure:
 			<zIndex>12</zIndex>
 		</image>
 
-		<!-- Monochrome logo (without it, the colored one) -->
+		<!-- Small logo at the top: monochrome (without it, the colored one) -->
 		<image name="pasta-logo" extra="true">
 			<path>./systems/${system.theme}/_inc/mainlogo.svg</path>
 			<path>./auto/${system.theme}/_inc/mainlogo.svg</path>
 			<path>./systems/${system.theme}/_inc/logo-branco.svg</path>
 			<path>./auto/${system.theme}/_inc/logo-branco.svg</path>
 			<path>./auto/${system.theme}/_inc/logo-branco-${tema.idioma}.svg</path>
+			<!-- "...colored logo" options: the colored logo (collections have none:
+			     they keep the white one) -->
+			<path ifSubset="folderArt:controles-colorido">./systems/${system.theme}/_inc/mainlogo.svg</path>
+			<path ifSubset="folderArt:consoles-colorido">./systems/${system.theme}/_inc/mainlogo.svg</path>
 			<origin>0 0.5</origin>
 			<pos>0.275 0.22</pos>
 			<maxSize>0.25 0.13</maxSize>
 			<linearSmooth>true</linearSmooth>
 			<zIndex>12</zIndex>
-			<!-- With a system logo option the logo is already big on the right -->
-			<visible ifSubset="folderArt:logo">false</visible>
-			<visible ifSubset="folderArt:logo-colorido">false</visible>
 		</image>
 
 		<!-- System numbers, one per line -->

@@ -55,6 +55,9 @@ Credits:
 - Japanese, Korean and Chinese collection tabs and logos are outlines generated from
   [Noto Sans JP/KR/SC](https://fonts.google.com/noto) (SIL Open Font License 1.1);
   the fonts themselves are not included.
+- The trophy in the RetroAchievements badge, the RetroAchievements collection art
+  (`auto/auto-retroachievements/_inc/arte.svg`) and its logos is the Material Design
+  "emoji_events" icon by Google, Apache License 2.0.
 - Tabs, folders and logo (`tools/gerar-pastas.py`) were made for this theme.
 
 

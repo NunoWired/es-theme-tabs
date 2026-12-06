@@ -22,11 +22,11 @@
 		<art.image>Screenshot</art.image>
 		<art.logo>Game logo</art.logo>
 		<subset.folderArt>Folder image</subset.folderArt>
-		<folder.controllers>Controllers</folder.controllers>
-		<folder.silhouettes>Controller silhouettes</folder.silhouettes>
-		<folder.consoles>Consoles</folder.consoles>
-		<folder.logo>White system logo</folder.logo>
-		<folder.colorlogo>Colored system logo</folder.colorlogo>
+		<folder.controllers>Controllers, white logo</folder.controllers>
+		<folder.controllers.color>Controllers, colored logo</folder.controllers.color>
+		<folder.consoles>Consoles, white logo</folder.consoles>
+		<folder.consoles.color>Consoles, colored logo</folder.consoles.color>
+		<folder.silhouettes>Silhouettes, white logo</folder.silhouettes>
 		<subset.aspectRatio>Theme screen ratio</subset.aspectRatio>
 		<subset.infoItem1>Info line: item 1</subset.infoItem1>
 		<subset.infoItem2>Info line: item 2</subset.infoItem2>
@@ -69,11 +69,11 @@
 		<art.image>Capture d'écran</art.image>
 		<art.logo>Logo du jeu</art.logo>
 		<subset.folderArt>Image du dossier</subset.folderArt>
-		<folder.controllers>Manettes</folder.controllers>
-		<folder.silhouettes>Silhouettes des manettes</folder.silhouettes>
-		<folder.consoles>Consoles</folder.consoles>
-		<folder.logo>Logo du système en blanc</folder.logo>
-		<folder.colorlogo>Logo du système en couleur</folder.colorlogo>
+		<folder.controllers>Manettes, logo blanc</folder.controllers>
+		<folder.controllers.color>Manettes, logo en couleur</folder.controllers.color>
+		<folder.consoles>Consoles, logo blanc</folder.consoles>
+		<folder.consoles.color>Consoles, logo en couleur</folder.consoles.color>
+		<folder.silhouettes>Silhouettes, logo blanc</folder.silhouettes>
 		<subset.aspectRatio>Format d'écran du thème</subset.aspectRatio>
 		<subset.infoItem1>Ligne d'infos : élément 1</subset.infoItem1>
 		<subset.infoItem2>Ligne d'infos : élément 2</subset.infoItem2>
@@ -116,11 +116,11 @@
 		<art.image>Captura de pantalla</art.image>
 		<art.logo>Logo del juego</art.logo>
 		<subset.folderArt>Imagen de la carpeta</subset.folderArt>
-		<folder.controllers>Mandos</folder.controllers>
-		<folder.silhouettes>Siluetas de mandos</folder.silhouettes>
-		<folder.consoles>Consolas</folder.consoles>
-		<folder.logo>Logo del sistema en blanco</folder.logo>
-		<folder.colorlogo>Logo del sistema a color</folder.colorlogo>
+		<folder.controllers>Mandos, logo blanco</folder.controllers>
+		<folder.controllers.color>Mandos, logo a color</folder.controllers.color>
+		<folder.consoles>Consolas, logo blanco</folder.consoles>
+		<folder.consoles.color>Consolas, logo a color</folder.consoles.color>
+		<folder.silhouettes>Siluetas, logo blanco</folder.silhouettes>
 		<subset.aspectRatio>Proporción de pantalla del tema</subset.aspectRatio>
 		<subset.infoItem1>Línea de información: elemento 1</subset.infoItem1>
 		<subset.infoItem2>Línea de información: elemento 2</subset.infoItem2>
@@ -163,11 +163,11 @@
 		<art.image>Captura de tela</art.image>
 		<art.logo>Logo do jogo</art.logo>
 		<subset.folderArt>Imagem da pasta</subset.folderArt>
-		<folder.controllers>Controles</folder.controllers>
-		<folder.silhouettes>Silhuetas dos controles</folder.silhouettes>
-		<folder.consoles>Consoles</folder.consoles>
-		<folder.logo>Logo branco do sistema</folder.logo>
-		<folder.colorlogo>Logo colorido do sistema</folder.colorlogo>
+		<folder.controllers>Controles com logo branco</folder.controllers>
+		<folder.controllers.color>Controles com logo colorido</folder.controllers.color>
+		<folder.consoles>Consoles com logo branco</folder.consoles>
+		<folder.consoles.color>Consoles com logo colorido</folder.consoles.color>
+		<folder.silhouettes>Silhuetas com logo branco</folder.silhouettes>
 		<subset.aspectRatio>Proporção da tela do tema</subset.aspectRatio>
 		<subset.infoItem1>Linha de informações: item 1</subset.infoItem1>
 		<subset.infoItem2>Linha de informações: item 2</subset.infoItem2>
@@ -210,11 +210,11 @@
 		<art.image>Screenshot</art.image>
 		<art.logo>Spiel-Logo</art.logo>
 		<subset.folderArt>Ordnerbild</subset.folderArt>
-		<folder.controllers>Controller</folder.controllers>
-		<folder.silhouettes>Controller-Silhouetten</folder.silhouettes>
-		<folder.consoles>Konsolen</folder.consoles>
-		<folder.logo>Weißes System-Logo</folder.logo>
-		<folder.colorlogo>Farbiges System-Logo</folder.colorlogo>
+		<folder.controllers>Controller, weißes Logo</folder.controllers>
+		<folder.controllers.color>Controller, farbiges Logo</folder.controllers.color>
+		<folder.consoles>Konsolen, weißes Logo</folder.consoles>
+		<folder.consoles.color>Konsolen, farbiges Logo</folder.consoles.color>
+		<folder.silhouettes>Silhouetten, weißes Logo</folder.silhouettes>
 		<subset.aspectRatio>Bildformat des Themes</subset.aspectRatio>
 		<subset.infoItem1>Infozeile: Eintrag 1</subset.infoItem1>
 		<subset.infoItem2>Infozeile: Eintrag 2</subset.infoItem2>
@@ -257,11 +257,11 @@
 		<art.image>Screenshot</art.image>
 		<art.logo>Logo del gioco</art.logo>
 		<subset.folderArt>Immagine della cartella</subset.folderArt>
-		<folder.controllers>Controller</folder.controllers>
-		<folder.silhouettes>Sagome dei controller</folder.silhouettes>
-		<folder.consoles>Console</folder.consoles>
-		<folder.logo>Logo del sistema bianco</folder.logo>
-		<folder.colorlogo>Logo del sistema a colori</folder.colorlogo>
+		<folder.controllers>Controller, logo bianco</folder.controllers>
+		<folder.controllers.color>Controller, logo a colori</folder.controllers.color>
+		<folder.consoles>Console, logo bianco</folder.consoles>
+		<folder.consoles.color>Console, logo a colori</folder.consoles.color>
+		<folder.silhouettes>Sagome, logo bianco</folder.silhouettes>
 		<subset.aspectRatio>Proporzioni dello schermo del tema</subset.aspectRatio>
 		<subset.infoItem1>Riga info: elemento 1</subset.infoItem1>
 		<subset.infoItem2>Riga info: elemento 2</subset.infoItem2>
@@ -304,11 +304,11 @@
 		<art.image>スクリーンショット</art.image>
 		<art.logo>ゲームのロゴ</art.logo>
 		<subset.folderArt>フォルダーの画像</subset.folderArt>
-		<folder.controllers>コントローラー</folder.controllers>
-		<folder.silhouettes>コントローラーのシルエット</folder.silhouettes>
-		<folder.consoles>ゲーム機本体</folder.consoles>
-		<folder.logo>白のシステムロゴ</folder.logo>
-		<folder.colorlogo>カラーのシステムロゴ</folder.colorlogo>
+		<folder.controllers>コントローラー・白ロゴ</folder.controllers>
+		<folder.controllers.color>コントローラー・カラーロゴ</folder.controllers.color>
+		<folder.consoles>ゲーム機本体・白ロゴ</folder.consoles>
+		<folder.consoles.color>ゲーム機本体・カラーロゴ</folder.consoles.color>
+		<folder.silhouettes>シルエット・白ロゴ</folder.silhouettes>
 		<subset.aspectRatio>テーマの画面比率</subset.aspectRatio>
 		<subset.infoItem1>情報ライン：項目1</subset.infoItem1>
 		<subset.infoItem2>情報ライン：項目2</subset.infoItem2>
@@ -351,11 +351,11 @@
 		<art.image>스크린샷</art.image>
 		<art.logo>게임 로고</art.logo>
 		<subset.folderArt>폴더 이미지</subset.folderArt>
-		<folder.controllers>컨트롤러</folder.controllers>
-		<folder.silhouettes>컨트롤러 실루엣</folder.silhouettes>
-		<folder.consoles>콘솔</folder.consoles>
-		<folder.logo>흰색 시스템 로고</folder.logo>
-		<folder.colorlogo>컬러 시스템 로고</folder.colorlogo>
+		<folder.controllers>컨트롤러, 흰색 로고</folder.controllers>
+		<folder.controllers.color>컨트롤러, 컬러 로고</folder.controllers.color>
+		<folder.consoles>콘솔, 흰색 로고</folder.consoles>
+		<folder.consoles.color>콘솔, 컬러 로고</folder.consoles.color>
+		<folder.silhouettes>실루엣, 흰색 로고</folder.silhouettes>
 		<subset.aspectRatio>테마 화면 비율</subset.aspectRatio>
 		<subset.infoItem1>정보 줄: 항목 1</subset.infoItem1>
 		<subset.infoItem2>정보 줄: 항목 2</subset.infoItem2>
@@ -398,11 +398,11 @@
 		<art.image>截图</art.image>
 		<art.logo>游戏标志</art.logo>
 		<subset.folderArt>文件夹图片</subset.folderArt>
-		<folder.controllers>手柄</folder.controllers>
-		<folder.silhouettes>手柄剪影</folder.silhouettes>
-		<folder.consoles>主机</folder.consoles>
-		<folder.logo>白色系统标志</folder.logo>
-		<folder.colorlogo>彩色系统标志</folder.colorlogo>
+		<folder.controllers>手柄，白色标志</folder.controllers>
+		<folder.controllers.color>手柄，彩色标志</folder.controllers.color>
+		<folder.consoles>主机，白色标志</folder.consoles>
+		<folder.consoles.color>主机，彩色标志</folder.consoles.color>
+		<folder.silhouettes>剪影，白色标志</folder.silhouettes>
 		<subset.aspectRatio>主题屏幕比例</subset.aspectRatio>
 		<subset.infoItem1>信息栏：项目1</subset.infoItem1>
 		<subset.infoItem2>信息栏：项目2</subset.infoItem2>
