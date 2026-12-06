@@ -20,10 +20,17 @@
 			<storyboard>
 				<animation property="x" from="0.18" to="0" duration="350" mode="easeOut"/>
 			</storyboard>
+			<!-- 4:3 screens: wider tab (see theme.xml); replaces the one above -->
+			<storyboard ifSubset="aspect-ratio:4-3">
+				<animation property="x" from="0.2406" to="0" duration="350" mode="easeOut"/>
+			</storyboard>
 		</image>
 		<image name="pasta-aberta" extra="true">
 			<storyboard>
 				<animation property="x" from="0.24" to="0.06" duration="350" mode="easeOut"/>
+			</storyboard>
+			<storyboard ifSubset="aspect-ratio:4-3">
+				<animation property="x" from="0.3208" to="0.0802" duration="350" mode="easeOut"/>
 			</storyboard>
 		</image>
 		<imagegrid name="gamegrid">

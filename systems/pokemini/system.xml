@@ -1,11 +1,13 @@
 <theme>
 	<formatVersion>7</formatVersion>
 
-	<!-- Yellow folder: dark logo and texts, on both screens -->
+	<!-- Yellow folder: dark logo and texts, on both screens; the colored logo
+	     has its own outline -->
 	<view name="system">
 		<image name="pasta-logo" extra="true">
-			<path>./_inc/mainlogo.svg</path>
 			<path>./_inc/logo-preto.svg</path>
+			<path ifSubset="folderArt:controles-colorido">./_inc/mainlogo.svg</path>
+			<path ifSubset="folderArt:consoles-colorido">./_inc/mainlogo.svg</path>
 		</image>
 		<text name="pasta-total" extra="true">
 			<color>1e1e1eff</color>
@@ -13,7 +15,7 @@
 		<text name="pasta-masterizados" extra="true">
 			<color>1e1e1ed9</color>
 		</text>
-		<text name="pasta-fabricante, pasta-ano" extra="true">
+		<text name="pasta-fabricante, pasta-ano, pasta-maisjogado, pasta-ultima" extra="true">
 			<color>1e1e1ea6</color>
 		</text>
 	</view>

@@ -11,6 +11,8 @@
 		<txt.players>Players: </txt.players>
 		<txt.playedA>Played </txt.playedA>
 		<txt.playedB>x</txt.playedB>
+		<txt.mostPlayed>Most played: </txt.mostPlayed>
+		<txt.lastPlayed>Last played: </txt.lastPlayed>
 	</variables>
 
 	<!-- Français -->
@@ -21,6 +23,8 @@
 		<txt.players>Joueurs : </txt.players>
 		<txt.playedA>Joué </txt.playedA>
 		<txt.playedB> fois</txt.playedB>
+		<txt.mostPlayed>Le plus joué : </txt.mostPlayed>
+		<txt.lastPlayed>Dernière partie : </txt.lastPlayed>
 	</variables>
 
 	<!-- Español -->
@@ -31,6 +35,8 @@
 		<txt.players>Jugadores: </txt.players>
 		<txt.playedA>Jugado </txt.playedA>
 		<txt.playedB> veces</txt.playedB>
+		<txt.mostPlayed>Más jugado: </txt.mostPlayed>
+		<txt.lastPlayed>Última vez: </txt.lastPlayed>
 	</variables>
 
 	<!-- Português (Brasil) -->
@@ -41,6 +47,8 @@
 		<txt.players>Jogadores: </txt.players>
 		<txt.playedA>Jogado </txt.playedA>
 		<txt.playedB>x</txt.playedB>
+		<txt.mostPlayed>Mais jogado: </txt.mostPlayed>
+		<txt.lastPlayed>Última vez: </txt.lastPlayed>
 	</variables>
 
 	<!-- Deutsch -->
@@ -51,6 +59,8 @@
 		<txt.players>Spieler: </txt.players>
 		<txt.playedA></txt.playedA>
 		<txt.playedB>× gespielt</txt.playedB>
+		<txt.mostPlayed>Meistgespielt: </txt.mostPlayed>
+		<txt.lastPlayed>Zuletzt gespielt: </txt.lastPlayed>
 	</variables>
 
 	<!-- Italiano -->
@@ -61,6 +71,8 @@
 		<txt.players>Giocatori: </txt.players>
 		<txt.playedA>Giocato </txt.playedA>
 		<txt.playedB> volte</txt.playedB>
+		<txt.mostPlayed>Più giocato: </txt.mostPlayed>
+		<txt.lastPlayed>Ultima partita: </txt.lastPlayed>
 	</variables>
 
 	<!-- 日本語 -->
@@ -71,6 +83,8 @@
 		<txt.players>人数：</txt.players>
 		<txt.playedA>プレイ </txt.playedA>
 		<txt.playedB>回</txt.playedB>
+		<txt.mostPlayed>最もプレイ：</txt.mostPlayed>
+		<txt.lastPlayed>最終プレイ：</txt.lastPlayed>
 	</variables>
 
 	<!-- 한국어 -->
@@ -81,6 +95,8 @@
 		<txt.players>인원: </txt.players>
 		<txt.playedA>플레이 </txt.playedA>
 		<txt.playedB>회</txt.playedB>
+		<txt.mostPlayed>가장 많이 플레이: </txt.mostPlayed>
+		<txt.lastPlayed>마지막 플레이: </txt.lastPlayed>
 	</variables>
 
 	<!-- 简体中文 -->
@@ -91,6 +107,8 @@
 		<txt.players>人数：</txt.players>
 		<txt.playedA>游玩 </txt.playedA>
 		<txt.playedB>次</txt.playedB>
+		<txt.mostPlayed>最常玩：</txt.mostPlayed>
+		<txt.lastPlayed>上次游玩：</txt.lastPlayed>
 	</variables>
 
 </theme>

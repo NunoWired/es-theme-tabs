@@ -332,7 +332,9 @@ Structure:
 	       next systems, which "slide out from under" it when the system changes.
 	     Sizes (fraction of the screen): tab 0.06 x 1.0; carousel with 7 tabs, from x 0
 	     to 0.42: the selected one goes from 0.18 to 0.24 and the 3 previous ones from 0 to 0.18.
-	     The folder goes from 0.24 to 1.0 (touches the right edge). Height of everything: the full screen (y 0 to 1). -->
+	     The folder goes from 0.24 to 1.0 (touches the right edge). Height of everything: the full screen (y 0 to 1).
+	     4:3 screens (aspect-ratio:4-3 lines): the tab keeps its shape, so it is wider
+	     (0.0802) and everything to its right moves over. -->
 
 	<view name="system">
 
@@ -363,8 +365,10 @@ Structure:
 			<type>horizontal</type>
 			<pos>0 0</pos>
 			<size>0.42 1.0</size>
+			<size ifSubset="aspect-ratio:4-3">0.5614 1.0</size>
 			<origin>0 0</origin>
 			<logoSize>0.06 1.0</logoSize>
+			<logoSize ifSubset="aspect-ratio:4-3">0.0802 1.0</logoSize>
 			<logoScale>1</logoScale>
 			<logoRotation>0</logoRotation>
 			<logoAlignment>center</logoAlignment>
@@ -391,8 +395,10 @@ Structure:
 			<path>./systems/${system.theme}/_inc/pasta.svg</path>
 			<path>./auto/${system.theme}/_inc/pasta.svg</path>
 			<pos>0.24 0</pos>
+			<pos ifSubset="aspect-ratio:4-3">0.3208 0</pos>
 			<origin>0 0</origin>
 			<size>0.76 1.0</size>
+			<size ifSubset="aspect-ratio:4-3">0.6792 1.0</size>
 			<zIndex>10</zIndex>
 		</image>
 
@@ -418,7 +424,9 @@ Structure:
 			<path ifSubset="folderArt:silhuetas">./auto/${system.theme}/_inc/silhueta.svg</path>
 			<origin>0.5 0.5</origin>
 			<pos>0.77 0.53</pos>
+			<pos ifSubset="aspect-ratio:4-3">0.80 0.53</pos>
 			<maxSize>0.42 0.62</maxSize>
+			<maxSize ifSubset="aspect-ratio:4-3">0.33 0.48</maxSize>
 			<linearSmooth>true</linearSmooth>
 			<zIndex>12</zIndex>
 		</image>
@@ -430,13 +438,17 @@ Structure:
 			<path>./systems/${system.theme}/_inc/logo-branco.svg</path>
 			<path>./auto/${system.theme}/_inc/logo-branco.svg</path>
 			<path>./auto/${system.theme}/_inc/logo-branco-${tema.idioma}.svg</path>
-			<!-- "...colored logo" options: the colored logo (collections have none:
-			     they keep the white one) -->
+			<!-- "...colored logo" options: the colored logo (a collection without one
+			     keeps the white one) -->
 			<path ifSubset="folderArt:controles-colorido">./systems/${system.theme}/_inc/mainlogo.svg</path>
 			<path ifSubset="folderArt:consoles-colorido">./systems/${system.theme}/_inc/mainlogo.svg</path>
+			<path ifSubset="folderArt:controles-colorido">./auto/${system.theme}/_inc/mainlogo.svg</path>
+			<path ifSubset="folderArt:consoles-colorido">./auto/${system.theme}/_inc/mainlogo.svg</path>
 			<origin>0 0.5</origin>
 			<pos>0.275 0.22</pos>
+			<pos ifSubset="aspect-ratio:4-3">0.36 0.22</pos>
 			<maxSize>0.25 0.13</maxSize>
+			<maxSize ifSubset="aspect-ratio:4-3">0.30 0.12</maxSize>
 			<linearSmooth>true</linearSmooth>
 			<zIndex>12</zIndex>
 		</image>
@@ -445,8 +457,10 @@ Structure:
 		<text name="pasta-total" extra="true">
 			<text>${txt.total}</text>
 			<pos>0.275 0.47</pos>
+			<pos ifSubset="aspect-ratio:4-3">0.36 0.47</pos>
 			<origin>0 0.5</origin>
 			<size>0.26 0.07</size>
+			<size ifSubset="aspect-ratio:4-3">0.27 0.07</size>
 			<fontPath>./_inc/fonts/RedHatDisplay-Bold.ttf</fontPath>
 			<fontSize>0.05</fontSize>
 			<color>ffffffff</color>
@@ -457,8 +471,10 @@ Structure:
 			     it reads naturally in both cases ("Favorites: 12" / "Favorites: None") -->
 			<text>${txt.favorites}</text>
 			<pos>0.275 0.545</pos>
+			<pos ifSubset="aspect-ratio:4-3">0.36 0.545</pos>
 			<origin>0 0.5</origin>
 			<size>0.26 0.05</size>
+			<size ifSubset="aspect-ratio:4-3">0.27 0.05</size>
 			<fontPath>./_inc/fonts/RedHatDisplay-Regular.ttf</fontPath>
 			<fontSize>0.035</fontSize>
 			<color>ffffffd9</color>
@@ -467,8 +483,10 @@ Structure:
 		<text name="pasta-fabricante" extra="true">
 			<text>{system:manufacturer}</text>
 			<pos>0.275 0.61</pos>
+			<pos ifSubset="aspect-ratio:4-3">0.36 0.61</pos>
 			<origin>0 0.5</origin>
 			<size>0.26 0.05</size>
+			<size ifSubset="aspect-ratio:4-3">0.27 0.05</size>
 			<fontPath>./_inc/fonts/RedHatDisplay-Regular.ttf</fontPath>
 			<fontSize>0.035</fontSize>
 			<color>ffffffa6</color>
@@ -477,8 +495,39 @@ Structure:
 		<text name="pasta-ano" extra="true">
 			<text>{system:releaseYear}</text>
 			<pos>0.275 0.66</pos>
+			<pos ifSubset="aspect-ratio:4-3">0.36 0.66</pos>
 			<origin>0 0.5</origin>
 			<size>0.26 0.05</size>
+			<size ifSubset="aspect-ratio:4-3">0.27 0.05</size>
+			<fontPath>./_inc/fonts/RedHatDisplay-Regular.ttf</fontPath>
+			<fontSize>0.035</fontSize>
+			<color>ffffffa6</color>
+			<zIndex>12</zIndex>
+		</text>
+		<!-- Game with the most play time and the last day anything was played
+		     (Batocera gives the theme no "last played game" name). Hidden while
+		     nothing has been played yet. -->
+		<text name="pasta-maisjogado" extra="true">
+			<text>empty({system:mostPlayed}) ? "" : "${txt.mostPlayed}" + {system:mostPlayed}</text>
+			<pos>0.275 0.75</pos>
+			<pos ifSubset="aspect-ratio:4-3">0.36 0.75</pos>
+			<origin>0 0.5</origin>
+			<size>0.26 0.05</size>
+			<size ifSubset="aspect-ratio:4-3">0.27 0.05</size>
+			<autoScroll>horizontal</autoScroll>
+			<autoScrollDelay>1500</autoScrollDelay>
+			<fontPath>./_inc/fonts/RedHatDisplay-Regular.ttf</fontPath>
+			<fontSize>0.035</fontSize>
+			<color>ffffffa6</color>
+			<zIndex>12</zIndex>
+		</text>
+		<text name="pasta-ultima" extra="true">
+			<text>empty({system:lastPlayedDate}) ? "" : "${txt.lastPlayed}" + {system:lastPlayedDate}</text>
+			<pos>0.275 0.80</pos>
+			<pos ifSubset="aspect-ratio:4-3">0.36 0.80</pos>
+			<origin>0 0.5</origin>
+			<size>0.26 0.05</size>
+			<size ifSubset="aspect-ratio:4-3">0.27 0.05</size>
 			<fontPath>./_inc/fonts/RedHatDisplay-Regular.ttf</fontPath>
 			<fontSize>0.035</fontSize>
 			<color>ffffffa6</color>
@@ -511,8 +560,10 @@ Structure:
 		<image name="usuario-padrao" extra="true">
 			<path>./_inc/images/usuario.svg</path>
 			<pos>0.075 0.018</pos>
+			<pos ifSubset="aspect-ratio:4-3">0.10 0.018</pos>
 			<origin>0 0</origin>
 			<size>0.0516 0.0917</size>
+			<size ifSubset="aspect-ratio:4-3">0.0688 0.0917</size>
 			<linearSmooth>true</linearSmooth>
 			<visible>${global.cheevos}</visible>
 			<zIndex>50</zIndex>
@@ -520,8 +571,10 @@ Structure:
 		<webimage name="usuario-foto" extra="true">
 			<path>https://media.retroachievements.org/UserPic/${global.cheevos.username}.png</path>
 			<pos>0.075 0.018</pos>
+			<pos ifSubset="aspect-ratio:4-3">0.10 0.018</pos>
 			<origin>0 0</origin>
 			<size>0.0516 0.0917</size>
+			<size ifSubset="aspect-ratio:4-3">0.0688 0.0917</size>
 			<roundCorners>0.5</roundCorners>
 			<linearSmooth>true</linearSmooth>
 			<visible>${global.cheevos}</visible>
@@ -530,6 +583,7 @@ Structure:
 		<text name="usuario-nome" extra="true">
 			<text>${global.cheevos.username}</text>
 			<pos>0.137 0.0417</pos>
+			<pos ifSubset="aspect-ratio:4-3">0.18 0.0417</pos>
 			<origin>0 0</origin>
 			<size>0.4 0.045</size>
 			<alignment>left</alignment>
@@ -559,6 +613,7 @@ Structure:
 			<pos>0 0</pos>
 			<origin>0 0</origin>
 			<size>0.06 1.0</size>
+			<size ifSubset="aspect-ratio:4-3">0.0802 1.0</size>
 			<linearSmooth>true</linearSmooth>
 			<zIndex>1</zIndex>
 		</image>
@@ -568,8 +623,10 @@ Structure:
 			<path>./systems/${system.theme}/_inc/pasta-aberta.svg</path>
 			<path>./auto/${system.theme}/_inc/pasta-aberta.svg</path>
 			<pos>0.06 0</pos>
+			<pos ifSubset="aspect-ratio:4-3">0.0802 0</pos>
 			<origin>0 0</origin>
 			<size>0.94 1.0</size>
+			<size ifSubset="aspect-ratio:4-3">0.9198 1.0</size>
 			<zIndex>2</zIndex>
 		</image>
 
@@ -624,8 +681,11 @@ Structure:
 		     margin (padding, fraction of the screen) keeps the covers in place. -->
 		<imagegrid name="gamegrid">
 			<pos>0.06 0</pos>
+			<pos ifSubset="aspect-ratio:4-3">0.0802 0</pos>
 			<size>0.94 0.80</size>
 			<size ifSubset="showHelp:on">0.94 0.74</size>
+			<size ifSubset="aspect-ratio:4-3">0.9198 0.80</size>
+			<size ifSubset="aspect-ratio:4-3, showHelp:on">0.9198 0.74</size>
 			<padding>0 0.10 0 0</padding>
 			<margin>0 0</margin>
 			<autoLayout>3 1</autoLayout>
@@ -652,7 +712,9 @@ Structure:
 
 		<!-- Side games: smaller (no zoom) and darkened -->
 		<gridtile name="default">
-			<padding>60 110</padding>
+			<!-- fraction of the screen (60 x 110 pixels at 1280 x 720) -->
+			<padding>0.0469 0.1528</padding>
+			<padding ifSubset="aspect-ratio:4-3">0.045 0.13</padding>
 			<imageSizeMode>maxSize</imageSizeMode>
 			<backgroundColor>00000000</backgroundColor>
 			<backgroundCornerSize>0 0</backgroundCornerSize>
@@ -661,7 +723,9 @@ Structure:
 
 		<!-- Selected game: in the middle, large and at full brightness -->
 		<gridtile name="selected">
-			<padding>60 110</padding>
+			<!-- fraction of the screen (60 x 110 pixels at 1280 x 720) -->
+			<padding>0.0469 0.1528</padding>
+			<padding ifSubset="aspect-ratio:4-3">0.045 0.13</padding>
 			<imageSizeMode>maxSize</imageSizeMode>
 			<backgroundColor>00000000</backgroundColor>
 			<backgroundCornerSize>0 0</backgroundCornerSize>
@@ -676,6 +740,8 @@ Structure:
 		<text name="md_name">
 			<pos>0.53 0.865</pos>
 			<pos ifSubset="showHelp:on">0.53 0.80</pos>
+			<pos ifSubset="aspect-ratio:4-3">0.54 0.865</pos>
+			<pos ifSubset="aspect-ratio:4-3, showHelp:on">0.54 0.80</pos>
 			<size>0.85 0.08</size>
 			<!-- Long names scroll sideways instead of being cut -->
 			<autoScroll>horizontal</autoScroll>
@@ -697,6 +763,8 @@ Structure:
 			<text>${info.linha}</text>
 			<pos>0.53 0.935</pos>
 			<pos ifSubset="showHelp:on">0.53 0.865</pos>
+			<pos ifSubset="aspect-ratio:4-3">0.54 0.935</pos>
+			<pos ifSubset="aspect-ratio:4-3, showHelp:on">0.54 0.865</pos>
 			<size>0.85 0.05</size>
 			<autoScroll>horizontal</autoScroll>
 			<autoScrollDelay>1500</autoScrollDelay>
@@ -749,6 +817,7 @@ Structure:
 			<linearSmooth>true</linearSmooth>
 			<origin>0.5 0.5</origin>
 			<pos>0.53 0.5</pos>
+			<pos ifSubset="aspect-ratio:4-3">0.54 0.5</pos>
 			<maxSize>0.78 0.78</maxSize>
 			<roundCorners>0.015</roundCorners>
 			<showSnapshotNoVideo>false</showSnapshotNoVideo>

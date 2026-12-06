@@ -132,6 +132,11 @@ TELA = {
                     'Giocatori: ', '人数：', '인원: ', '人数：'],
     'txt.playedA': ['Played ', 'Joué ', 'Jugado ', 'Jogado ', '', 'Giocato ', 'プレイ ', '플레이 ', '游玩 '],
     'txt.playedB': ['x', ' fois', ' veces', 'x', '× gespielt', ' volte', '回', '회', '次'],
+    # Home screen: the game with the most play time and the last day played
+    'txt.mostPlayed': ['Most played: ', 'Le plus joué : ', 'Más jugado: ', 'Mais jogado: ',
+                       'Meistgespielt: ', 'Più giocato: ', '最もプレイ：', '가장 많이 플레이: ', '最常玩：'],
+    'txt.lastPlayed': ['Last played: ', 'Dernière partie : ', 'Última vez: ', 'Última vez: ',
+                       'Zuletzt gespielt: ', 'Ultima partita: ', '最終プレイ：', '마지막 플레이: ', '上次游玩：'],
 }
 
 # Collection tab names and the Favorites logo name (become outlines in the SVG)
