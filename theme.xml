@@ -445,6 +445,11 @@ Structure:
 			<maxSize>0.42 0.62</maxSize>
 			<maxSize ifSubset="aspect-ratio:4-3">0.33 0.48</maxSize>
 			<maxSize ifSubset="aspect-ratio:1-1">0.56 0.30</maxSize>
+			<!-- Consoles: a faint reflection below, as if on a glossy table (opacity
+			     at the top, at the bottom). Off on 1:1 screens, where the texts sit
+			     right below the image. -->
+			<reflexion ifSubset="folderArt:consoles|consoles-colorido">0.12 0.0</reflexion>
+			<reflexion ifSubset="aspect-ratio:1-1">0 0</reflexion>
 			<linearSmooth>true</linearSmooth>
 			<zIndex>12</zIndex>
 		</image>
