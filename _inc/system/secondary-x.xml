@@ -4,7 +4,7 @@
 	
 
 
-<view name="detailed, grid">
+<view name="grid">
 		<image name="secondaryBtn" extra="static">		
 			<path>./_inc/assets/x-button.png</path>
 			<path>./../_inc/assets/x-button.png</path>

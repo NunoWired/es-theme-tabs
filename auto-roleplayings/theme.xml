@@ -9,25 +9,7 @@
    <image name="startSet" extra="static"></image>
  </view>
 
- <view name="basic, detailed">
-  <textlist name="gamelist">
-   <selectorColor>4F4F4F</selectorColor>
-   <selectedColor>ffffff</selectedColor>
-       <extraTextColor>ffffff4d</extraTextColor>
-      <extraTextSelectedColor>0000004d</extraTextSelectedColor>
- </textlist>
-</view>
 
-<view name="grid">
-  <image name="gridtile.favorite">
-    <color>4F4F4Fff</color>
-  </image>  
-</view>
 
-<customView name="Tiles" inherits="grid">
-  <gridtile name="selected">
-    <backgroundEdgeColor>4F4F4F</backgroundEdgeColor>
-  </gridtile>
-</customView>
 
 </theme>

@@ -8,47 +8,10 @@
   </view>
 
 
-  <view name="basic, detailed">
-    <textlist name="gamelist">
-     <selectorColor>4B4793</selectorColor>
-     <selectedColor>ffffff</selectedColor>
-         <extraTextColor>ffffff4d</extraTextColor>
-      <extraTextSelectedColor>0000004d</extraTextSelectedColor>
- </textlist>
- </view>
 
 
 
 
-<customView name="Tiles" inherits="grid">
-  <gridtile name="default">
-    <backgroundCenterColor>40404080</backgroundCenterColor>
-    <backgroundEdgeColor>00000000</backgroundEdgeColor>
-    <padding>4 4</padding>
-    <imageSizeMode>minSize</imageSizeMode>
-    <backgroundCornerSize>0 0</backgroundCornerSize>
-    <backgroundColor>42424200</backgroundColor>
-    <imageColor>657A00FF</imageColor>
-  </gridtile>
 
-  <gridtile name="selected">
-    <padding>4 4</padding>
-    <imageColor>94B300ff</imageColor>
-    <backgroundCornerSize>0</backgroundCornerSize>
-    <backgroundEdgeColor>4B4793</backgroundEdgeColor>
-  </gridtile>
-
-  <video name="md_video">
-   <color>94B300ff</color>
-   <showSnapshotDelay>false</showSnapshotDelay>
-   <delay>0</delay>
- </video>
-</customView>
-
-<view name="grid">
-  <image name="gridtile.favorite">
-    <color>4B4793ff</color>
-  </image>  
-</view>
 
 </theme>

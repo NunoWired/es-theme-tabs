@@ -24,50 +24,14 @@
 
 
 
-	<view name="detailed">
-		<textlist name="gamelist">
-			<selectorColor>F57E25</selectorColor>
-			<selectedColor>000000</selectedColor>
-		      <extraTextColor>ffffff4d</extraTextColor>
-      <extraTextSelectedColor>0000004d</extraTextSelectedColor>
- </textlist>
-
- <textlist ifSubset="artworkregion:EU" name="gamelist">
-     <selectorColor>FF3333</selectorColor>
-     <selectedColor>000000</selectedColor>
-         <extraTextColor>ffffff4d</extraTextColor>
-      <extraTextSelectedColor>0000004d</extraTextSelectedColor>
- </textlist>
-
-
-	</view>
 
 
 
 
-	<view name="grid">
-		<image name="gridtile.favorite">
-			<color>F57E25ff</color>
-		</image>  
-
-  <image  ifSubset="artworkregion:EU" name="gridtile.favorite">
-    <color>FF3333ff</color>
-  </image>  
-
-	</view>
 
 
 
 
-	<customView name="Tiles" inherits="grid">
-		<gridtile name="selected">
-			<backgroundEdgeColor>F57E25</backgroundEdgeColor>
-		</gridtile>
-
-<gridtile ifSubset="artworkregion:EU" name="selected">
-    <backgroundEdgeColor>FF3333</backgroundEdgeColor>
-  </gridtile>
-</customView>
 
 
 

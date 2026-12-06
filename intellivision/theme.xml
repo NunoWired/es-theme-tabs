@@ -7,13 +7,5 @@
 		<image name="startSet" extra="static"></image>
 	</view>
 
-	<view name="detailed">
-		<textlist name="gamelist">
-			<selectorColor>E60012</selectorColor>
-			<selectedColor>ffffff</selectedColor>
-		      <extraTextColor>ffffff4d</extraTextColor>
-      <extraTextSelectedColor>0000004d</extraTextSelectedColor>
- </textlist>
-	</view>
 
 </theme>

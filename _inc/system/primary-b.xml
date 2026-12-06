@@ -4,7 +4,7 @@
 	
 
 
-<view name="system, detailed, grid">
+<view name="system, grid">
 		<image name="primaryBtn" extra="static">
 			<path>./_inc/assets/b-button.png</path>
 			<path>./../_inc/assets/b-button.png</path>

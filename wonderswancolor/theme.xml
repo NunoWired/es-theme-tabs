@@ -17,26 +17,8 @@
 		</video>
   </view>
 
-  <view name="basic, detailed">
-   <textlist name="gamelist">
-    <selectorColor>178EE6</selectorColor>
-    <selectedColor>ffffff</selectedColor>
-        <extraTextColor>ffffff4d</extraTextColor>
-      <extraTextSelectedColor>0000004d</extraTextSelectedColor>
- </textlist>
-</view>
 
 
-<customView name="Tiles" inherits="grid">
-  <gridtile name="selected">
-    <backgroundEdgeColor>178EE6</backgroundEdgeColor>
-  </gridtile>
-</customView>
 
-<view name="grid">
-  <image name="gridtile.favorite">
-    <color>178EE6ff</color>
-  </image>  
-</view>
 
 </theme>

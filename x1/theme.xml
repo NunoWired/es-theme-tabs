@@ -8,27 +8,9 @@
   </view>
 
 
-  <view name="basic, detailed">
-    <textlist name="gamelist">
-     <selectorColor>EB222C</selectorColor>
-     <selectedColor>ffffff</selectedColor>
-         <extraTextColor>ffffff4d</extraTextColor>
-      <extraTextSelectedColor>0000004d</extraTextSelectedColor>
- </textlist>
- </view>
 
 
-<view name="grid">
-  <image name="gridtile.favorite">
-    <color>EB222Cff</color>
-  </image>  
-</view>
 
 
-<customView name="Tiles" inherits="grid">
-  <gridtile name="selected">
-    <backgroundEdgeColor>EB222C</backgroundEdgeColor>
-  </gridtile>
-  </customView>
 
 </theme>

@@ -4,25 +4,7 @@
 <include>./../_inc/system/hidenames.xml</include>
 
 
-	<view name="detailed">
-		<textlist name="gamelist">
-			<selectorColor>0060A8</selectorColor>
-			<selectedColor>ffffff</selectedColor>
-		      <extraTextColor>ffffff4d</extraTextColor>
-      <extraTextSelectedColor>0000004d</extraTextSelectedColor>
- </textlist>
-	</view>
 
-	<customView name="Tiles" inherits="grid">
-		<gridtile name="selected">
-			<backgroundEdgeColor>0060A8</backgroundEdgeColor>
-		</gridtile>
-	</customView>
 
-	<view name="grid">
-		<image name="gridtile.favorite">
-			<color>0060A8ff</color>
-		</image>  
-	</view>
 
 </theme>
