@@ -238,6 +238,20 @@ Structure:
 			<iconColor>ffffffcc</iconColor>
 			<fontPath>./_inc/fonts/RedHatDisplay-Regular.ttf</fontPath>
 			<fontSize>0.03</fontSize>
+			<!-- Button icons (tools/gerar-ajuda.py). They also replace
+			     EmulationStation's own icons, so the menus use them too. -->
+			<iconUpDown>./resources/help/dpad_updown.svg</iconUpDown>
+			<iconLeftRight>./resources/help/dpad_leftright.svg</iconLeftRight>
+			<iconUpDownLeftRight>./resources/help/dpad_all.svg</iconUpDownLeftRight>
+			<iconA>./resources/help/button_a.svg</iconA>
+			<iconB>./resources/help/button_b.svg</iconB>
+			<iconX>./resources/help/button_x.svg</iconX>
+			<iconY>./resources/help/button_y.svg</iconY>
+			<iconL>./resources/help/button_l.svg</iconL>
+			<iconR>./resources/help/button_r.svg</iconR>
+			<iconStart>./resources/help/button_start.svg</iconStart>
+			<iconSelect>./resources/help/button_select.svg</iconSelect>
+			<iconF1>./resources/help/F1.svg</iconF1>
 		</helpsystem>
 	</view>
 

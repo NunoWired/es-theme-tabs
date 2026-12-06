@@ -20,6 +20,14 @@
 		</text>
 	</view>
 
+	<!-- Button help: dark too -->
+	<view name="system, grid">
+		<helpsystem name="help">
+			<textColor>1e1e1ecc</textColor>
+			<iconColor>1e1e1ecc</iconColor>
+		</helpsystem>
+	</view>
+
 	<view name="grid">
 		<text name="md_name">
 			<color>1e1e1eff</color>

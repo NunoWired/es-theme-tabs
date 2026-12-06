@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="73.64" height="64" viewBox="0 0 73.64 64">
+  <!-- Help bar icon: F1. Made by tools/gerar-ajuda.py -->
+  <rect x="6.5" y="6.5" width="60.64" height="51" rx="25.5" fill="none" stroke="#ffffff" stroke-width="5"/>
+  <path fill="#ffffff" d="M23.89 42.5V21.5H40.120000000000005V25.28H28.240000000000002V30.23H36.129999999999995V33.89H28.240000000000002V42.5ZM50.02 21.5V42.5H45.910000000000004V25.67L41.800000000000004 27.35V23.78L47.410000000000004 21.5Z"/>
+</svg>

@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="84" height="64" viewBox="0 0 84 64">
+  <!-- Help bar icon: shoulder button L. Made by tools/gerar-ajuda.py -->
+  <path fill="#ffffff" fill-rule="evenodd" d="M1 58 V26 Q1 4 23 4 H61 Q83 4 83 26 V58 Z M33.967999999999996 47.2V24.8H38.608V43.104H50.864V47.2Z"/>
+</svg>

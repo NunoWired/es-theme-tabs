@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <!-- Help bar icon: d-pad. Made by tools/gerar-ajuda.py -->
+  <path d="M22.0 3 H42.0 V22.0 H61 V42.0 H42.0 V61 H22.0 V42.0 H3 V22.0 H22.0 Z" fill="none" stroke="#ffffff" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M22.0 3 H42.0 V22.0 H22.0 Z" fill="#ffffff"/>
+  <path d="M22.0 42.0 H42.0 V61 H22.0 Z" fill="#ffffff"/>
+  <path d="M3 22.0 H22.0 V42.0 H3 Z" fill="#ffffff"/>
+  <path d="M42.0 22.0 H61 V42.0 H42.0 Z" fill="#ffffff"/>
+</svg>
