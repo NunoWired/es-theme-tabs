@@ -30,6 +30,9 @@
 		<subset.help>Button help</subset.help>
 		<help.off>Hidden</help.off>
 		<help.on>Shown</help.on>
+		<subset.stats>Folder statistics</subset.stats>
+		<stats.on>Shown</stats.on>
+		<stats.off>Hidden</stats.off>
 		<subset.aspectRatio>Theme screen ratio</subset.aspectRatio>
 		<subset.infoItem1>Info line: item 1</subset.infoItem1>
 		<subset.infoItem2>Info line: item 2</subset.infoItem2>
@@ -50,6 +53,9 @@
 		<txt.players>Players: </txt.players>
 		<txt.playedA>Played </txt.playedA>
 		<txt.playedB>x</txt.playedB>
+		<txt.playedOfA>Played: </txt.playedOfA>
+		<txt.playedOfB> of </txt.playedOfB>
+		<txt.gameTime>Time played: </txt.gameTime>
 		<txt.mostPlayed>Most played: </txt.mostPlayed>
 		<txt.lastPlayed>Last played: </txt.lastPlayed>
 	</variables>
@@ -82,6 +88,9 @@
 		<subset.help>Aide des boutons</subset.help>
 		<help.off>Masquée</help.off>
 		<help.on>Affichée</help.on>
+		<subset.stats>Statistiques du dossier</subset.stats>
+		<stats.on>Affichées</stats.on>
+		<stats.off>Masquées</stats.off>
 		<subset.aspectRatio>Format d'écran du thème</subset.aspectRatio>
 		<subset.infoItem1>Ligne d'infos : élément 1</subset.infoItem1>
 		<subset.infoItem2>Ligne d'infos : élément 2</subset.infoItem2>
@@ -102,6 +111,9 @@
 		<txt.players>Joueurs : </txt.players>
 		<txt.playedA>Joué </txt.playedA>
 		<txt.playedB> fois</txt.playedB>
+		<txt.playedOfA>Joués : </txt.playedOfA>
+		<txt.playedOfB> sur </txt.playedOfB>
+		<txt.gameTime>Temps de jeu : </txt.gameTime>
 		<txt.mostPlayed>Le plus joué : </txt.mostPlayed>
 		<txt.lastPlayed>Dernière partie : </txt.lastPlayed>
 	</variables>
@@ -134,6 +146,9 @@
 		<subset.help>Ayuda de botones</subset.help>
 		<help.off>Oculta</help.off>
 		<help.on>Visible</help.on>
+		<subset.stats>Estadísticas de la carpeta</subset.stats>
+		<stats.on>Visibles</stats.on>
+		<stats.off>Ocultas</stats.off>
 		<subset.aspectRatio>Proporción de pantalla del tema</subset.aspectRatio>
 		<subset.infoItem1>Línea de información: elemento 1</subset.infoItem1>
 		<subset.infoItem2>Línea de información: elemento 2</subset.infoItem2>
@@ -154,6 +169,9 @@
 		<txt.players>Jugadores: </txt.players>
 		<txt.playedA>Jugado </txt.playedA>
 		<txt.playedB> veces</txt.playedB>
+		<txt.playedOfA>Jugados: </txt.playedOfA>
+		<txt.playedOfB> de </txt.playedOfB>
+		<txt.gameTime>Tiempo jugado: </txt.gameTime>
 		<txt.mostPlayed>Más jugado: </txt.mostPlayed>
 		<txt.lastPlayed>Última vez: </txt.lastPlayed>
 	</variables>
@@ -186,6 +204,9 @@
 		<subset.help>Ajuda dos botões</subset.help>
 		<help.off>Escondida</help.off>
 		<help.on>Visível</help.on>
+		<subset.stats>Estatísticas da pasta</subset.stats>
+		<stats.on>Visíveis</stats.on>
+		<stats.off>Escondidas</stats.off>
 		<subset.aspectRatio>Proporção da tela do tema</subset.aspectRatio>
 		<subset.infoItem1>Linha de informações: item 1</subset.infoItem1>
 		<subset.infoItem2>Linha de informações: item 2</subset.infoItem2>
@@ -206,6 +227,9 @@
 		<txt.players>Jogadores: </txt.players>
 		<txt.playedA>Jogado </txt.playedA>
 		<txt.playedB>x</txt.playedB>
+		<txt.playedOfA>Jogados: </txt.playedOfA>
+		<txt.playedOfB> de </txt.playedOfB>
+		<txt.gameTime>Tempo jogado: </txt.gameTime>
 		<txt.mostPlayed>Mais jogado: </txt.mostPlayed>
 		<txt.lastPlayed>Última vez: </txt.lastPlayed>
 	</variables>
@@ -238,6 +262,9 @@
 		<subset.help>Tastenhilfe</subset.help>
 		<help.off>Ausgeblendet</help.off>
 		<help.on>Angezeigt</help.on>
+		<subset.stats>Ordnerstatistik</subset.stats>
+		<stats.on>Angezeigt</stats.on>
+		<stats.off>Ausgeblendet</stats.off>
 		<subset.aspectRatio>Bildformat des Themes</subset.aspectRatio>
 		<subset.infoItem1>Infozeile: Eintrag 1</subset.infoItem1>
 		<subset.infoItem2>Infozeile: Eintrag 2</subset.infoItem2>
@@ -258,6 +285,9 @@
 		<txt.players>Spieler: </txt.players>
 		<txt.playedA></txt.playedA>
 		<txt.playedB>× gespielt</txt.playedB>
+		<txt.playedOfA>Gespielt: </txt.playedOfA>
+		<txt.playedOfB> von </txt.playedOfB>
+		<txt.gameTime>Spielzeit: </txt.gameTime>
 		<txt.mostPlayed>Meistgespielt: </txt.mostPlayed>
 		<txt.lastPlayed>Zuletzt gespielt: </txt.lastPlayed>
 	</variables>
@@ -290,6 +320,9 @@
 		<subset.help>Aiuto pulsanti</subset.help>
 		<help.off>Nascosto</help.off>
 		<help.on>Visibile</help.on>
+		<subset.stats>Statistiche della cartella</subset.stats>
+		<stats.on>Visibili</stats.on>
+		<stats.off>Nascoste</stats.off>
 		<subset.aspectRatio>Proporzioni dello schermo del tema</subset.aspectRatio>
 		<subset.infoItem1>Riga info: elemento 1</subset.infoItem1>
 		<subset.infoItem2>Riga info: elemento 2</subset.infoItem2>
@@ -310,6 +343,9 @@
 		<txt.players>Giocatori: </txt.players>
 		<txt.playedA>Giocato </txt.playedA>
 		<txt.playedB> volte</txt.playedB>
+		<txt.playedOfA>Giocati: </txt.playedOfA>
+		<txt.playedOfB> su </txt.playedOfB>
+		<txt.gameTime>Tempo di gioco: </txt.gameTime>
 		<txt.mostPlayed>Più giocato: </txt.mostPlayed>
 		<txt.lastPlayed>Ultima partita: </txt.lastPlayed>
 	</variables>
@@ -342,6 +378,9 @@
 		<subset.help>ボタンガイド</subset.help>
 		<help.off>非表示</help.off>
 		<help.on>表示</help.on>
+		<subset.stats>フォルダの統計</subset.stats>
+		<stats.on>表示</stats.on>
+		<stats.off>非表示</stats.off>
 		<subset.aspectRatio>テーマの画面比率</subset.aspectRatio>
 		<subset.infoItem1>情報ライン：項目1</subset.infoItem1>
 		<subset.infoItem2>情報ライン：項目2</subset.infoItem2>
@@ -362,6 +401,9 @@
 		<txt.players>人数：</txt.players>
 		<txt.playedA>プレイ </txt.playedA>
 		<txt.playedB>回</txt.playedB>
+		<txt.playedOfA>プレイ済み：</txt.playedOfA>
+		<txt.playedOfB> / </txt.playedOfB>
+		<txt.gameTime>プレイ時間：</txt.gameTime>
 		<txt.mostPlayed>最もプレイ：</txt.mostPlayed>
 		<txt.lastPlayed>最終プレイ：</txt.lastPlayed>
 	</variables>
@@ -394,6 +436,9 @@
 		<subset.help>버튼 도움말</subset.help>
 		<help.off>숨김</help.off>
 		<help.on>표시</help.on>
+		<subset.stats>폴더 통계</subset.stats>
+		<stats.on>표시</stats.on>
+		<stats.off>숨김</stats.off>
 		<subset.aspectRatio>테마 화면 비율</subset.aspectRatio>
 		<subset.infoItem1>정보 줄: 항목 1</subset.infoItem1>
 		<subset.infoItem2>정보 줄: 항목 2</subset.infoItem2>
@@ -414,6 +459,9 @@
 		<txt.players>인원: </txt.players>
 		<txt.playedA>플레이 </txt.playedA>
 		<txt.playedB>회</txt.playedB>
+		<txt.playedOfA>플레이함: </txt.playedOfA>
+		<txt.playedOfB> / </txt.playedOfB>
+		<txt.gameTime>플레이 시간: </txt.gameTime>
 		<txt.mostPlayed>가장 많이 플레이: </txt.mostPlayed>
 		<txt.lastPlayed>마지막 플레이: </txt.lastPlayed>
 	</variables>
@@ -446,6 +494,9 @@
 		<subset.help>按键提示</subset.help>
 		<help.off>隐藏</help.off>
 		<help.on>显示</help.on>
+		<subset.stats>文件夹统计</subset.stats>
+		<stats.on>显示</stats.on>
+		<stats.off>隐藏</stats.off>
 		<subset.aspectRatio>主题屏幕比例</subset.aspectRatio>
 		<subset.infoItem1>信息栏：项目1</subset.infoItem1>
 		<subset.infoItem2>信息栏：项目2</subset.infoItem2>
@@ -466,6 +517,9 @@
 		<txt.players>人数：</txt.players>
 		<txt.playedA>游玩 </txt.playedA>
 		<txt.playedB>次</txt.playedB>
+		<txt.playedOfA>已玩：</txt.playedOfA>
+		<txt.playedOfB> / </txt.playedOfB>
+		<txt.gameTime>游玩时间：</txt.gameTime>
 		<txt.mostPlayed>最常玩：</txt.mostPlayed>
 		<txt.lastPlayed>上次游玩：</txt.lastPlayed>
 	</variables>

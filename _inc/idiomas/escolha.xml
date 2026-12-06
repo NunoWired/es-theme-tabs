@@ -11,6 +11,9 @@
 		<txt.players>Players: </txt.players>
 		<txt.playedA>Played </txt.playedA>
 		<txt.playedB>x</txt.playedB>
+		<txt.playedOfA>Played: </txt.playedOfA>
+		<txt.playedOfB> of </txt.playedOfB>
+		<txt.gameTime>Time played: </txt.gameTime>
 		<txt.mostPlayed>Most played: </txt.mostPlayed>
 		<txt.lastPlayed>Last played: </txt.lastPlayed>
 	</variables>
@@ -23,6 +26,9 @@
 		<txt.players>Joueurs : </txt.players>
 		<txt.playedA>Joué </txt.playedA>
 		<txt.playedB> fois</txt.playedB>
+		<txt.playedOfA>Joués : </txt.playedOfA>
+		<txt.playedOfB> sur </txt.playedOfB>
+		<txt.gameTime>Temps de jeu : </txt.gameTime>
 		<txt.mostPlayed>Le plus joué : </txt.mostPlayed>
 		<txt.lastPlayed>Dernière partie : </txt.lastPlayed>
 	</variables>
@@ -35,6 +41,9 @@
 		<txt.players>Jugadores: </txt.players>
 		<txt.playedA>Jugado </txt.playedA>
 		<txt.playedB> veces</txt.playedB>
+		<txt.playedOfA>Jugados: </txt.playedOfA>
+		<txt.playedOfB> de </txt.playedOfB>
+		<txt.gameTime>Tiempo jugado: </txt.gameTime>
 		<txt.mostPlayed>Más jugado: </txt.mostPlayed>
 		<txt.lastPlayed>Última vez: </txt.lastPlayed>
 	</variables>
@@ -47,6 +56,9 @@
 		<txt.players>Jogadores: </txt.players>
 		<txt.playedA>Jogado </txt.playedA>
 		<txt.playedB>x</txt.playedB>
+		<txt.playedOfA>Jogados: </txt.playedOfA>
+		<txt.playedOfB> de </txt.playedOfB>
+		<txt.gameTime>Tempo jogado: </txt.gameTime>
 		<txt.mostPlayed>Mais jogado: </txt.mostPlayed>
 		<txt.lastPlayed>Última vez: </txt.lastPlayed>
 	</variables>
@@ -59,6 +71,9 @@
 		<txt.players>Spieler: </txt.players>
 		<txt.playedA></txt.playedA>
 		<txt.playedB>× gespielt</txt.playedB>
+		<txt.playedOfA>Gespielt: </txt.playedOfA>
+		<txt.playedOfB> von </txt.playedOfB>
+		<txt.gameTime>Spielzeit: </txt.gameTime>
 		<txt.mostPlayed>Meistgespielt: </txt.mostPlayed>
 		<txt.lastPlayed>Zuletzt gespielt: </txt.lastPlayed>
 	</variables>
@@ -71,6 +86,9 @@
 		<txt.players>Giocatori: </txt.players>
 		<txt.playedA>Giocato </txt.playedA>
 		<txt.playedB> volte</txt.playedB>
+		<txt.playedOfA>Giocati: </txt.playedOfA>
+		<txt.playedOfB> su </txt.playedOfB>
+		<txt.gameTime>Tempo di gioco: </txt.gameTime>
 		<txt.mostPlayed>Più giocato: </txt.mostPlayed>
 		<txt.lastPlayed>Ultima partita: </txt.lastPlayed>
 	</variables>
@@ -83,6 +101,9 @@
 		<txt.players>人数：</txt.players>
 		<txt.playedA>プレイ </txt.playedA>
 		<txt.playedB>回</txt.playedB>
+		<txt.playedOfA>プレイ済み：</txt.playedOfA>
+		<txt.playedOfB> / </txt.playedOfB>
+		<txt.gameTime>プレイ時間：</txt.gameTime>
 		<txt.mostPlayed>最もプレイ：</txt.mostPlayed>
 		<txt.lastPlayed>最終プレイ：</txt.lastPlayed>
 	</variables>
@@ -95,6 +116,9 @@
 		<txt.players>인원: </txt.players>
 		<txt.playedA>플레이 </txt.playedA>
 		<txt.playedB>회</txt.playedB>
+		<txt.playedOfA>플레이함: </txt.playedOfA>
+		<txt.playedOfB> / </txt.playedOfB>
+		<txt.gameTime>플레이 시간: </txt.gameTime>
 		<txt.mostPlayed>가장 많이 플레이: </txt.mostPlayed>
 		<txt.lastPlayed>마지막 플레이: </txt.lastPlayed>
 	</variables>
@@ -107,6 +131,9 @@
 		<txt.players>人数：</txt.players>
 		<txt.playedA>游玩 </txt.playedA>
 		<txt.playedB>次</txt.playedB>
+		<txt.playedOfA>已玩：</txt.playedOfA>
+		<txt.playedOfB> / </txt.playedOfB>
+		<txt.gameTime>游玩时间：</txt.gameTime>
 		<txt.mostPlayed>最常玩：</txt.mostPlayed>
 		<txt.lastPlayed>上次游玩：</txt.lastPlayed>
 	</variables>

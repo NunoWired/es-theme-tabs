@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Screen shown when a game is launched: dark background with the theme logo -->
+<!-- Screen shown when a game is launched: the open folder of the game's system,
+     like the games screen, with the cover and the name of the game.
+     This file is loaded on its own (no theme.xml, no ${system.theme} variable):
+     the system folder comes from the {system:theme} binding, and firstfile()
+     picks the first file that exists. -->
 <theme>
 	<formatVersion>7</formatVersion>
 	<view name="splash">
@@ -11,14 +15,63 @@
 			<visible>false</visible>
 		</image>
 
-		<image name="logosplash" extra="true">
-			<path>./_inc/assets/logo-tabs.svg</path>
-			<origin>0.5 0.5</origin>
-			<pos>0.5 0.5</pos>
-			<maxSize>0.34 0.34</maxSize>
-			<linearSmooth>true</linearSmooth>
+		<!-- Open folder over the whole screen; the tab on top of its left edge -->
+		<image name="pasta-aberta" extra="true">
+			<path>firstfile("${themePath}/systems/" + {system:theme} + "/_inc/pasta-aberta.svg", "${themePath}/auto/" + {system:theme} + "/_inc/pasta-aberta.svg", "${themePath}/_inc/pastas/pasta-aberta-padrao.svg")</path>
+			<pos>0 0</pos>
+			<origin>0 0</origin>
+			<size>1 1</size>
 			<zIndex>1</zIndex>
 		</image>
+		<!-- maxSize: the tab keeps its shape on any screen ratio -->
+		<image name="pasta-aba" extra="true">
+			<path>firstfile("${themePath}/systems/" + {system:theme} + "/_inc/aba.svg", "${themePath}/auto/" + {system:theme} + "/_inc/aba.svg", "${themePath}/_inc/pastas/aba-padrao.svg")</path>
+			<pos>0 0</pos>
+			<origin>0 0</origin>
+			<maxSize>0.5 1</maxSize>
+			<linearSmooth>true</linearSmooth>
+			<zIndex>2</zIndex>
+		</image>
+
+		<!-- Cover: 2D box, then 3D box, then the game image, then the theme's
+		     "no image" folder -->
+		<image name="capa" extra="true">
+			<path>firstfile({game:boxart}, {game:thumbnail}, {game:image}, "${themePath}/_inc/images/sem-imagem.svg")</path>
+			<origin>0.5 0.5</origin>
+			<pos>0.55 0.43</pos>
+			<maxSize>0.5 0.62</maxSize>
+			<linearSmooth>true</linearSmooth>
+			<zIndex>3</zIndex>
+		</image>
+
+		<!-- Game name and system name. A light shadow keeps the white text
+		     readable on the yellow folder (Pokemon Mini). -->
+		<text name="nome" extra="true">
+			<text>{game:name}</text>
+			<origin>0.5 0.5</origin>
+			<pos>0.55 0.83</pos>
+			<size>0.8 0.08</size>
+			<alignment>center</alignment>
+			<fontPath>./_inc/fonts/RedHatDisplay-Regular.ttf</fontPath>
+			<fontSize>0.06</fontSize>
+			<color>ffffffff</color>
+			<glowColor>00000050</glowColor>
+			<glowSize>2</glowSize>
+			<zIndex>4</zIndex>
+		</text>
+		<text name="sistema" extra="true">
+			<text>{system:fullName}</text>
+			<origin>0.5 0.5</origin>
+			<pos>0.55 0.9</pos>
+			<size>0.8 0.05</size>
+			<alignment>center</alignment>
+			<fontPath>./_inc/fonts/RedHatDisplay-Regular.ttf</fontPath>
+			<fontSize>0.036</fontSize>
+			<color>ffffffc8</color>
+			<glowColor>00000050</glowColor>
+			<glowSize>2</glowSize>
+			<zIndex>4</zIndex>
+		</text>
 
 		<text name="label">
 			<color>00000000</color>
