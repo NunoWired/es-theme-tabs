@@ -152,8 +152,4 @@
 		<info.item3.valor>""</info.item3.valor>
 	</variables>
 
-	<!-- The whole line, used by theme.xml (info-line) -->
-	<variables>
-		<info.linha>(${info.item1.vazio} + ${info.item2.vazio} * 2 + ${info.item3.vazio} * 4) == 0 ? ${info.item1.valor} + " • " + ${info.item2.valor} + " • " + ${info.item3.valor} : (${info.item1.vazio} + ${info.item2.vazio} * 2 + ${info.item3.vazio} * 4) == 1 ? ${info.item2.valor} + " • " + ${info.item3.valor} : (${info.item1.vazio} + ${info.item2.vazio} * 2 + ${info.item3.vazio} * 4) == 2 ? ${info.item1.valor} + " • " + ${info.item3.valor} : (${info.item1.vazio} + ${info.item2.vazio} * 2 + ${info.item3.vazio} * 4) == 3 ? ${info.item3.valor} : (${info.item1.vazio} + ${info.item2.vazio} * 2 + ${info.item3.vazio} * 4) == 4 ? ${info.item1.valor} + " • " + ${info.item2.valor} : (${info.item1.vazio} + ${info.item2.vazio} * 2 + ${info.item3.vazio} * 4) == 5 ? ${info.item2.valor} : (${info.item1.vazio} + ${info.item2.vazio} * 2 + ${info.item3.vazio} * 4) == 6 ? ${info.item1.valor} : ""</info.linha>
-	</variables>
 </theme>

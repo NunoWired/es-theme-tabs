@@ -78,8 +78,8 @@ Structure:
 	</subset>
 
 	<!-- Info line below the game name: what goes in each item.
-	     _inc/system/info-line.xml turns the choices into ${info.linha};
-	     it must come before the views, which use these variables. -->
+	     _inc/system/info-line.xml turns each choice into ${info.itemN.vazio}
+	     and ${info.itemN.valor}; it must come before the views, which use them. -->
 	<subset name="infoItem1" displayName="${subset.infoItem1}">
 		<include name="ano" displayName="${info.year}"/>
 		<include name="genero" displayName="${info.genre}"/>
@@ -830,9 +830,12 @@ Structure:
 
 		<!-- Info line, centered below the name. The items come from the
 		     "Info line: item 1/2/3" options; empty items are skipped
-		     (_inc/system/info-line.xml, made by tools/gerar-info-linha.py). -->
+		     (_inc/system/info-line.xml). The text below is written by
+		     tools/gerar-info-linha.py: it cannot be a variable, because Batocera
+		     evaluates such variables when the theme loads (no game yet) and keeps
+		     an empty result. -->
 		<text name="info-line" extra="true">
-			<text>${info.linha}</text>
+			<text>(${info.item1.vazio} + ${info.item2.vazio} * 2 + ${info.item3.vazio} * 4) == 0 ? ${info.item1.valor} + " • " + ${info.item2.valor} + " • " + ${info.item3.valor} : (${info.item1.vazio} + ${info.item2.vazio} * 2 + ${info.item3.vazio} * 4) == 1 ? ${info.item2.valor} + " • " + ${info.item3.valor} : (${info.item1.vazio} + ${info.item2.vazio} * 2 + ${info.item3.vazio} * 4) == 2 ? ${info.item1.valor} + " • " + ${info.item3.valor} : (${info.item1.vazio} + ${info.item2.vazio} * 2 + ${info.item3.vazio} * 4) == 3 ? ${info.item3.valor} : (${info.item1.vazio} + ${info.item2.vazio} * 2 + ${info.item3.vazio} * 4) == 4 ? ${info.item1.valor} + " • " + ${info.item2.valor} : (${info.item1.vazio} + ${info.item2.vazio} * 2 + ${info.item3.vazio} * 4) == 5 ? ${info.item2.valor} : (${info.item1.vazio} + ${info.item2.vazio} * 2 + ${info.item3.vazio} * 4) == 6 ? ${info.item1.valor} : ""</text>
 			<pos>0.53 0.935</pos>
 			<pos ifSubset="aspect-ratio:4-3">0.54 0.935</pos>
 			<pos ifSubset="aspect-ratio:1-1">0.553 0.935</pos>
