@@ -178,11 +178,16 @@ GitHub:      	https://github.com/20GotoTen/es-theme-retrofix-mini
 	<view name="system, grid">
 		<image name="logo">
 			<linearSmooth>true</linearSmooth>		
-			<path>./${system.theme}/_inc/mainlogo.svg</path>
-			<path ifSubset="artworkregion:JP">./${system.theme}/_inc/mainlogo-jp.svg</path>
-			<path ifSubset="artworkregion:US">./${system.theme}/_inc/mainlogo-us.svg</path>
-			<path ifSubset="artworkregion:EU">./${system.theme}/_inc/mainlogo-eu.svg</path>
-			<path ifSubset="artworkregion:MIX">./${system.theme}/_inc/mainlogo.svg</path>
+			<path>./systems/${system.theme}/_inc/mainlogo.svg</path>
+			<path>./auto/${system.theme}/_inc/mainlogo.svg</path>
+			<path ifSubset="artworkregion:JP">./systems/${system.theme}/_inc/mainlogo-jp.svg</path>
+			<path ifSubset="artworkregion:JP">./auto/${system.theme}/_inc/mainlogo-jp.svg</path>
+			<path ifSubset="artworkregion:US">./systems/${system.theme}/_inc/mainlogo-us.svg</path>
+			<path ifSubset="artworkregion:US">./auto/${system.theme}/_inc/mainlogo-us.svg</path>
+			<path ifSubset="artworkregion:EU">./systems/${system.theme}/_inc/mainlogo-eu.svg</path>
+			<path ifSubset="artworkregion:EU">./auto/${system.theme}/_inc/mainlogo-eu.svg</path>
+			<path ifSubset="artworkregion:MIX">./systems/${system.theme}/_inc/mainlogo.svg</path>
+			<path ifSubset="artworkregion:MIX">./auto/${system.theme}/_inc/mainlogo.svg</path>
 		</image>
 	</view>
 
@@ -379,7 +384,8 @@ GitHub:      	https://github.com/20GotoTen/es-theme-retrofix-mini
 			<size ifSubset="aspect-ratio:4-3">0 1</size>
 			<size ifSubset="aspect-ratio:16-9">0.770833333333333 0</size>
 		<!--	<path>./_inc/assets/defaultbg.png</path>-->
-			<path>./${system.theme}/_inc/bg.jpg</path>
+			<path>./systems/${system.theme}/_inc/bg.jpg</path>
+			<path>./auto/${system.theme}/_inc/bg.jpg</path>
 			<linearSmooth>true</linearSmooth>
 		</image>
 
@@ -504,11 +510,16 @@ GitHub:      	https://github.com/20GotoTen/es-theme-retrofix-mini
 
 		<image name="gamemarker" extra="static">
 			<path>./_inc/assets/marker.png</path>
-			<path>./${system.theme}/_inc/marker.png</path>
-			<path ifSubset="artworkregion:JP">./${system.theme}/_inc/marker-jp.png</path>
-			<path ifSubset="artworkregion:US">./${system.theme}/_inc/marker-us.png</path>	
-			<path ifSubset="artworkregion:EU">./${system.theme}/_inc/marker-eu.png</path>	
-			<path ifSubset="artworkregion:MIX">./${system.theme}/_inc/marker.png</path>
+			<path>./systems/${system.theme}/_inc/marker.png</path>
+			<path>./auto/${system.theme}/_inc/marker.png</path>
+			<path ifSubset="artworkregion:JP">./systems/${system.theme}/_inc/marker-jp.png</path>
+			<path ifSubset="artworkregion:JP">./auto/${system.theme}/_inc/marker-jp.png</path>
+			<path ifSubset="artworkregion:US">./systems/${system.theme}/_inc/marker-us.png</path>
+			<path ifSubset="artworkregion:US">./auto/${system.theme}/_inc/marker-us.png</path>	
+			<path ifSubset="artworkregion:EU">./systems/${system.theme}/_inc/marker-eu.png</path>
+			<path ifSubset="artworkregion:EU">./auto/${system.theme}/_inc/marker-eu.png</path>	
+			<path ifSubset="artworkregion:MIX">./systems/${system.theme}/_inc/marker.png</path>
+			<path ifSubset="artworkregion:MIX">./auto/${system.theme}/_inc/marker.png</path>
 			<size>0.018 0.35</size>
 			<pos>0 0.5</pos>
 			<linearSmooth>true</linearSmooth>
@@ -519,7 +530,7 @@ GitHub:      	https://github.com/20GotoTen/es-theme-retrofix-mini
 
 
 		<image name="syslogoBG" extra="static">
-			<path>./../_inc/assets/syslogoBG.png</path>
+			<path>./_inc/assets/syslogoBG.png</path>
 			<size>0.2291666666666667 0.35</size>
 			<pos>0 0.5</pos>
 			<origin>0 0.5</origin>
@@ -880,6 +891,15 @@ GitHub:      	https://github.com/20GotoTen/es-theme-retrofix-mini
 
 
 	<include>./_inc/system/overrides/${system.theme}.xml</include>
+
+	<!-- Pastas dos sistemas: consoles em systems/, colecoes em auto/.
+	     Nao ha mais <sistema>/theme.xml na raiz: o Batocera usa este theme.xml
+	     para todos os sistemas, e ${system.theme} aponta para a pasta certa.
+	     Ajustes proprios de um sistema ficam em <pasta>/<sistema>/system.xml
+	     (quando o arquivo nao existe, o include e ignorado). -->
+	<include>./_inc/system/hidenames.xml</include>
+	<include>./systems/${system.theme}/system.xml</include>
+	<include>./auto/${system.theme}/system.xml</include>
 
 
 	

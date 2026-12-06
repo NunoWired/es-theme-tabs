@@ -6,38 +6,39 @@
 
 <view name="grid">
 		<image name="secondaryBtn" extra="static">		
-			<path>./_inc/assets/a-button.png</path>
-			<path>./../_inc/assets/a-button.png</path>
-			<path>./../${system.theme}/_inc/a-button.png</path>
+			<path>./../assets/a-button.png</path>
+			<path>./../../systems/${system.theme}/_inc/a-button.png</path>
+			<path>./../../auto/${system.theme}/_inc/a-button.png</path>
 			<path ifSubset="buttonSet:Red Buttons">./buttons/red/a-button.png</path>
 			<path ifSubset="buttonSet:Blue Buttons">./buttons/blue/a-button.png</path>
 			<path ifSubset="buttonSet:Black Buttons">./buttons/black/a-button.png</path>
 			<path ifSubset="buttonSet:Cyan Buttons">./buttons/cyan/a-button.png</path>
 			<path ifSubset="buttonSet:Green Buttons">./buttons/green/a-button.png</path>
 			<path ifSubset="buttonSet:Yellow Buttons">./buttons/yellow/a-button.png</path>
-			<path ifSubset="buttonSet:Master System">./../../mastersystem/_inc/a-button.png</path>
-			<path ifSubset="buttonSet:SG-1000">./../../sg-1000/_inc/a-button.png</path>
-			<path ifSubset="buttonSet:Snes">./../../snes/_inc/a-button.png</path>
-			<path ifSubset="buttonSet:Neo Geo">./../../neogeo/_inc/a-button.png</path>
-			<path ifSubset="buttonSet:Neo Geo Pocket Color">./../../ngpc/_inc/a-button.png</path>
-			<path ifSubset="buttonSet:Mega Drive / 32x / Mega CD">./../../megadrive/_inc/a-button.png</path>
-			<path ifSubset="buttonSet:Atari 800 / 2600 / 5200">./../../atari2600/_inc/a-button.png</path>
-			<path ifSubset="buttonSet:Atari 7800">./../../atari7800/_inc/a-button.png</path>
-			<path ifSubset="buttonSet:Atari Jaguar">./../../atarijaguar/_inc/a-button.png</path>
-			<path ifSubset="buttonSet:NES">./../../nes/_inc/a-button.png</path>
-			<path ifSubset="buttonSet:PC Engine / PC Engine CD">./../../pcengine/_inc/a-button.png</path>
-			<path ifSubset="buttonSet:Super Grafx">./../../supergrafx/_inc/a-button.png</path>
-			<path ifSubset="buttonSet:GameBoy">./../../gb/_inc/a-button.png</path>
-			<path ifSubset="buttonSet:GameBoy Advance">./../../gba/_inc/a-button.png</path>
-			<path ifSubset="buttonSet:Nintendo 64">./../../n64/_inc/a-button.png</path>
-			<path ifSubset="buttonSet:3DO">./../../3do/_inc/a-button.png</path>
-			<path ifSubset="buttonSet:Odyssey 2 / Videopac">./../../videopacplus/_inc/a-button.png</path>
-			<path ifSubset="buttonSet:Dreamcast">./../../dreamcast/_inc/a-button.png</path>
-			<path ifSubset="buttonSet:Wii">./../../wii/_inc/a-button.png</path>
-			<path ifSubset="buttonSet:Gamecube">./../../gc/_inc/a-button.png</path>
-			<path ifSubset="buttonSet:MSX">./../../msx/_inc/a-button.png</path>
-			<path ifSubset="buttonSet:Vectrex">./../../vectrex/_inc/a-button.png</path>
-			<path ifSubset="artworkregion:US">./../../${system.theme}/_inc/a-button-us.png</path>
+			<path ifSubset="buttonSet:Master System">./../../systems/mastersystem/_inc/a-button.png</path>
+			<path ifSubset="buttonSet:SG-1000">./../../systems/sg-1000/_inc/a-button.png</path>
+			<path ifSubset="buttonSet:Snes">./../../systems/snes/_inc/a-button.png</path>
+			<path ifSubset="buttonSet:Neo Geo">./../../systems/neogeo/_inc/a-button.png</path>
+			<path ifSubset="buttonSet:Neo Geo Pocket Color">./../../systems/ngpc/_inc/a-button.png</path>
+			<path ifSubset="buttonSet:Mega Drive / 32x / Mega CD">./../../systems/megadrive/_inc/a-button.png</path>
+			<path ifSubset="buttonSet:Atari 800 / 2600 / 5200">./../../systems/atari2600/_inc/a-button.png</path>
+			<path ifSubset="buttonSet:Atari 7800">./../../systems/atari7800/_inc/a-button.png</path>
+			<path ifSubset="buttonSet:Atari Jaguar">./../../systems/atarijaguar/_inc/a-button.png</path>
+			<path ifSubset="buttonSet:NES">./../../systems/nes/_inc/a-button.png</path>
+			<path ifSubset="buttonSet:PC Engine / PC Engine CD">./../../systems/pcengine/_inc/a-button.png</path>
+			<path ifSubset="buttonSet:Super Grafx">./../../systems/supergrafx/_inc/a-button.png</path>
+			<path ifSubset="buttonSet:GameBoy">./../../systems/gb/_inc/a-button.png</path>
+			<path ifSubset="buttonSet:GameBoy Advance">./../../systems/gba/_inc/a-button.png</path>
+			<path ifSubset="buttonSet:Nintendo 64">./../../systems/n64/_inc/a-button.png</path>
+			<path ifSubset="buttonSet:3DO">./../../systems/3do/_inc/a-button.png</path>
+			<path ifSubset="buttonSet:Odyssey 2 / Videopac">./../../systems/videopacplus/_inc/a-button.png</path>
+			<path ifSubset="buttonSet:Dreamcast">./../../systems/dreamcast/_inc/a-button.png</path>
+			<path ifSubset="buttonSet:Wii">./../../systems/wii/_inc/a-button.png</path>
+			<path ifSubset="buttonSet:Gamecube">./../../systems/gc/_inc/a-button.png</path>
+			<path ifSubset="buttonSet:MSX">./../../systems/msx/_inc/a-button.png</path>
+			<path ifSubset="buttonSet:Vectrex">./../../systems/vectrex/_inc/a-button.png</path>
+			<path ifSubset="artworkregion:US">./../../systems/${system.theme}/_inc/a-button-us.png</path>
+			<path ifSubset="artworkregion:US">./../../auto/${system.theme}/_inc/a-button-us.png</path>
 			<zIndex>100</zIndex>
 		</image>
 </view>
