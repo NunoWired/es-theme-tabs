@@ -1,0 +1,29 @@
+<theme>
+	<formatVersion>7</formatVersion>
+
+	<!-- Yellow folder: dark logo and texts, on both screens -->
+	<view name="system">
+		<image name="pasta-logo" extra="true">
+			<path>./_inc/mainlogo.svg</path>
+			<path>./_inc/logo-preto.svg</path>
+		</image>
+		<text name="pasta-total" extra="true">
+			<color>1e1e1eff</color>
+		</text>
+		<text name="pasta-masterizados" extra="true">
+			<color>1e1e1ed9</color>
+		</text>
+		<text name="pasta-fabricante, pasta-ano" extra="true">
+			<color>1e1e1ea6</color>
+		</text>
+	</view>
+
+	<view name="grid">
+		<text name="md_name">
+			<color>1e1e1eff</color>
+		</text>
+		<text name="info-line" extra="true">
+			<color>1e1e1ec8</color>
+		</text>
+	</view>
+</theme>

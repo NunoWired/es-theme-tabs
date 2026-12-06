@@ -1,0 +1,194 @@
+"""Generates the tabs and folder bodies of the home screen (systems).
+
+Usage:  python tools/gerar-pastas.py      (needs the fonttools package)
+
+For each system in the SISTEMAS table it creates, in the system's _inc folder:
+  aba.svg    narrow, tall tab in the system color, with the name rotated
+             (read from bottom to top, like a book spine)
+  pasta.svg  body of the selected system's folder, in the same color
+  pasta-aberta.svg  wider body, for the games screen (open folder)
+It also creates _inc/pastas/aba-padrao.svg and pasta-padrao.svg, used by
+systems that are not in the table, and _inc/assets/logo-tabs.svg.
+Collections (tools/textos.py, ABAS): aba-<lang>.svg with the translated name, and
+logo-branco-<lang>.svg (star + "Favorites") for auto-favorites; logo-branco.svg
+is the English one.
+Japanese, Korean and Chinese use Noto Sans JP/KR/SC Bold (OFL license), only to
+generate the outlines: put the static .ttf files in the folder named by the
+FONTES_CJK environment variable (NotoSans-jp-Bold.ttf, NotoSans-kr-Bold.ttf,
+NotoSans-sc-Bold.ttf). Without it, those languages are not generated again
+(the existing files are kept).
+Names become outlines (path): EmulationStation does not draw <text> in SVG.
+Sizes in pixels of a 1280 x 720 (16:9) screen.
+"""
+import os
+import re
+import sys
+from fontTools.ttLib import TTFont
+from fontTools.pens.svgPathPen import SVGPathPen
+from fontTools.pens.transformPen import TransformPen
+
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+FONTE = os.path.join(RAIZ, '_inc', 'fonts', 'RedHatDisplay-Bold.ttf')
+
+ABA_L, ABA_A = 77, 720      # 0.06 x 1.0 of the screen
+PASTA_L, PASTA_A = 973, 720  # 0.76 x 1.0 of the screen (closed folder, home screen)
+ABERTA_L = 1203              # 0.94 x 1.0 of the screen (open folder, games screen)
+RAIO = 12
+
+BRANCO, ESCURO = '#ffffff', '#1e1e1e'
+# folder: (name on the tab, folder color, text color)
+SISTEMAS = {
+    'systems/atari2600':    ('Atari 2600',           '#8a5a2b', BRANCO),
+    'systems/wonderswan':   ('WonderSwan',           '#1f6fb2', BRANCO),
+    'systems/pcengine':     ('PC Engine',            '#e07b00', BRANCO),
+    'systems/nes':          ('NES',                  '#c4161c', BRANCO),
+    'systems/gb':           ('Game Boy',             '#6f7f32', BRANCO),
+    'systems/snes':         ('Super Nintendo',       '#5b3e8f', BRANCO),
+    'systems/n64':          ('Nintendo 64',          '#2b8a3e', BRANCO),
+    'systems/gbc':          ('Game Boy Color',       '#00999a', BRANCO),
+    'systems/gba':          ('Game Boy Advance',     '#4b3f9e', BRANCO),
+    'systems/pokemini':     ('Pokémon Mini',         '#f2c200', ESCURO),
+    'systems/mastersystem': ('Master System',        '#c8102e', BRANCO),
+    'systems/megadrive':    ('Mega Drive',           '#1d4fa0', BRANCO),
+    'systems/gamegear':     ('Game Gear',            '#3a3a3a', BRANCO),
+    'systems/segacd':       ('Mega CD',              '#4a6fa5', BRANCO),
+    'systems/saturn':       ('Saturn',               '#3b4a8c', BRANCO),
+    'systems/ngpc':         ('Neo Geo Pocket Color', '#00428a', BRANCO),
+    'systems/psx':          ('PlayStation',          '#5f6b7a', BRANCO),
+    'systems/psp':          ('PSP',                  '#222831', BRANCO),
+    'auto/auto-allgames':   ('Todos os Jogos',       '#455a64', BRANCO),
+    'auto/auto-favorites':  ('Favoritos',            '#b8901e', BRANCO),
+}
+PADRAO = ('', '#5a5f66', BRANCO)
+
+class Fonte:
+    def __init__(self, caminho):
+        f = TTFont(caminho)
+        self.glifos, self.cmap = f.getGlyphSet(), f.getBestCmap()
+        self.upm, self.cap = f['head'].unitsPerEm, f['OS/2'].sCapHeight
+
+    def largura(self, texto, tamanho):
+        return sum(self.glifos[self.cmap[ord(c)]].width for c in texto) * tamanho / self.upm
+
+    def contorno(self, texto, tamanho, x, base):
+        """Path commands for the text, starting at x, on the baseline."""
+        e = tamanho / self.upm
+        caneta = SVGPathPen(self.glifos)
+        for c in texto:
+            g = self.cmap[ord(c)]
+            self.glifos[g].draw(TransformPen(caneta, (e, 0, 0, -e, x, base)))
+            x += self.glifos[g].width * e
+        return caneta.getCommands()
+
+fonte = Fonte(FONTE)
+FONTES_CJK = os.environ.get('FONTES_CJK', '')
+ARQ_CJK = {'ja': 'NotoSans-jp-Bold.ttf', 'ko': 'NotoSans-kr-Bold.ttf', 'zh': 'NotoSans-sc-Bold.ttf'}
+
+def fonte_do_idioma(codigo):
+    """Font for the language, or None if the CJK font is not available."""
+    if codigo not in ARQ_CJK:
+        return fonte
+    caminho = os.path.join(FONTES_CJK, ARQ_CJK[codigo])
+    return Fonte(caminho) if FONTES_CJK and os.path.exists(caminho) else None
+
+def nome_girado(texto, tamanho, cor, f=fonte):
+    """Horizontal name, rotated -90 degrees and centered on the tab."""
+    if not texto:
+        return ''
+    while f.largura(texto, tamanho) > ABA_A - 80 and tamanho > 16:
+        tamanho -= 1
+    d = f.contorno(texto, tamanho, -f.largura(texto, tamanho) / 2, f.cap * tamanho / f.upm / 2)
+    return (f'<g transform="translate({ABA_L / 2 - 3} {ABA_A / 2}) rotate(-90)">'
+            f'<path d="{d}" fill="{cor}"/></g>')
+
+def aba(nome, cor, cor_texto, f=fonte):
+    r = RAIO
+    forma = (f'M{r} 0 H{ABA_L} V{ABA_A} H{r} Q0 {ABA_A} 0 {ABA_A - r} V{r} Q0 0 {r} 0 Z')
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{ABA_L}" height="{ABA_A}" viewBox="0 0 {ABA_L} {ABA_A}">
+  <path d="{forma}" fill="{cor}"/>
+  <rect x="{ABA_L - 7}" y="0" width="7" height="{ABA_A}" fill="#000000" fill-opacity="0.22"/>
+  {nome_girado(nome, 30, cor_texto, f)}
+</svg>
+'''
+
+def pasta(cor, largura=PASTA_L):
+    r = RAIO * 2
+    forma = (f'M0 0 H{largura - r} Q{largura} 0 {largura} {r} V{PASTA_A - r} '
+             f'Q{largura} {PASTA_A} {largura - r} {PASTA_A} H0 Z')
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{largura}" height="{PASTA_A}" viewBox="0 0 {largura} {PASTA_A}">
+  <path d="{forma}" fill="{cor}"/>
+</svg>
+'''
+
+def grava(caminho, conteudo):
+    os.makedirs(os.path.dirname(caminho), exist_ok=True)
+    with open(caminho, 'w', encoding='utf-8', newline='') as f:
+        f.write(conteudo)
+
+for pasta_sis, (nome, cor, cor_texto) in SISTEMAS.items():
+    base = os.path.join(RAIZ, pasta_sis, '_inc')
+    grava(os.path.join(base, 'aba.svg'), aba(nome, cor, cor_texto))
+    grava(os.path.join(base, 'pasta.svg'), pasta(cor))
+    grava(os.path.join(base, 'pasta-aberta.svg'), pasta(cor, ABERTA_L))
+nome, cor, cor_texto = PADRAO
+grava(os.path.join(RAIZ, '_inc', 'pastas', 'aba-padrao.svg'), aba(nome, cor, cor_texto))
+grava(os.path.join(RAIZ, '_inc', 'pastas', 'pasta-padrao.svg'), pasta(cor))
+grava(os.path.join(RAIZ, '_inc', 'pastas', 'pasta-aberta-padrao.svg'), pasta(cor, ABERTA_L))
+
+
+# "Tabs" logo (loading screens): one tab per system, in the table colors,
+# and the theme name below (as outlines, no <text>).
+def texto_path(texto, tamanho, x0, base, cor):
+    d = fonte.contorno(texto, tamanho, x0 - fonte.largura(texto, tamanho) / 2, base)
+    return f'<path d="{d}" fill="{cor}"/>'
+
+def logo():
+    cores = [cor for _, cor, _ in SISTEMAS.values()]
+    lb, gap, alt, r = 24, 4, 140, 6
+    w = len(cores) * (lb + gap) - gap
+    abas = ''.join(
+        f'<path d="M{i * (lb + gap)} {alt} V{r} Q{i * (lb + gap)} 0 {i * (lb + gap) + r} 0 '
+        f'H{i * (lb + gap) + lb - r} Q{i * (lb + gap) + lb} 0 {i * (lb + gap) + lb} {r} V{alt} Z" fill="{c}"/>'
+        for i, c in enumerate(cores))
+    h = alt + 150
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">\n'
+            f'  {abas}\n  {texto_path("Tabs", 130, w / 2, h - 18, "#ffffff")}\n</svg>\n')
+
+grava(os.path.join(RAIZ, '_inc', 'assets', 'logo-tabs.svg'), logo())
+print(f'{len(SISTEMAS)} systems + default + logo')
+
+# Translated versions of the collections
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from textos import CODIGOS, ABAS  # noqa: E402
+
+# Star (same points as _inc/images/estrela.svg), 100 x 100, scaled down in the logo
+ESTRELA = ('<g transform="translate(7 7.5) scale(0.26)"><path d="M50.00 2.00 L61.76 33.82 '
+           'L95.65 35.17 L69.02 56.18 L78.21 88.83 L50.00 70.00 L21.79 88.83 L30.98 56.18 '
+           'L4.35 35.17 L38.24 33.82 Z" fill="#ffffff"/></g>')
+
+def logo_favoritos(nome, f):
+    """Star + name, white, in italics."""
+    tamanho = 22
+    larg = 40 + f.largura(nome, tamanho) + 8
+    d = f.contorno(nome, tamanho, 0, 0)
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {larg:.1f} 40">\n'
+            f'  <!-- Favorites collection -->\n  {ESTRELA}\n'
+            f'  <g transform="translate(40 27.5) skewX(-10)"><path d="{d}" fill="#ffffff"/></g>\n</svg>\n')
+
+pulados = set()
+for pasta_sis, nomes in ABAS.items():
+    _, cor, cor_texto = SISTEMAS[pasta_sis]
+    base = os.path.join(RAIZ, pasta_sis, '_inc')
+    for codigo, nome in zip(CODIGOS, nomes):
+        f = fonte_do_idioma(codigo)
+        if f is None:
+            pulados.add(codigo)
+            continue
+        grava(os.path.join(base, f'aba-{codigo}.svg'), aba(nome, cor, cor_texto, f))
+        if pasta_sis == 'auto/auto-favorites':
+            logo = logo_favoritos(nome, f)
+            grava(os.path.join(base, f'logo-branco-{codigo}.svg'), logo)
+            if codigo == 'en':
+                grava(os.path.join(base, 'logo-branco.svg'), logo)
+print('translated collections: ' + ', '.join(c for c in CODIGOS if c not in pulados)
+      + (f' (no FONTES_CJK, skipped: {", ".join(sorted(pulados))})' if pulados else ''))

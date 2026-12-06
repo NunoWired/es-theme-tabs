@@ -1,37 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Screen shown when a game is launched: dark background with the theme logo -->
 <theme>
-  <formatVersion>7</formatVersion>
-  <view name="splash">
-   
-    <splash name="splash">
-      <backgroundColor>000000FF</backgroundColor>
-    </splash>
+	<formatVersion>7</formatVersion>
+	<view name="splash">
+		<splash name="splash">
+			<backgroundColor>141414FF</backgroundColor>
+		</splash>
 
-    <image name="background">
-     <origin>0 0</origin>
-     <roundCorners>0</roundCorners>
-     <pos>0 0</pos>
-     <size>1 1</size>
-     <path>./_inc/assets/background.png</path>
-     <zIndex>0</zIndex>
-   </image>
+		<image name="background">
+			<visible>false</visible>
+		</image>
 
-   <image name="logosplash" extra="true">
-    <origin>0 0 </origin>
-    <pos>0 0</pos>
-    <size>1 1</size>
-    <path>./_inc/assets/splashloading.png</path>
-    <zIndex>1</zIndex>
-  </image>
+		<image name="logosplash" extra="true">
+			<path>./_inc/assets/logo-tabs.svg</path>
+			<origin>0.5 0.5</origin>
+			<pos>0.5 0.5</pos>
+			<maxSize>0.34 0.34</maxSize>
+			<linearSmooth>true</linearSmooth>
+			<zIndex>1</zIndex>
+		</image>
 
-  <text name="label">
-    <color>00000000</color>
-    <fontSize>0</fontSize>
-    <glowColor>00000000</glowColor>
-    <glowSize>2</glowSize>
-    <glowOffset>1</glowOffset>
-    <pos>-2 -2</pos>
-  </text>
-
-</view>
+		<text name="label">
+			<color>00000000</color>
+			<fontSize>0</fontSize>
+			<pos>-2 -2</pos>
+		</text>
+	</view>
 </theme>

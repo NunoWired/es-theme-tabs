@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 100 100">
+  <!-- Default user picture (shown when there is no RetroAchievements picture) -->
+  <circle cx="50" cy="50" r="50" fill="#000000" fill-opacity="0.35"/>
+  <circle cx="50" cy="38" r="17" fill="#ffffff"/>
+  <path d="M18 84 C22 64 36 58 50 58 C64 58 78 64 82 84 C73 93 62 98 50 98 C38 98 27 93 18 84 Z" fill="#ffffff"/>
+</svg>

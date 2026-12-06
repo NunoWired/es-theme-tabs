@@ -1,74 +1,52 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <!--
-theme name:     Retrofix Mini
-author:         20goto10
-version:    	0.2
+theme name:     Tabs
+author:         NunoWired
+based on:       Retrofix Mini, by 20goto10 (CC BY-NC-SA 4.0)
 System      	Batocera, Knulli 5.41+
-GitHub:      	https://github.com/20GotoTen/es-theme-retrofix-mini
+Made for:       16:9 (Trimui Smart Pro, 1280 x 720)
+
+Structure:
+  systems/<system>/_inc   consoles     auto/<collection>/_inc   collections
+    aba.svg, pasta.svg, pasta-aberta.svg  (tab, folder, open folder) made by tools/gerar-pastas.py
+    (which also makes _inc/assets/logo-tabs.svg, the loading screen logo)
+    controle.webp      system controller (iconic-es), in the home screen folder
+    logo-branco.svg    monochrome logo (art-book-next)
+    aba-<lang>.svg, logo-branco-<lang>.svg  (collections) translated versions
+    mainlogo.svg       colored logo (used when there is no logo-branco.svg)
+    system.xml         system-specific adjustments (optional)
+  There is no <system>/theme.xml at the root: Batocera uses this theme.xml for
+  every system, and ${system.theme} points to the right folder.
+  A <path> to a missing file is ignored and the previous one stays: this way each
+  image has a default in _inc/pastas/ and the system's own version, when it exists.
 -->
 
 <theme defaultView="grid" defaultTransition="instant">
 
-
 	<formatVersion>7</formatVersion>
 
-	<variables>
-		<subset.animations>Animações</subset.animations>
-		<subset.mainVideoDelay>Atraso do vídeo na tela principal</subset.mainVideoDelay>
-		<subset.systemVideoDelay>Atraso do vídeo na tela de jogos</subset.systemVideoDelay>
-		<subset.primaryButton>Ícone do botão principal</subset.primaryButton>
-		<subset.secondaryButton>Ícone do botão secundário</subset.secondaryButton>
-		<subset.artworkregion>Logos dos sistemas</subset.artworkregion>
-		<subset.gameArtwork>Imagem do jogo</subset.gameArtwork>
-		<subset.colorScheme>Cores do tema</subset.colorScheme>
-		<subset.aspectRatio>Proporção da tela do tema</subset.aspectRatio>
-		<subset.buttonSet>Conjunto de botões</subset.buttonSet>
-		<subset.infoItem1>Linha de informações: item 1</subset.infoItem1>
-		<subset.infoItem2>Linha de informações: item 2</subset.infoItem2>
-		<subset.infoItem3>Linha de informações: item 3</subset.infoItem3>
-		<theme.systemName>contains(lower({game:systemName}), 'sega cd') ? 'Mega-CD' : {game:systemName} ||
-			{game:systemName} == 'Mame' ? 'M.A.M.E.' : {game:systemName} || {game:systemName} == 'Super Nintendo Entertainment System' ? 'Super Nintendo' : {game:systemName}|| {game:systemName} == 'Nintendo Entertainment System' ? 'NES' : {game:systemName}</theme.systemName> <!-- thanks to Pajarorrojo the the help! -->
-
-	</variables>
+	<!-- Translated texts (tools/textos.py -> tools/gerar-idiomas.py): picked by
+	     the system language; the "Theme language" option (below) changes the
+	     on-screen texts. Must come before anything that uses ${...}. -->
+	<include>./_inc/idiomas/textos.xml</include>
 
 
-
-
-
-
-
-	<subset name="mainVideoDelay" displayName="${subset.mainVideoDelay}">
-		<include name="5 Seconds" displayName="5 segundos"/>
-		<include name="2 Seconds" displayName="2 segundos"/>
-		<include name="1 Second" displayName="1 segundo"/>
-		<include name="Video off" displayName="Vídeo desligado"/>
-	</subset>
+	<!-- ================= Theme options ================= -->
 
 	<subset name="systemVideoDelay" displayName="${subset.systemVideoDelay}">
-		<include name="5 Seconds" displayName="5 segundos"/>
-		<include name="2 Seconds" displayName="2 segundos"/>
-		<include name="1 Second" displayName="1 segundo"/>
-		<include name="Video off" displayName="Vídeo desligado"/>
+		<include name="5 Seconds" displayName="${video.5s}"/>
+		<include name="2 Seconds" displayName="${video.2s}"/>
+		<include name="1 Second" displayName="${video.1s}"/>
+		<include name="Video off" displayName="${video.off}"/>
 	</subset>
 
 	<subset name="gameArtwork" displayName="${subset.gameArtwork}">
-		<include name="Capa 2D"/>
-		<include name="Capa 3D"/>
-		<include name="Tela de titulo" displayName="Tela de título"/>
-		<include name="Imagem do jogo"/>
+		<include name="Capa 2D" displayName="${art.box2d}"/>
+		<include name="Capa 3D" displayName="${art.box3d}"/>
+		<include name="Tela de titulo" displayName="${art.title}"/>
+		<include name="Imagem do jogo" displayName="${art.image}"/>
 	</subset>
-
-	<subset name="artworkregion" displayName="${subset.artworkregion}">
-		<include name="MIX" displayName="Misto"/>
-		<include name="JP" displayName="Japão (JP)"/>
-		<include name="US" displayName="EUA (US)"/>
-		<include name="EU" displayName="Europa (EU)"/>
-	</subset>
-
-
-
-
 
 	<subset name="aspect-ratio" displayName="${subset.aspectRatio}">
 		<include if="{screen.ratio} == '4/3'" name="4-3" displayName="4:3" />
@@ -79,99 +57,94 @@ GitHub:      	https://github.com/20GotoTen/es-theme-retrofix-mini
 		<include name="4-3" displayName="4:3" />
 	</subset>
 
-	<!-- Linha de informacoes abaixo do nome do jogo: o que vai em cada item.
-	     _inc/system/info-line.xml transforma a escolha em ${info.item1/2/3};
-	     precisa vir antes das views, que usam essas variaveis. -->
+	<!-- Info line below the game name: what goes in each item.
+	     _inc/system/info-line.xml turns the choice into ${info.item1/2/3};
+	     it must come before the views, which use these variables. -->
 	<subset name="infoItem1" displayName="${subset.infoItem1}">
-		<include name="ano" displayName="Ano de lançamento"/>
-		<include name="genero" displayName="Gênero"/>
-		<include name="desenvolvedora" displayName="Desenvolvedora"/>
-		<include name="editora" displayName="Editora"/>
-		<include name="jogadores" displayName="Jogadores"/>
-		<include name="nota" displayName="Nota (estrelas)"/>
-		<include name="regiao" displayName="Região"/>
-		<include name="vezes" displayName="Vezes jogado"/>
-		<include name="tempo" displayName="Tempo jogado"/>
-		<include name="ultima" displayName="Última vez jogado"/>
+		<include name="ano" displayName="${info.year}"/>
+		<include name="genero" displayName="${info.genre}"/>
+		<include name="desenvolvedora" displayName="${info.developer}"/>
+		<include name="editora" displayName="${info.publisher}"/>
+		<include name="jogadores" displayName="${info.players}"/>
+		<include name="nota" displayName="${info.rating}"/>
+		<include name="regiao" displayName="${info.region}"/>
+		<include name="vezes" displayName="${info.playcount}"/>
+		<include name="tempo" displayName="${info.gametime}"/>
+		<include name="ultima" displayName="${info.lastplayed}"/>
 	</subset>
 	<subset name="infoItem2" displayName="${subset.infoItem2}">
-		<include name="genero" displayName="Gênero"/>
-		<include name="ano" displayName="Ano de lançamento"/>
-		<include name="desenvolvedora" displayName="Desenvolvedora"/>
-		<include name="editora" displayName="Editora"/>
-		<include name="jogadores" displayName="Jogadores"/>
-		<include name="nota" displayName="Nota (estrelas)"/>
-		<include name="regiao" displayName="Região"/>
-		<include name="vezes" displayName="Vezes jogado"/>
-		<include name="tempo" displayName="Tempo jogado"/>
-		<include name="ultima" displayName="Última vez jogado"/>
-		<include name="nenhum" displayName="Nenhum"/>
+		<include name="genero" displayName="${info.genre}"/>
+		<include name="ano" displayName="${info.year}"/>
+		<include name="desenvolvedora" displayName="${info.developer}"/>
+		<include name="editora" displayName="${info.publisher}"/>
+		<include name="jogadores" displayName="${info.players}"/>
+		<include name="nota" displayName="${info.rating}"/>
+		<include name="regiao" displayName="${info.region}"/>
+		<include name="vezes" displayName="${info.playcount}"/>
+		<include name="tempo" displayName="${info.gametime}"/>
+		<include name="ultima" displayName="${info.lastplayed}"/>
+		<include name="nenhum" displayName="${info.none}"/>
 	</subset>
 	<subset name="infoItem3" displayName="${subset.infoItem3}">
-		<include name="jogadores" displayName="Jogadores"/>
-		<include name="ano" displayName="Ano de lançamento"/>
-		<include name="genero" displayName="Gênero"/>
-		<include name="desenvolvedora" displayName="Desenvolvedora"/>
-		<include name="editora" displayName="Editora"/>
-		<include name="nota" displayName="Nota (estrelas)"/>
-		<include name="regiao" displayName="Região"/>
-		<include name="vezes" displayName="Vezes jogado"/>
-		<include name="tempo" displayName="Tempo jogado"/>
-		<include name="ultima" displayName="Última vez jogado"/>
-		<include name="nenhum" displayName="Nenhum"/>
+		<include name="jogadores" displayName="${info.players}"/>
+		<include name="ano" displayName="${info.year}"/>
+		<include name="genero" displayName="${info.genre}"/>
+		<include name="desenvolvedora" displayName="${info.developer}"/>
+		<include name="editora" displayName="${info.publisher}"/>
+		<include name="nota" displayName="${info.rating}"/>
+		<include name="regiao" displayName="${info.region}"/>
+		<include name="vezes" displayName="${info.playcount}"/>
+		<include name="tempo" displayName="${info.gametime}"/>
+		<include name="ultima" displayName="${info.lastplayed}"/>
+		<include name="nenhum" displayName="${info.none}"/>
 	</subset>
+	<!-- Language of the on-screen texts. "auto" = system language (textos.xml);
+	     the others override it (escolha.xml). -->
+	<subset name="themeLanguage" displayName="${subset.language}">
+		<include name="auto" displayName="${lang.auto}"/>
+		<include name="en" displayName="English"/>
+		<include name="fr" displayName="Français"/>
+		<include name="es" displayName="Español"/>
+		<include name="pt" displayName="Português (Brasil)"/>
+		<include name="de" displayName="Deutsch"/>
+		<include name="it" displayName="Italiano"/>
+		<include name="ja" displayName="日本語"/>
+		<include name="ko" displayName="한국어"/>
+		<include name="zh" displayName="简体中文"/>
+	</subset>
+	<include>./_inc/idiomas/escolha.xml</include>
 	<include>./_inc/system/info-line.xml</include>
 
 
+	<!-- ================= Screen (native indicators) ================= -->
 
-
-
-
-
-	<!-- ----- Screen view properties ----- -->
-
-	<view name="screen"> 
-
-		<controllerActivity name="controllerActivity"><!-- hidden, use stackpanel instead -->
+	<view name="screen">
+		<!-- Hidden: clock, wi-fi and battery come from the stackpanels below -->
+		<controllerActivity name="controllerActivity">
 			<visible>false</visible>
-		</controllerActivity> 
-
-		<!-- Battery and WIfi icons -->
-
-		<batteryIndicator name="batteryIndicator"><!-- hidden, use stackpanel instead -->
+		</controllerActivity>
+		<batteryIndicator name="batteryIndicator">
 			<visible>false</visible>
 		</batteryIndicator>
-
 		<text name="clock">
 			<pos>1 1</pos>
 		</text>
-
-
-
 	</view>
 
 
-
-	<!-- ----------------- Menu view properties ------------ -->
-
+	<!-- ================= Menus (black) ================= -->
 
 	<view name="menu">
 		<menuText name="menutitle">
 			<fontPath>./_inc/fonts/RedHatDisplay-Bold.ttf</fontPath>
 			<fontSize>0.048</fontSize>
-			<!-- <fontSize ifSubset="aspect-ratio:4-3">0.028</fontSize>
-			 <fontSize ifSubset="aspect-ratio:16-9">0.048</fontSize>-->
 			<color>d9d9d9</color>
 		</menuText>
-
 		<menuText name="menufooter">
 			<fontPath>./_inc/fonts/RedHatDisplay-Regular.ttf</fontPath>
 			<fontSize>0.030</fontSize>
-			<!--<fontSize ifSubset="aspect-ratio:4-3">0.020</fontSize>
-			<fontSize ifSubset="aspect-ratio:16-9">0.030</fontSize>-->
 			<color>777777FF</color>
 		</menuText>
-
 		<menuText name="menutext">
 			<fontPath>./_inc/fonts/RedHatDisplay-Regular.ttf</fontPath>
 			<fontSize>0.040</fontSize>
@@ -184,170 +157,45 @@ GitHub:      	https://github.com/20GotoTen/es-theme-retrofix-mini
 			<forceUppercase>false</forceUppercase>
 			<lineSpacing>2</lineSpacing>
 		</menuText>
-
 		<menuTextSmall name="menutextsmall">
 			<fontPath>./_inc/fonts/RedHatDisplay-Regular.ttf</fontPath>
 			<fontSize>0.03</fontSize>
 			<color>909090FF</color>
 		</menuTextSmall>
-
-		<menuGroup name="menugroup"> <!-- styling for menu sections -->
+		<menuGroup name="menugroup">
 			<fontPath>./_inc/fonts/RedHatDisplay-Bold.ttf</fontPath>
 			<fontSize>0.026</fontSize>
-						<!--<fontSize ifSubset="aspect-ratio:4-3">0.022</fontSize>
-			<fontSize ifSubset="aspect-ratio:16-9">0.026</fontSize>-->
 			<color>ffffff</color>
-			<separatorColor>00000000</separatorColor>    
+			<separatorColor>00000000</separatorColor>
 			<backgroundColor>00000000</backgroundColor>
 			<lineSpacing>3</lineSpacing>
 		</menuGroup>
-
 		<menuBackground name="menubg">
 			<color>000000ff</color>
-			<!--<path>./_inc/system/frame.png</path>-->
 		</menuBackground>
-
-
 	</view>
 
 
-
-
-
-
-
-
-
-
-
-	<!-- ------------- Global syslogo and mainlogo settings ---------- -->
+	<!-- ================= Shared by both screens ================= -->
 
 	<view name="system, grid">
-		<image name="logo">
-			<linearSmooth>true</linearSmooth>		
-			<path>./systems/${system.theme}/_inc/mainlogo.svg</path>
-			<path>./auto/${system.theme}/_inc/mainlogo.svg</path>
-			<path ifSubset="artworkregion:JP">./systems/${system.theme}/_inc/mainlogo-jp.svg</path>
-			<path ifSubset="artworkregion:JP">./auto/${system.theme}/_inc/mainlogo-jp.svg</path>
-			<path ifSubset="artworkregion:US">./systems/${system.theme}/_inc/mainlogo-us.svg</path>
-			<path ifSubset="artworkregion:US">./auto/${system.theme}/_inc/mainlogo-us.svg</path>
-			<path ifSubset="artworkregion:EU">./systems/${system.theme}/_inc/mainlogo-eu.svg</path>
-			<path ifSubset="artworkregion:EU">./auto/${system.theme}/_inc/mainlogo-eu.svg</path>
-			<path ifSubset="artworkregion:MIX">./systems/${system.theme}/_inc/mainlogo.svg</path>
-			<path ifSubset="artworkregion:MIX">./auto/${system.theme}/_inc/mainlogo.svg</path>
-		</image>
-	</view>
-
-
-
-
-
-<view name="system, grid">
-	<text name="md_lbl_genre, md_lbl_rating, md_rating, md_lbl_developer, md_developer, md_lbl_publisher, md_lbl_lastplayed, md_lbl_playcount, md_playcount, md_lbl_players, md_lbl_releasedate">
-			<visible>false</visible>
-			<pos>-2 -2</pos>
-		</text>
-
-
-
-			<rating name="md_rating">
-	 <visible>false</visible>
-    </rating>  
-
-
-
+		<!-- Help (buttons) at the bottom: hidden -->
 		<helpsystem name="help">
 			<pos>-2 -2</pos>
 			<visible>false</visible>
-		</helpsystem> 
-
-
-</view>
-
-
-
-	<view name="system, grid">
-		<helpsystem name="help">
-			<visible>false</visible>
-			<pos>-2 -2</pos>
-			<textColor>f11c00</textColor>
-			<iconColor>f11c00</iconColor>
-			<fontPath>./_inc/fonts/RedHatDisplay-Regular.ttf</fontPath>
-			<forceUppercase>false</forceUppercase>
-		</helpsystem> 
+		</helpsystem>
 	</view>
 
-
-
-
-
-
-
-
-	<!-- ----------------- System view properties ------------ -->
-
-	<!-- Relogio, wi-fi e bateria no canto superior direito, na tela principal
-	     (system) e na tela de jogos (grid).
-	     Cada tela tem a definicao completa: o Batocera nao mescla filhos de um
-	     stackpanel redefinido em outro bloco, e tambem nao aceita ifSubset dentro
-	     dos filhos: vale sempre a ultima cor, e ainda aparecia uma bateria a mais,
-	     esticada (a "listra"). Por isso aqui e sempre branco;
-	     no modo Claro, _inc/system/light.xml esconde este stackpanel e mostra
-	     outro, "system-indicators-light", com as cores escuras. -->
-
-	<!-- Tela principal: sempre branco (fica sobre a arte do sistema) -->
+	<!-- Clock, wi-fi and battery in the top right corner.
+	     One complete definition per screen: Batocera does not merge the children of a
+	     stackpanel redefined in another block, and does not accept ifSubset inside the
+	     children (an extra, stretched battery showed up). -->
 	<view name="system">
 		<stackpanel name="system-indicators" extra="true">
 			<size>0.97 0.045</size>
 			<separator>15</separator>
 			<fontSize>0.035</fontSize>
-			<pos>0 0.041666666666667</pos><!-- 0 20 -->
-			<orientation>horizontal</orientation>
-			<reverse>true</reverse>
-
-			<batteryIcon name="batteryicon">
-				<maxSize>1 1</maxSize>
-				<color>ffffff</color>
-				<linearSmooth>true</linearSmooth>
-				<full>./_inc/system/battery-icon-100.svg</full>
-				<at75>./_inc/system/battery-icon-75.svg</at75>
-				<at50>./_inc/system/battery-icon-50.svg</at50>
-				<at25>./_inc/system/battery-icon-25.svg</at25>
-				<empty>./_inc/system/battery-icon-0.svg</empty>
-				<incharge>./_inc/system/battery-icon-charging.svg</incharge>
-			</batteryIcon>
-
-			<batteryText name="batterytext">
-				<color>ffffff</color>
-				<fontSize>0.035</fontSize>
-				<fontPath>./_inc/fonts/RedHatDisplay-Bold.ttf</fontPath>
-				<lineSpacing>1</lineSpacing>
-			</batteryText>
-
-			<networkIcon name="system-network-icon">
-				<maxSize>1 1</maxSize>
-				<color>ffffff</color>
-				<linearSmooth>true</linearSmooth>
-				<networkIcon>./_inc/system/network-icon-on.svg</networkIcon>
-				<planemodeIcon>./_inc/system/network-icon-off.svg</planemodeIcon>
-			</networkIcon>
-
-			<clock name="system-clock">
-				<color>ffffff</color>
-				<fontPath>./_inc/fonts/RedHatDisplay-Bold.ttf</fontPath>
-				<fontSize>0.035</fontSize>
-				<lineSpacing>1</lineSpacing>
-			</clock>
-		</stackpanel>
-	</view>
-
-	<!-- Tela de jogos: acima do carrossel e do logo, abaixo do video -->
-	<view name="grid">
-		<stackpanel name="system-indicators" extra="true">
-			<size>0.97 0.045</size>
-			<separator>15</separator>
-			<fontSize>0.035</fontSize>
-			<pos>0 0.041666666666667</pos><!-- 0 20 -->
+			<pos>0 0.041666666666667</pos>
 			<orientation>horizontal</orientation>
 			<reverse>true</reverse>
 			<zIndex>50</zIndex>
@@ -363,14 +211,12 @@ GitHub:      	https://github.com/20GotoTen/es-theme-retrofix-mini
 				<empty>./_inc/system/battery-icon-0.svg</empty>
 				<incharge>./_inc/system/battery-icon-charging.svg</incharge>
 			</batteryIcon>
-
 			<batteryText name="batterytext">
 				<color>ffffff</color>
 				<fontSize>0.035</fontSize>
 				<fontPath>./_inc/fonts/RedHatDisplay-Bold.ttf</fontPath>
 				<lineSpacing>1</lineSpacing>
 			</batteryText>
-
 			<networkIcon name="system-network-icon">
 				<maxSize>1 1</maxSize>
 				<color>ffffff</color>
@@ -378,7 +224,6 @@ GitHub:      	https://github.com/20GotoTen/es-theme-retrofix-mini
 				<networkIcon>./_inc/system/network-icon-on.svg</networkIcon>
 				<planemodeIcon>./_inc/system/network-icon-off.svg</planemodeIcon>
 			</networkIcon>
-
 			<clock name="system-clock">
 				<color>ffffff</color>
 				<fontPath>./_inc/fonts/RedHatDisplay-Bold.ttf</fontPath>
@@ -388,318 +233,247 @@ GitHub:      	https://github.com/20GotoTen/es-theme-retrofix-mini
 		</stackpanel>
 	</view>
 
+	<view name="grid">
+		<stackpanel name="system-indicators" extra="true">
+			<size>0.97 0.045</size>
+			<separator>15</separator>
+			<fontSize>0.035</fontSize>
+			<pos>0 0.041666666666667</pos>
+			<orientation>horizontal</orientation>
+			<reverse>true</reverse>
+			<zIndex>50</zIndex>
+
+			<batteryIcon name="batteryicon">
+				<maxSize>1 1</maxSize>
+				<color>ffffff</color>
+				<linearSmooth>true</linearSmooth>
+				<full>./_inc/system/battery-icon-100.svg</full>
+				<at75>./_inc/system/battery-icon-75.svg</at75>
+				<at50>./_inc/system/battery-icon-50.svg</at50>
+				<at25>./_inc/system/battery-icon-25.svg</at25>
+				<empty>./_inc/system/battery-icon-0.svg</empty>
+				<incharge>./_inc/system/battery-icon-charging.svg</incharge>
+			</batteryIcon>
+			<batteryText name="batterytext">
+				<color>ffffff</color>
+				<fontSize>0.035</fontSize>
+				<fontPath>./_inc/fonts/RedHatDisplay-Bold.ttf</fontPath>
+				<lineSpacing>1</lineSpacing>
+			</batteryText>
+			<networkIcon name="system-network-icon">
+				<maxSize>1 1</maxSize>
+				<color>ffffff</color>
+				<linearSmooth>true</linearSmooth>
+				<networkIcon>./_inc/system/network-icon-on.svg</networkIcon>
+				<planemodeIcon>./_inc/system/network-icon-off.svg</planemodeIcon>
+			</networkIcon>
+			<clock name="system-clock">
+				<color>ffffff</color>
+				<fontPath>./_inc/fonts/RedHatDisplay-Bold.ttf</fontPath>
+				<fontSize>0.035</fontSize>
+				<lineSpacing>1</lineSpacing>
+			</clock>
+		</stackpanel>
+	</view>
+
+
+	<!-- ================= Home screen: binder of folders =================
+	     - The system carousel is a horizontal row of TABS (aba.svg: in the
+	       system color, with the name read from bottom to top). The selected
+	       system sits in the middle of the carousel; the previous ones, on the left.
+	     - The FOLDER of the selected system (pasta.svg) is drawn over the
+	       carousel, from the selected tab to the right edge: it hides the tabs of the
+	       next systems, which "slide out from under" it when the system changes.
+	     Sizes (fraction of the screen): tab 0.06 x 1.0; carousel with 7 tabs, from x 0
+	     to 0.42: the selected one goes from 0.18 to 0.24 and the 3 previous ones from 0 to 0.18.
+	     The folder goes from 0.24 to 1.0 (touches the right edge). Height of everything: the full screen (y 0 to 1). -->
+
 	<view name="system">
 
-		
-
-		<!--<image name="background" extra="true">
-			<origin>0 0</origin>
-			<pos>0 0</pos>
-			<maxSize>1 1</maxSize>
-			<path>./_inc/assets/background.png</path>
-			<zIndex>0</zIndex>
-		</image>-->
-
-
-
-
-
-		<!-- Fundo do modo Escuro: _inc/assets/dark/fundo.png (16:9) e
-		     _inc/assets/dark/4-3-ratio/fundo.png (4:3). Para trocar, salve outro PNG
-		     por cima. O modo Claro troca para _inc/assets/light/ (light.xml). -->
+		<!-- Background behind the tabs: _inc/assets/dark/fundo.png (16:9) and
+		     _inc/assets/dark/4-3-ratio/fundo.png (4:3). To change it, save another
+		     PNG over it. -->
 		<image name="background" extra="true">
 			<path>./_inc/assets/dark/fundo.png</path>
 			<path ifSubset="aspect-ratio:4-3">./_inc/assets/dark/4-3-ratio/fundo.png</path>
 			<path ifSubset="aspect-ratio:16-9">./_inc/assets/dark/fundo.png</path>
 			<pos>0 0</pos>
 			<origin>0 0</origin>
-			<linearSmooth>true</linearSmooth>
-						<zIndex>0</zIndex>
-						<maxSize>1 1</maxSize>
-		</image>
-
-
-
-
-
-
-
-		<image name="sysBackgrounds"  extra="static">
-			<zIndex>0</zIndex>
-			<origin>0.5 0.5</origin>
-			<pos>0.615 0.5</pos>
-			<size>0.770833333333333 0</size> 
-			<!--<maxSize>2 2</maxSize>-->
-
-			<size ifSubset="aspect-ratio:4-3">0 1</size>
-			<size ifSubset="aspect-ratio:16-9">0.770833333333333 0</size>
-		<!--	<path>./_inc/assets/defaultbg.png</path>-->
-			<path>./systems/${system.theme}/_inc/bg.jpg</path>
-			<path>./auto/${system.theme}/_inc/bg.jpg</path>
-			<linearSmooth>true</linearSmooth>
-		</image>
-
-
-
-
-
-
-		<video name="backgroundvideo" extra="true">
-			<default>./_inc/system/blank.png</default>
-			<path>{random}</path>
-			
-			<pos>0.229166666666667 0</pos>
-			<pos ifSubset="aspect-ratio:4-3">0.229166666666667 0</pos>
-			<pos ifSubset="aspect-ratio:16-9">0.229166666666667 0</pos>
-
-
-			<origin>0 0</origin>
-
-			<!--<size>0.770833333333333 1</size>-->
-			<maxSize>0.770833333333333 1</maxSize>
-			<maxSize ifSubset="aspect-ratio:4-3">1.2 1</maxSize>
-			<maxSize ifSubset="aspect-ratio:16-9">0.770833333333333 1</maxSize>
-
-
-
-			<showSnapshotNoVideo>false</showSnapshotNoVideo>
-						<delay ifSubset="mainVideoDelay:1 Second">1</delay>
-			<delay ifSubset="mainVideoDelay:2 Seconds">2</delay>
-						<delay ifSubset="mainVideoDelay:5 Seconds">5</delay>
-			<delay ifSubset="mainVideoDelay:Video off">9999</delay>
-			<effect>none</effect>
-			<zIndex>2</zIndex>
-		</video>
-
-
-		<image name="background2" extra="static">
-			<path>./_inc/assets/overlay.png</path>
 			<size>1 1</size>
-			<pos>0 0</pos>
-			<origin>0 0</origin>
-			<zIndex>3</zIndex>
-			<linearSmooth>true</linearSmooth>
+			<zIndex>0</zIndex>
 		</image>
 
-
-
-
-
-
-
-
+		<!-- Carousel item = the system tab -->
+		<image name="logo">
+			<path>./_inc/pastas/aba-padrao.svg</path>
+			<path>./systems/${system.theme}/_inc/aba.svg</path>
+			<path>./auto/${system.theme}/_inc/aba.svg</path>
+			<path>./auto/${system.theme}/_inc/aba-${tema.idioma}.svg</path>
+			<linearSmooth>true</linearSmooth>
+		</image>
 
 		<carousel name="systemcarousel">
 			<scrollSound>./_inc/sound/slide.wav</scrollSound>
-			<type>vertical</type>
-			<pos>0.035 0</pos>
-
-
-
-
-			<size>0.26 1</size>
-
-			 <size ifSubset="aspect-ratio:4-3">0.50 1</size>
-			 <size ifSubset="aspect-ratio:16-9">0.26 1</size>
-
-			<logoScale>2</logoScale>
-
-			 <logoScale ifSubset="aspect-ratio:4-3">2.5</logoScale>
-			 <logoScale ifSubset="aspect-ratio:16-9">2</logoScale>
-
-			<logoSize>0.12 0.12</logoSize>
-			<color>ffffff00</color>
+			<type>horizontal</type>
+			<pos>0 0</pos>
+			<size>0.42 1.0</size>
 			<origin>0 0</origin>
-			<logoRotation>-6.5</logoRotation>
-			<logoRotationOrigin>0.5 0.5</logoRotationOrigin>
-			<logoAlignment>left</logoAlignment>
-			<maxLogoCount>3</maxLogoCount>
-			<minLogoOpacity>0.2</minLogoOpacity>
-			<zIndex>4</zIndex>
+			<logoSize>0.06 1.0</logoSize>
+			<logoScale>1</logoScale>
+			<logoRotation>0</logoRotation>
+			<logoAlignment>center</logoAlignment>
+			<maxLogoCount>7</maxLogoCount>
+			<minLogoOpacity>1</minLogoOpacity>
+			<color>00000000</color>
+			<zIndex>5</zIndex>
 			<systemInfoDelay>700</systemInfoDelay>
-			<defaultTransition>fade</defaultTransition>
+			<!-- instant: the folder itself does the transition (see animations.xml) -->
+			<defaultTransition>instant</defaultTransition>
 		</carousel>
 
-
-
-
-
-
-
-
-
-
-		<text name="logoText"> <!-- fallbacks for systems with no logo -->
-			<origin>0 0</origin>
-			<pos>0.5 0.5</pos>
-			<size>1 0.8335</size>
-			<fontSize>0.055</fontSize>
-			<lineSpacing>1</lineSpacing>
-			<fontPath>./_inc/fonts/RedHatDisplay-Regular.ttf</fontPath>
-			<alignment>center</alignment>
-			<forceUppercase>false</forceUppercase>
-			<color>ffffff</color>
-			<zIndex>3</zIndex>
-		</text>
-
-
-
-
-		<image name="menuBar" extra="static">
-			<path>./_inc/assets/menuBar.png</path>
-			<size>0.2604166666666667 1</size>
-			<pos>0 0</pos> <!-- was 0 0 -->
-			<origin>0 0</origin>
-			<zIndex>2</zIndex>
-			<linearSmooth>true</linearSmooth>
-		</image>
-
-
-
-
-
-		<image name="gamemarker" extra="static">
-			<path>./_inc/assets/marker.png</path>
-			<path>./systems/${system.theme}/_inc/marker.png</path>
-			<path>./auto/${system.theme}/_inc/marker.png</path>
-			<path ifSubset="artworkregion:JP">./systems/${system.theme}/_inc/marker-jp.png</path>
-			<path ifSubset="artworkregion:JP">./auto/${system.theme}/_inc/marker-jp.png</path>
-			<path ifSubset="artworkregion:US">./systems/${system.theme}/_inc/marker-us.png</path>
-			<path ifSubset="artworkregion:US">./auto/${system.theme}/_inc/marker-us.png</path>	
-			<path ifSubset="artworkregion:EU">./systems/${system.theme}/_inc/marker-eu.png</path>
-			<path ifSubset="artworkregion:EU">./auto/${system.theme}/_inc/marker-eu.png</path>	
-			<path ifSubset="artworkregion:MIX">./systems/${system.theme}/_inc/marker.png</path>
-			<path ifSubset="artworkregion:MIX">./auto/${system.theme}/_inc/marker.png</path>
-			<size>0.018 0.35</size>
-			<pos>0 0.5</pos>
-			<linearSmooth>true</linearSmooth>
-			<origin>0 0.5</origin>
-			<zIndex>3</zIndex>
-		</image> 
-
-
-
-		<image name="syslogoBG" extra="static">
-			<path>./_inc/assets/syslogoBG.png</path>
-			<size>0.2291666666666667 0.35</size>
-			<pos>0 0.5</pos>
-			<origin>0 0.5</origin>
-			<zIndex>3</zIndex>
-		</image> 
-
-
-		<image name="primaryBtn" extra="static">
-			<linearSmooth>true</linearSmooth>
-		</image>
-
-
-		<image name="gamemarker" extra="static">
-			<pos>-0.009 0.5</pos>
-		</image>
-
-
-		<text name="systemInfo"> <!-- removed logoText -->)
+		<!-- Native texts we do not use -->
+		<text name="logoText">
 			<visible>false</visible>
-			<color>00000000</color>
+		</text>
+		<text name="systemInfo">
+			<visible>false</visible>
 		</text>
 
-		<!-- End: Resets -->
-		<!-- Start: System Count -->
-		<text name="system-count,system-count-single,system-count-null" extra="true">
-			<color>ffffff</color>
-			<pos>0.365 0.915</pos>
-			<origin>0 1</origin>
-			<fontPath>./_inc/fonts/RedHatDisplay-Bold.ttf</fontPath>
-			<alignment>left</alignment>
-			<size>0 0.05</size>
-
-			<fontSize>0.041666666666667</fontSize>
-						<fontSize ifSubset="aspect-ratio:4-3">0.030</fontSize>
-			<fontSize ifSubset="aspect-ratio:16-9">.041666666666667</fontSize>
-			<color>ffffff</color>
-		</text>
-
-
-		<text name="system-count" extra="true">
-			<text>{system:total} jogos disponíveis</text>
-			<visible>{system:total} &gt; 1 ? 1 : 0</visible>
-		</text>
-		<text name="system-count-single" extra="true">
-			<text>1 jogo disponível</text>
-			<visible>{system:total} == 1 ? 1 : 0</visible>
-		</text>
-		<text name="system-count-null" extra="true">
-			<text>Nenhum jogo disponível</text>
-			<visible>{system:total} == 0 ? 1 : 0</visible>
-
-		</text>
-
-
-
-		<image name="primaryBtn" extra="true">
-			<linearSmooth>true</linearSmooth>	
-			<origin>0.5 0.734848484848485</origin>
-			<pos>0.2989583333333333 0.89</pos>
-			<size>0.09 0</size>
-			<zIndex>4</zIndex>
-		</image>
-
-		<!-- hidden default help system  - NOW VISIBLE-->
-
-		<helpsystem name="help">
-			<origin>1 1</origin>
-			<pos>0 0</pos>
-			<textColor>ffffff</textColor>
-			<fontPath>./_inc/fonts/RedHatDisplay-Regular.ttf</fontPath>
-			<fontSize>0.02</fontSize>    
-			<iconColor>f11c00</iconColor>
-			<horizontalMargin>0.1 0.1</horizontalMargin>
-		</helpsystem>
-
-
-
-
-<!-- preload test -->
-<image name="background3" extra="true"><!-- given a different name, seems to work better -->
-			<path>./_inc/assets/detailed.png</path>
-			<size>1 1</size>
-			<pos>-2 -2</pos> <!-- set to offscreen as setting to visible does not preload -->
+		<!-- Body of the selected system's folder: covers the tabs of the next ones -->
+		<image name="pasta-corpo" extra="true">
+			<path>./_inc/pastas/pasta-padrao.svg</path>
+			<path>./systems/${system.theme}/_inc/pasta.svg</path>
+			<path>./auto/${system.theme}/_inc/pasta.svg</path>
+			<pos>0.24 0</pos>
 			<origin>0 0</origin>
-			<zIndex>11</zIndex>
+			<size>0.76 1.0</size>
+			<zIndex>10</zIndex>
 		</image>
 
+		<!-- System controller (iconic-es), on the right; without it, a generic folder -->
+		<image name="pasta-controle" extra="true">
+			<path>./_inc/pastas/controle-padrao.webp</path>
+			<path>./systems/${system.theme}/_inc/controle.webp</path>
+			<path>./auto/${system.theme}/_inc/controle.webp</path>
+			<origin>0.5 0.5</origin>
+			<pos>0.77 0.53</pos>
+			<maxSize>0.42 0.62</maxSize>
+			<linearSmooth>true</linearSmooth>
+			<zIndex>12</zIndex>
+		</image>
 
+		<!-- Monochrome logo (without it, the colored one) -->
+		<image name="pasta-logo" extra="true">
+			<path>./systems/${system.theme}/_inc/mainlogo.svg</path>
+			<path>./auto/${system.theme}/_inc/mainlogo.svg</path>
+			<path>./systems/${system.theme}/_inc/logo-branco.svg</path>
+			<path>./auto/${system.theme}/_inc/logo-branco.svg</path>
+			<path>./auto/${system.theme}/_inc/logo-branco-${tema.idioma}.svg</path>
+			<origin>0 0.5</origin>
+			<pos>0.275 0.22</pos>
+			<maxSize>0.25 0.13</maxSize>
+			<linearSmooth>true</linearSmooth>
+			<zIndex>12</zIndex>
+		</image>
+
+		<!-- System numbers, one per line -->
+		<text name="pasta-total" extra="true">
+			<text>${txt.total}</text>
+			<pos>0.275 0.47</pos>
+			<origin>0 0.5</origin>
+			<size>0.26 0.07</size>
+			<fontPath>./_inc/fonts/RedHatDisplay-Bold.ttf</fontPath>
+			<fontSize>0.05</fontSize>
+			<color>ffffffff</color>
+			<zIndex>12</zIndex>
+		</text>
+		<text name="pasta-masterizados" extra="true">
+			<!-- With zero, Batocera writes "None" instead of the number; in this order
+			     it reads naturally in both cases ("Favorites: 12" / "Favorites: None") -->
+			<text>${txt.favorites}</text>
+			<pos>0.275 0.545</pos>
+			<origin>0 0.5</origin>
+			<size>0.26 0.05</size>
+			<fontPath>./_inc/fonts/RedHatDisplay-Regular.ttf</fontPath>
+			<fontSize>0.035</fontSize>
+			<color>ffffffd9</color>
+			<zIndex>12</zIndex>
+		</text>
+		<text name="pasta-fabricante" extra="true">
+			<text>{system:manufacturer}</text>
+			<pos>0.275 0.61</pos>
+			<origin>0 0.5</origin>
+			<size>0.26 0.05</size>
+			<fontPath>./_inc/fonts/RedHatDisplay-Regular.ttf</fontPath>
+			<fontSize>0.035</fontSize>
+			<color>ffffffa6</color>
+			<zIndex>12</zIndex>
+		</text>
+		<text name="pasta-ano" extra="true">
+			<text>{system:releaseYear}</text>
+			<pos>0.275 0.66</pos>
+			<origin>0 0.5</origin>
+			<size>0.26 0.05</size>
+			<fontPath>./_inc/fonts/RedHatDisplay-Regular.ttf</fontPath>
+			<fontSize>0.035</fontSize>
+			<color>ffffffa6</color>
+			<zIndex>12</zIndex>
+		</text>
 	</view>
 
 
-
-
-
-
-
-
-
-
-
-<!-- ---------- basic layout properties ------ -->
-
-	<!-- ============================================================
-	     Carrossel de jogos: a unica visualizacao de jogos do tema.
-	     3 jogos na tela: o selecionado no centro, grande; o anterior
-	     e o proximo nas laterais, menores e escurecidos.
-	     ============================================================ -->
+	<!-- ================= Games screen: the open folder =================
+	     The system tab sits on the left (0 to 0.06) and the folder body, in the same
+	     color, goes from 0.06 to 1.0 (pasta-aberta.svg). Everything else is centered
+	     on the body: x = 0.53.
+	     Game carousel: 3 games on screen, the selected one in the middle, large; the
+	     previous and next ones on the sides, smaller and darkened. -->
 
 	<view name="grid">
 
-		<!-- O logo colorido (nativo "logo") fica so na tela principal: aqui ele e
-		     escondido e posto fora da tela. -->
+		<!-- The native logo ("logo") is the home screen tab: hidden here -->
 		<image name="logo">
 			<pos>-2 -2</pos>
 			<visible>false</visible>
 		</image>
 
-		<!-- Fundo da tela de jogos: os mesmos arquivos da tela principal
-		     (_inc/assets/dark/ no modo Escuro, _inc/assets/light/ no Claro). -->
+		<!-- RetroAchievements user, top left, on the same row as the clock:
+		     a default round picture; when RetroAchievements is on, the user's
+		     RetroAchievements picture (downloaded from the site, needs internet)
+		     goes over it and the user name shows next to it.
+		     ${global.cheevos} and ${global.cheevos.username} come from Batocera. -->
+		<image name="usuario-padrao" extra="true">
+			<path>./_inc/images/usuario.svg</path>
+			<pos>0.075 0.04</pos>
+			<origin>0 0</origin>
+			<size>0.03 0.0533</size>
+			<linearSmooth>true</linearSmooth>
+			<zIndex>50</zIndex>
+		</image>
+		<webimage name="usuario-foto" extra="true">
+			<path>https://media.retroachievements.org/UserPic/${global.cheevos.username}.png</path>
+			<pos>0.075 0.04</pos>
+			<origin>0 0</origin>
+			<size>0.03 0.0533</size>
+			<roundCorners>0.5</roundCorners>
+			<linearSmooth>true</linearSmooth>
+			<visible>${global.cheevos}</visible>
+			<zIndex>51</zIndex>
+		</webimage>
+		<text name="usuario-nome" extra="true">
+			<text>${global.cheevos.username}</text>
+			<pos>0.112 0.0417</pos>
+			<origin>0 0</origin>
+			<size>0.4 0.045</size>
+			<alignment>left</alignment>
+			<verticalAlignment>center</verticalAlignment>
+			<fontPath>./_inc/fonts/RedHatDisplay-Bold.ttf</fontPath>
+			<fontSize>0.035</fontSize>
+			<color>ffffffff</color>
+			<visible>${global.cheevos}</visible>
+			<zIndex>50</zIndex>
+		</text>
+
 		<image name="gridbackground" extra="true">
 			<path>./_inc/assets/dark/fundo.png</path>
 			<path ifSubset="aspect-ratio:4-3">./_inc/assets/dark/4-3-ratio/fundo.png</path>
@@ -707,40 +481,36 @@ GitHub:      	https://github.com/20GotoTen/es-theme-retrofix-mini
 			<pos>0 0</pos>
 			<origin>0 0</origin>
 			<size>1 1</size>
-			<linearSmooth>true</linearSmooth>
 			<zIndex>0</zIndex>
 		</image>
 
-		<!-- Logo monocromatico do sistema: <pasta>/<sistema>/_inc/logo-branco.svg
-		     (logos do tema art-book-next, ver README). E branco; no modo Claro,
-		     _inc/system/light.xml tinge de cinza quase preto.
-		     Sistemas sem logo-branco.svg usam o mainlogo.svg colorido: no modo
-		     Escuro ele aparece colorido, no Claro vira uma silhueta escura.
-		     (Um <path> de arquivo inexistente e ignorado e vale o anterior.) -->
-		<image name="logo-mono" extra="true">
-			<path>./systems/${system.theme}/_inc/mainlogo.svg</path>
-			<path>./auto/${system.theme}/_inc/mainlogo.svg</path>
-			<path>./systems/${system.theme}/_inc/logo-branco.svg</path>
-			<path>./auto/${system.theme}/_inc/logo-branco.svg</path>
-			<origin>0.5 0.5</origin>
-			<pos>0.10 0.08</pos>
-			<pos ifSubset="aspect-ratio:4-3">0.145 0.08</pos>
-			<pos ifSubset="aspect-ratio:16-9">0.10 0.08</pos>
-			<maxSize>0.125 0.10</maxSize>
-			<maxSize ifSubset="aspect-ratio:4-3">0.20 0.12</maxSize>
-			<maxSize ifSubset="aspect-ratio:16-9">0.125 0.10</maxSize>
-			<color>ffffffff</color>
+		<image name="pasta-aba" extra="true">
+			<path>./_inc/pastas/aba-padrao.svg</path>
+			<path>./systems/${system.theme}/_inc/aba.svg</path>
+			<path>./auto/${system.theme}/_inc/aba.svg</path>
+			<path>./auto/${system.theme}/_inc/aba-${tema.idioma}.svg</path>
+			<pos>0 0</pos>
+			<origin>0 0</origin>
+			<size>0.06 1.0</size>
 			<linearSmooth>true</linearSmooth>
-			<zIndex>30</zIndex>
+			<zIndex>1</zIndex>
 		</image>
 
-		<!-- Neste tema, "Favoritos" = jogos MASTERIZADOS: marque como favorito o
-		     jogo cujas conquistas voce completou. Nas capas, o favorito vira uma
-		     coroa dourada num selo, centrado no canto superior esquerdo (metade
-		     dentro, metade fora), espelhando o selo dos RetroAchievements.
-		     Nos jogos ao lado fica escurecido, como a capa. -->
+		<image name="pasta-aberta" extra="true">
+			<path>./_inc/pastas/pasta-aberta-padrao.svg</path>
+			<path>./systems/${system.theme}/_inc/pasta-aberta.svg</path>
+			<path>./auto/${system.theme}/_inc/pasta-aberta.svg</path>
+			<pos>0.06 0</pos>
+			<origin>0 0</origin>
+			<size>0.94 1.0</size>
+			<zIndex>2</zIndex>
+		</image>
+
+		<!-- Favorite games: golden star in a badge, centered on the top left corner
+		     of the cover (half inside, half outside), mirroring the RetroAchievements
+		     badge. On the side games it is darkened, like the cover. -->
 		<image name="gridtile.favorite">
-			<path>./_inc/images/coroa.svg</path>
+			<path>./_inc/images/estrela.svg</path>
 			<pos>0 0</pos>
 			<origin>0.5 0.5</origin>
 			<maxSize>0.20 0.20</maxSize>
@@ -748,7 +518,7 @@ GitHub:      	https://github.com/20GotoTen/es-theme-retrofix-mini
 			<color>4a4a4aff</color>
 		</image>
 		<image name="gridtile.favorite:selected">
-			<path>./_inc/images/coroa.svg</path>
+			<path>./_inc/images/estrela.svg</path>
 			<pos>0 0</pos>
 			<origin>0.5 0.5</origin>
 			<maxSize>0.20 0.20</maxSize>
@@ -756,13 +526,10 @@ GitHub:      	https://github.com/20GotoTen/es-theme-retrofix-mini
 			<color>ffffffff</color>
 		</image>
 
-		<!-- Selo RetroAchievements: centrado no canto superior direito da capa
-		     (metade dentro, metade fora), so em jogos
-		     com conquistas. O Batocera posiciona o gridtile.cheevos em relacao a
-		     imagem desenhada (imageSizeMode maxSize), entao o selo acompanha o
-		     canto de capas largas (SNES) ou altas (Master System).
-		     Nos jogos ao lado fica escurecido, como a capa. No modo Claro,
-		     _inc/system/light.xml troca para selo-preto.svg. -->
+		<!-- RetroAchievements badge: centered on the top right corner of the cover,
+		     only on games with achievements. Batocera positions gridtile.cheevos
+		     relative to the drawn image (imageSizeMode maxSize), so the badge
+		     follows the corner of wide (SNES) or tall (Master System) covers. -->
 		<image name="gridtile.cheevos">
 			<path>./_inc/images/selo-branco.svg</path>
 			<pos>1 0</pos>
@@ -780,15 +547,12 @@ GitHub:      	https://github.com/20GotoTen/es-theme-retrofix-mini
 			<color>ffffffff</color>
 		</image>
 
-		<!-- Carrossel -->
-		<!-- A area do carrossel vai ate o topo da tela (pos 0 0, size 1 0.80) para o
-		     selo dos RetroAchievements nao ser cortado: o Batocera recorta tudo o
-		     que passa da area do imagegrid. A margem interna de cima (padding,
-		     fracao da tela) compensa, e as capas ficam no mesmo lugar de antes,
-		     quando a area era pos 0 0.10, size 1 0.70. -->
+		<!-- Carousel. The area goes up to the top of the screen so the badge is not cut
+		     (Batocera clips whatever goes past the imagegrid area); the top inner
+		     margin (padding, fraction of the screen) keeps the covers in place. -->
 		<imagegrid name="gamegrid">
-			<pos>0 0</pos>
-			<size>1 0.80</size>
+			<pos>0.06 0</pos>
+			<size>0.94 0.80</size>
 			<padding>0 0.10 0 0</padding>
 			<margin>0 0</margin>
 			<autoLayout>3 1</autoLayout>
@@ -800,7 +564,7 @@ GitHub:      	https://github.com/20GotoTen/es-theme-retrofix-mini
 			<scrollSound>./_inc/sound/cursor.wav</scrollSound>
 			<zIndex>20</zIndex>
 
-			<!-- Imagem exibida, escolhida em "Imagem do jogo" nas configuracoes do tema -->
+			<!-- Image shown, chosen in "Game artwork" in the theme settings -->
 			<imageSource>boxart</imageSource>
 			<imageSource ifSubset="gameArtwork:Capa 2D">boxart</imageSource>
 			<imageSource ifSubset="gameArtwork:Capa 3D">thumbnail</imageSource>
@@ -808,7 +572,7 @@ GitHub:      	https://github.com/20GotoTen/es-theme-retrofix-mini
 			<imageSource ifSubset="gameArtwork:Imagem do jogo">image</imageSource>
 		</imagegrid>
 
-		<!-- Jogos ao lado: menores (sem zoom) e escurecidos -->
+		<!-- Side games: smaller (no zoom) and darkened -->
 		<gridtile name="default">
 			<padding>60 110</padding>
 			<imageSizeMode>maxSize</imageSizeMode>
@@ -817,7 +581,7 @@ GitHub:      	https://github.com/20GotoTen/es-theme-retrofix-mini
 			<imageColor>4a4a4aff</imageColor>
 		</gridtile>
 
-		<!-- Jogo selecionado: no centro, grande e com brilho total -->
+		<!-- Selected game: in the middle, large and at full brightness -->
 		<gridtile name="selected">
 			<padding>60 110</padding>
 			<imageSizeMode>maxSize</imageSizeMode>
@@ -830,10 +594,10 @@ GitHub:      	https://github.com/20GotoTen/es-theme-retrofix-mini
 			<visible>false</visible>
 		</text>
 
-		<!-- Nome do jogo selecionado, abaixo da imagem central -->
+		<!-- Name of the selected game, below the center image -->
 		<text name="md_name">
-			<pos>0.5 0.88</pos>
-			<size>0.9 0.08</size>
+			<pos>0.53 0.865</pos>
+			<size>0.85 0.08</size>
 			<origin>0.5 0.5</origin>
 			<alignment>center</alignment>
 			<fontPath>./_inc/fonts/RedHatDisplay-Regular.ttf</fontPath>
@@ -844,34 +608,36 @@ GitHub:      	https://github.com/20GotoTen/es-theme-retrofix-mini
 			<zIndex>40</zIndex>
 		</text>
 
-
-		<!-- Linha de informacoes, centralizada abaixo do nome (onde ficava o trofeu).
-		     Os itens vem das opcoes "Linha de informacoes: item 1/2/3"
-		     (ver _inc/system/info-line.xml). -->
+		<!-- Info line, centered below the name. The items come from the
+		     "Info line: item 1/2/3" options (see _inc/system/info-line.xml). -->
 		<text name="info-line" extra="true">
 			<text>${info.item1} + ${info.item2} + ${info.item3}</text>
-			<pos>0.5 0.955</pos>
-			<size>0.9 0.05</size>
+			<pos>0.53 0.935</pos>
+			<size>0.85 0.05</size>
 			<origin>0.5 0.5</origin>
 			<alignment>center</alignment>
 			<fontPath>./_inc/fonts/RedHatDisplay-Regular.ttf</fontPath>
 			<fontSize>0.036</fontSize>
 			<fontSize ifSubset="aspect-ratio:4-3">0.032</fontSize>
 			<fontSize ifSubset="aspect-ratio:16-9">0.036</fontSize>
-			<color>b4b4b4ff</color>
+			<color>ffffffc8</color>
 			<zIndex>40</zIndex>
 		</text>
 
-		<text name="md_publisher">
+		<!-- Native games screen elements we do not use -->
+		<text name="md_lbl_genre, md_lbl_rating, md_lbl_developer, md_developer, md_lbl_publisher, md_publisher, md_lbl_lastplayed, md_lbl_playcount, md_playcount, md_lbl_players, md_lbl_releasedate">
 			<visible>false</visible>
+			<pos>-2 -2</pos>
 		</text>
-
+		<rating name="md_rating">
+			<visible>false</visible>
+		</rating>
 		<image name="md_image">
 			<visible>false</visible>
 		</image>
 
-		<!-- Fundo escurecido enquanto o video toca: uma copia do video em
-		     tela cheia, quase preta. So aparece quando o jogo tem video. -->
+		<!-- Darkened background while the video plays: a full screen copy of the
+		     video, almost black. Only shows when the game has a video. -->
 		<video name="videodim" extra="true">
 			<path>{game:video}</path>
 			<pos>0 0</pos>
@@ -892,11 +658,11 @@ GitHub:      	https://github.com/20GotoTen/es-theme-retrofix-mini
 			<visible ifSubset="systemVideoDelay:Video off">false</visible>
 		</video>
 
-		<!-- Video do jogo em janela, no centro da tela -->
+		<!-- Game video in a window, in the middle of the folder -->
 		<video name="md_video">
 			<linearSmooth>true</linearSmooth>
 			<origin>0.5 0.5</origin>
-			<pos>0.5 0.5</pos>
+			<pos>0.53 0.5</pos>
 			<maxSize>0.78 0.78</maxSize>
 			<roundCorners>0.015</roundCorners>
 			<showSnapshotNoVideo>false</showSnapshotNoVideo>
@@ -920,100 +686,18 @@ GitHub:      	https://github.com/20GotoTen/es-theme-retrofix-mini
 	</view>
 
 
+	<!-- ================= Animations ================= -->
 
-
-
-
-
-
-
-
-
-	<!-- --- Subsets --- -->
-
-<!-- Escuro e o visual padrao; Claro sobrepoe as cores com _inc/system/light.xml -->
-<subset name="colorScheme" displayName="${subset.colorScheme}">
-	<include name="Escuro"/>
-	<include name="Claro">./_inc/system/light.xml</include>
-</subset>
-
-<subset name="animations" displayName="${subset.animations}">
-	<include name="Animations on" displayName="Animações ligadas">./_inc/system/animations.xml</include>
-	<include name="Main Menu only" displayName="Só na tela principal">./_inc/system/animations-lite.xml</include>
-	<include name="Animations off" displayName="Animações desligadas"/>
-</subset>
-
-
-
-
-	<subset name="buttonSet" displayName="${subset.buttonSet}">
-		<include name="Unique (default)" displayName="Único (padrão)"/>
-		<include name="Red Buttons" displayName="Botões vermelhos"/>
-		<include name="Blue Buttons" displayName="Botões azuis"/>
-		<include name="Cyan Buttons" displayName="Botões ciano"/>
-		<include name="Green Buttons" displayName="Botões verdes"/>
-		<include name="Yellow Buttons" displayName="Botões amarelos"/>
-		<include name="Master System"/>
-		<include name="SG-1000"/>
-		<include name="Snes"/>
-		<include name="Neo Geo"/>
-		<include name="Neo Geo Pocket Color"/>
-		<include name="Mega Drive / 32x / Mega CD"/>
-		<include name="Atari 800 / 2600 / 5200"/>
-		<include name="Atari 7800"/>
-		<include name="Atari Jaguar"/>
-		<include name="NES"/>
-		<include name="PC Engine / PC Engine CD"/>
-		<include name="Super Grafx"/>
-		<include name="GameBoy"/>
-		<include name="GameBoy Advance"/>
-		<include name="Nintendo 64"/>
-		<include name="PlayStation"/>
-		<include name="3DO"/>
-		<include name="Odyssey 2 / Videopac"/>
-		<include name="Dreamcast"/>
-		<include name="Wii"/>
-		<include name="Gamecube"/>
-		<include name="MSX"/>
-		<include name="Vectrex"/>
+	<subset name="animations" displayName="${subset.animations}">
+		<include name="Animations on" displayName="${anim.on}">./_inc/system/animations.xml</include>
+		<include name="Animations off" displayName="${anim.off}"/>
 	</subset>
 
 
-	<subset name="primaryButton" displayName="${subset.primaryButton}">
-		<include name="b">./_inc/system/primary-b.xml</include>
-		<include name="a">./_inc/system/primary-a.xml</include>
-		<include name="x">./_inc/system/primary-x.xml</include>
-		<include name="y">./_inc/system/primary-y.xml</include>
-	</subset>
-
-	<subset name="secondaryButton" displayName="${subset.secondaryButton}">
-		<include name="a">./_inc/system/secondary-a.xml</include>
-		<include name="b">./_inc/system/secondary-b.xml</include>	
-		<include name="x">./_inc/system/secondary-x.xml</include>
-		<include name="y">./_inc/system/secondary-y.xml</include>
-	</subset>
-
-
-
-
-
-
-
-
-	<include>./_inc/system/overrides/${system.theme}.xml</include>
-
-	<!-- Pastas dos sistemas: consoles em systems/, colecoes em auto/.
-	     Nao ha mais <sistema>/theme.xml na raiz: o Batocera usa este theme.xml
-	     para todos os sistemas, e ${system.theme} aponta para a pasta certa.
-	     Ajustes proprios de um sistema ficam em <pasta>/<sistema>/system.xml
-	     (quando o arquivo nao existe, o include e ignorado). -->
-	<include>./_inc/system/hidenames.xml</include>
+	<!-- ================= Per-system adjustments =================
+	     <folder>/<system>/system.xml (when the file does not exist, the include is
+	     ignored). Today only Pokemon Mini uses it: yellow folder, dark text. -->
 	<include>./systems/${system.theme}/system.xml</include>
 	<include>./auto/${system.theme}/system.xml</include>
-
-
-	
-
-	<!-- There's nothing else down here! If you're that interested why not drop me a line and help out :) -->
 
 </theme>

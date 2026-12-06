@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 100 100">
+  <!-- Favorite game: golden star in a badge -->
+  <circle cx="50" cy="50" r="48" fill="#000000" fill-opacity="0.6"/>
+  <circle cx="50" cy="50" r="42" fill="none" stroke="#f5c542" stroke-width="5"/>
+  <path d="M50.00 22.00 L57.35 41.89 L78.53 42.73 L61.89 55.86 L67.63 76.27 L50.00 64.50 L32.37 76.27 L38.11 55.86 L21.47 42.73 L42.65 41.89 Z" fill="#f5c542" stroke="#f5c542" stroke-width="3" stroke-linejoin="round"/>
+</svg>

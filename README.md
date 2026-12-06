@@ -1,29 +1,47 @@
-Retrofix Mini - A handheld theme for Batocera and Knulli devices
-====================================================
+Tabs - A folder-style theme for Batocera and Knulli handhelds
+=============================================================
 
-Theme designed by 20Goto10
-Version 1.0
-1.0 released 18 October 2025
-First release 22/09/2025
+Theme by NunoWired.
 
-![Logo](https://github.com/20GotoTen/es-theme-retrofix-mini/blob/main/_inc/screenshot/reposcreen.png "logo")
-![Screenshots](https://github.com/20GotoTen/es-theme-retrofix-mini/blob/main/_inc/screenshot/retrofixmini.png "screenshots")
+Every system is a colored tab in a binder: pick a tab on the home screen and its
+folder opens to show the games, with covers, an info line and
+RetroAchievements / favorite badges.
+
+Made for small 16:9 screens (tested on a Trimui Smart Pro, 1280 x 720), with a 4:3 option.
+
+Languages: English, Français, Español, Português (Brasil), Deutsch, Italiano, 日本語, 한국어
+and 简体中文. The theme follows the system language (English when it is not in the list);
+the "Theme language" option changes the on-screen texts. Translations live in
+`tools/textos.py` (corrections are welcome) and are turned into `_inc/idiomas/*.xml` by
+`tools/gerar-idiomas.py`.
 
 
-Based on my original Retrofix theme for Batocera / Retrobat (you can download it here: (https://github.com/20GotoTen/es-theme-retrofix)
-Created primariliy for small screen devices (16:9, 4:3).
+Based on
+--------
+Tabs started as a modification of [Retrofix Mini](https://github.com/20GotoTen/es-theme-retrofix-mini)
+by 20GotoTen, licensed under CC BY-NC-SA 4.0. The layout, artwork and screens were redesigned;
+the fonts and part of the theme structure come from it.
 
 
 Credits:
 --------
 - Monochrome system logos (`systems/*/_inc/logo-branco.svg` and `auto/*/_inc/logo-branco.svg`,
-  shown on the games screen) are taken unmodified from the
+  shown on the home screen folders) are taken unmodified from the
   [art-book-next](https://github.com/anthonycaccese/art-book-next-es) theme by Anthony Caccese,
   licensed under [CC BY-NC-SA](https://creativecommons.org/licenses/by-nc-sa/2.0/).
-  The black versions (`logo-preto.svg`, used by the light color scheme) were derived from them
-  by inverting their grayscale colors.
+  The black Pokemon Mini logo (`systems/pokemini/_inc/logo-preto.svg`) was derived from it
+  by inverting its grayscale colors.
   Most of those logos were sourced and modified by him from the work of
   [Dan Patrick](https://archive.org/details/console-logos-professionally-redrawn-plus-official-versions).
+- System controller images (`systems/*/_inc/controle.webp` and
+  `_inc/pastas/controle-padrao.webp`) are taken unmodified from the
+  [iconic-es](https://github.com/Delgan/iconic-es) theme by Delgan, released under
+  [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+- Font: [Red Hat Display](https://github.com/RedHatOfficial/RedHatFont), SIL Open Font License 1.1.
+- Japanese, Korean and Chinese collection tabs and logos are outlines generated from
+  [Noto Sans JP/KR/SC](https://fonts.google.com/noto) (SIL Open Font License 1.1);
+  the fonts themselves are not included.
+- Tabs, folders and logo (`tools/gerar-pastas.py`) were made for this theme.
 
 
 Notice:
