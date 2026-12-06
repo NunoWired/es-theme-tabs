@@ -14,6 +14,18 @@ Based on my original Retrofix theme for Batocera / Retrobat (you can download it
 Created primariliy for small screen devices (16:9, 4:3).
 
 
+Credits:
+--------
+- Monochrome system logos (`systems/*/_inc/logo-branco.svg` and `auto/*/_inc/logo-branco.svg`,
+  shown on the games screen) are taken unmodified from the
+  [art-book-next](https://github.com/anthonycaccese/art-book-next-es) theme by Anthony Caccese,
+  licensed under [CC BY-NC-SA](https://creativecommons.org/licenses/by-nc-sa/2.0/).
+  The black versions (`logo-preto.svg`, used by the light color scheme) were derived from them
+  by inverting their grayscale colors.
+  Most of those logos were sourced and modified by him from the work of
+  [Dan Patrick](https://archive.org/details/console-logos-professionally-redrawn-plus-official-versions).
+
+
 Notice:
 -------
 - All system logos, game artwork, screenshots and trademarks are copyright of their respective owners. 

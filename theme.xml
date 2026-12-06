@@ -22,7 +22,11 @@ GitHub:      	https://github.com/20GotoTen/es-theme-retrofix-mini
 		<subset.artworkregion>Logos dos sistemas</subset.artworkregion>
 		<subset.gameArtwork>Imagem do jogo</subset.gameArtwork>
 		<subset.colorScheme>Cores do tema</subset.colorScheme>
+		<subset.aspectRatio>Proporção da tela do tema</subset.aspectRatio>
 		<subset.buttonSet>Conjunto de botões</subset.buttonSet>
+		<subset.infoItem1>Linha de informações: item 1</subset.infoItem1>
+		<subset.infoItem2>Linha de informações: item 2</subset.infoItem2>
+		<subset.infoItem3>Linha de informações: item 3</subset.infoItem3>
 		<theme.systemName>contains(lower({game:systemName}), 'sega cd') ? 'Mega-CD' : {game:systemName} ||
 			{game:systemName} == 'Mame' ? 'M.A.M.E.' : {game:systemName} || {game:systemName} == 'Super Nintendo Entertainment System' ? 'Super Nintendo' : {game:systemName}|| {game:systemName} == 'Nintendo Entertainment System' ? 'NES' : {game:systemName}</theme.systemName> <!-- thanks to Pajarorrojo the the help! -->
 
@@ -66,14 +70,57 @@ GitHub:      	https://github.com/20GotoTen/es-theme-retrofix-mini
 
 
 
-	<subset name="aspect-ratio" displayName="${theme.aspect-ratio}">
-		<include if="{screen.ratio} == '4/3'" name="4-3" displayName="4:3 (${theme.detected})" />
-		<include if="{screen.ratio} == '16/9'" name="16-9" displayName="16:9 (${theme.detected})" />
+	<subset name="aspect-ratio" displayName="${subset.aspectRatio}">
+		<include if="{screen.ratio} == '4/3'" name="4-3" displayName="4:3" />
+		<include if="{screen.ratio} == '16/9'" name="16-9" displayName="16:9" />
 	</subset>
-	<subset name="aspect-ratio" displayName="${theme.aspect-ratio}">
-		<include name="16-9" displayName="16:9 (tela larga)" />
-		<include name="4-3" displayName="4:3 (padrão)" />
+	<subset name="aspect-ratio" displayName="${subset.aspectRatio}">
+		<include name="16-9" displayName="16:9" />
+		<include name="4-3" displayName="4:3" />
 	</subset>
+
+	<!-- Linha de informacoes abaixo do nome do jogo: o que vai em cada item.
+	     _inc/system/info-line.xml transforma a escolha em ${info.item1/2/3};
+	     precisa vir antes das views, que usam essas variaveis. -->
+	<subset name="infoItem1" displayName="${subset.infoItem1}">
+		<include name="ano" displayName="Ano de lançamento"/>
+		<include name="genero" displayName="Gênero"/>
+		<include name="desenvolvedora" displayName="Desenvolvedora"/>
+		<include name="editora" displayName="Editora"/>
+		<include name="jogadores" displayName="Jogadores"/>
+		<include name="nota" displayName="Nota (estrelas)"/>
+		<include name="regiao" displayName="Região"/>
+		<include name="vezes" displayName="Vezes jogado"/>
+		<include name="tempo" displayName="Tempo jogado"/>
+		<include name="ultima" displayName="Última vez jogado"/>
+	</subset>
+	<subset name="infoItem2" displayName="${subset.infoItem2}">
+		<include name="genero" displayName="Gênero"/>
+		<include name="ano" displayName="Ano de lançamento"/>
+		<include name="desenvolvedora" displayName="Desenvolvedora"/>
+		<include name="editora" displayName="Editora"/>
+		<include name="jogadores" displayName="Jogadores"/>
+		<include name="nota" displayName="Nota (estrelas)"/>
+		<include name="regiao" displayName="Região"/>
+		<include name="vezes" displayName="Vezes jogado"/>
+		<include name="tempo" displayName="Tempo jogado"/>
+		<include name="ultima" displayName="Última vez jogado"/>
+		<include name="nenhum" displayName="Nenhum"/>
+	</subset>
+	<subset name="infoItem3" displayName="${subset.infoItem3}">
+		<include name="jogadores" displayName="Jogadores"/>
+		<include name="ano" displayName="Ano de lançamento"/>
+		<include name="genero" displayName="Gênero"/>
+		<include name="desenvolvedora" displayName="Desenvolvedora"/>
+		<include name="editora" displayName="Editora"/>
+		<include name="nota" displayName="Nota (estrelas)"/>
+		<include name="regiao" displayName="Região"/>
+		<include name="vezes" displayName="Vezes jogado"/>
+		<include name="tempo" displayName="Tempo jogado"/>
+		<include name="ultima" displayName="Última vez jogado"/>
+		<include name="nenhum" displayName="Nenhum"/>
+	</subset>
+	<include>./_inc/system/info-line.xml</include>
 
 
 
@@ -357,10 +404,13 @@ GitHub:      	https://github.com/20GotoTen/es-theme-retrofix-mini
 
 
 
-<image name="background" extra="true">
-			<path>./_inc/assets/splashbg.png</path>
-			 <path ifSubset="aspect-ratio:4-3">./_inc/assets/4-3-ratio/splashbg.png</path>
-			 <path ifSubset="aspect-ratio:16-9">./_inc/assets/splashbg.png</path>
+		<!-- Fundo do modo Escuro: _inc/assets/dark/fundo.png (16:9) e
+		     _inc/assets/dark/4-3-ratio/fundo.png (4:3). Para trocar, salve outro PNG
+		     por cima. O modo Claro troca para _inc/assets/light/ (light.xml). -->
+		<image name="background" extra="true">
+			<path>./_inc/assets/dark/fundo.png</path>
+			<path ifSubset="aspect-ratio:4-3">./_inc/assets/dark/4-3-ratio/fundo.png</path>
+			<path ifSubset="aspect-ratio:16-9">./_inc/assets/dark/fundo.png</path>
 			<pos>0 0</pos>
 			<origin>0 0</origin>
 			<linearSmooth>true</linearSmooth>
@@ -641,7 +691,37 @@ GitHub:      	https://github.com/20GotoTen/es-theme-retrofix-mini
 
 	<view name="grid">
 
+		<!-- O logo colorido (nativo "logo") fica so na tela principal: aqui ele e
+		     escondido e posto fora da tela. -->
 		<image name="logo">
+			<pos>-2 -2</pos>
+			<visible>false</visible>
+		</image>
+
+		<!-- Fundo da tela de jogos: os mesmos arquivos da tela principal
+		     (_inc/assets/dark/ no modo Escuro, _inc/assets/light/ no Claro). -->
+		<image name="gridbackground" extra="true">
+			<path>./_inc/assets/dark/fundo.png</path>
+			<path ifSubset="aspect-ratio:4-3">./_inc/assets/dark/4-3-ratio/fundo.png</path>
+			<path ifSubset="aspect-ratio:16-9">./_inc/assets/dark/fundo.png</path>
+			<pos>0 0</pos>
+			<origin>0 0</origin>
+			<size>1 1</size>
+			<linearSmooth>true</linearSmooth>
+			<zIndex>0</zIndex>
+		</image>
+
+		<!-- Logo monocromatico do sistema: <pasta>/<sistema>/_inc/logo-branco.svg
+		     (logos do tema art-book-next, ver README). E branco; no modo Claro,
+		     _inc/system/light.xml tinge de cinza quase preto.
+		     Sistemas sem logo-branco.svg usam o mainlogo.svg colorido: no modo
+		     Escuro ele aparece colorido, no Claro vira uma silhueta escura.
+		     (Um <path> de arquivo inexistente e ignorado e vale o anterior.) -->
+		<image name="logo-mono" extra="true">
+			<path>./systems/${system.theme}/_inc/mainlogo.svg</path>
+			<path>./auto/${system.theme}/_inc/mainlogo.svg</path>
+			<path>./systems/${system.theme}/_inc/logo-branco.svg</path>
+			<path>./auto/${system.theme}/_inc/logo-branco.svg</path>
 			<origin>0.5 0.5</origin>
 			<pos>0.10 0.08</pos>
 			<pos ifSubset="aspect-ratio:4-3">0.145 0.08</pos>
@@ -649,22 +729,67 @@ GitHub:      	https://github.com/20GotoTen/es-theme-retrofix-mini
 			<maxSize>0.125 0.10</maxSize>
 			<maxSize ifSubset="aspect-ratio:4-3">0.20 0.12</maxSize>
 			<maxSize ifSubset="aspect-ratio:16-9">0.125 0.10</maxSize>
+			<color>ffffffff</color>
+			<linearSmooth>true</linearSmooth>
 			<zIndex>30</zIndex>
 		</image>
 
+		<!-- Neste tema, "Favoritos" = jogos MASTERIZADOS: marque como favorito o
+		     jogo cujas conquistas voce completou. Nas capas, o favorito vira uma
+		     coroa dourada num selo, centrado no canto superior esquerdo (metade
+		     dentro, metade fora), espelhando o selo dos RetroAchievements.
+		     Nos jogos ao lado fica escurecido, como a capa. -->
 		<image name="gridtile.favorite">
-			<path>./_inc/images/favorite.svg</path>
-			<pos>0.75 0</pos>
-			<maxSize>0.25 0.25</maxSize>
-			<horizontalAlignment>right</horizontalAlignment>
-			<origin>0 0</origin>
-			<color>909090ff</color>
+			<path>./_inc/images/coroa.svg</path>
+			<pos>0 0</pos>
+			<origin>0.5 0.5</origin>
+			<maxSize>0.20 0.20</maxSize>
+			<linearSmooth>true</linearSmooth>
+			<color>4a4a4aff</color>
+		</image>
+		<image name="gridtile.favorite:selected">
+			<path>./_inc/images/coroa.svg</path>
+			<pos>0 0</pos>
+			<origin>0.5 0.5</origin>
+			<maxSize>0.20 0.20</maxSize>
+			<linearSmooth>true</linearSmooth>
+			<color>ffffffff</color>
+		</image>
+
+		<!-- Selo RetroAchievements: centrado no canto superior direito da capa
+		     (metade dentro, metade fora), so em jogos
+		     com conquistas. O Batocera posiciona o gridtile.cheevos em relacao a
+		     imagem desenhada (imageSizeMode maxSize), entao o selo acompanha o
+		     canto de capas largas (SNES) ou altas (Master System).
+		     Nos jogos ao lado fica escurecido, como a capa. No modo Claro,
+		     _inc/system/light.xml troca para selo-preto.svg. -->
+		<image name="gridtile.cheevos">
+			<path>./_inc/images/selo-branco.svg</path>
+			<pos>1 0</pos>
+			<origin>0.5 0.5</origin>
+			<maxSize>0.20 0.20</maxSize>
+			<linearSmooth>true</linearSmooth>
+			<color>4a4a4aff</color>
+		</image>
+		<image name="gridtile.cheevos:selected">
+			<path>./_inc/images/selo-branco.svg</path>
+			<pos>1 0</pos>
+			<origin>0.5 0.5</origin>
+			<maxSize>0.20 0.20</maxSize>
+			<linearSmooth>true</linearSmooth>
+			<color>ffffffff</color>
 		</image>
 
 		<!-- Carrossel -->
+		<!-- A area do carrossel vai ate o topo da tela (pos 0 0, size 1 0.80) para o
+		     selo dos RetroAchievements nao ser cortado: o Batocera recorta tudo o
+		     que passa da area do imagegrid. A margem interna de cima (padding,
+		     fracao da tela) compensa, e as capas ficam no mesmo lugar de antes,
+		     quando a area era pos 0 0.10, size 1 0.70. -->
 		<imagegrid name="gamegrid">
-			<pos>0 0.10</pos>
-			<size>1 0.70</size>
+			<pos>0 0</pos>
+			<size>1 0.80</size>
+			<padding>0 0.10 0 0</padding>
 			<margin>0 0</margin>
 			<autoLayout>3 1</autoLayout>
 			<autoLayoutSelectedZoom>1.45</autoLayoutSelectedZoom>
@@ -719,38 +844,23 @@ GitHub:      	https://github.com/20GotoTen/es-theme-retrofix-mini
 			<zIndex>40</zIndex>
 		</text>
 
-		<!-- Trofeu a esquerda do nome, so para jogos com RetroAchievements.
-		     O stackpanel vai da borda esquerda ate o centro da tela e alinha
-		     os filhos pela direita (reverse). O primeiro filho e uma copia
-		     invisivel do nome com metade do tamanho da fonte: ocupa metade da
-		     largura do nome real, entao o trofeu fica logo antes do inicio do
-		     nome centralizado, qualquer que seja o tamanho do nome. -->
-		<stackpanel name="cheevos-indicator" extra="true">
-			<pos>0 0.855</pos>
-			<size>0.5 0.05</size>
-			<orientation>horizontal</orientation>
-			<reverse>true</reverse>
-			<separator>0.02</separator>
+
+		<!-- Linha de informacoes, centralizada abaixo do nome (onde ficava o trofeu).
+		     Os itens vem das opcoes "Linha de informacoes: item 1/2/3"
+		     (ver _inc/system/info-line.xml). -->
+		<text name="info-line" extra="true">
+			<text>${info.item1} + ${info.item2} + ${info.item3}</text>
+			<pos>0.5 0.955</pos>
+			<size>0.9 0.05</size>
+			<origin>0.5 0.5</origin>
+			<alignment>center</alignment>
+			<fontPath>./_inc/fonts/RedHatDisplay-Regular.ttf</fontPath>
+			<fontSize>0.036</fontSize>
+			<fontSize ifSubset="aspect-ratio:4-3">0.032</fontSize>
+			<fontSize ifSubset="aspect-ratio:16-9">0.036</fontSize>
+			<color>b4b4b4ff</color>
 			<zIndex>40</zIndex>
-
-			<text name="cheevos-spacer" extra="true">
-				<text>{game:name}</text>
-				<fontPath>./_inc/fonts/RedHatDisplay-Regular.ttf</fontPath>
-				<fontSize>0.030</fontSize>
-				<fontSize ifSubset="aspect-ratio:4-3">0.025</fontSize>
-				<fontSize ifSubset="aspect-ratio:16-9">0.030</fontSize>
-				<color>00000000</color>
-				<visible>{game:cheevos}</visible>
-			</text>
-
-			<image name="cheevos-trophy" extra="true">
-				<path>./_inc/images/trophy.svg</path>
-				<maxSize>1 1</maxSize>
-				<color>f5c542ff</color>
-				<linearSmooth>true</linearSmooth>
-				<visible>{game:cheevos}</visible>
-			</image>
-		</stackpanel>
+		</text>
 
 		<text name="md_publisher">
 			<visible>false</visible>

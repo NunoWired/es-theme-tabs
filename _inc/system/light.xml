@@ -41,10 +41,13 @@
 
 	<!-- Tela principal (sistemas) -->
 	<view name="system">
+		<!-- Fundo do modo Claro: _inc/assets/light/fundo.png (16:9) e
+		     _inc/assets/light/4-3-ratio/fundo.png (4:3), cinza f0f0f0 liso.
+		     Para trocar, salve outro PNG por cima. -->
 		<image name="background" extra="true">
-			<path>./../assets/light/splashbg.png</path>
-			<path ifSubset="aspect-ratio:4-3">./../assets/light/4-3-ratio/splashbg.png</path>
-			<path ifSubset="aspect-ratio:16-9">./../assets/light/splashbg.png</path>
+			<path>./../assets/light/fundo.png</path>
+			<path ifSubset="aspect-ratio:4-3">./../assets/light/4-3-ratio/fundo.png</path>
+			<path ifSubset="aspect-ratio:16-9">./../assets/light/fundo.png</path>
 		</image>
 
 		<!-- A arte de cada sistema fica igual ao tema escuro (mesmo degrade
@@ -58,39 +61,53 @@
 
 	<!-- Tela de jogos (carrossel) -->
 	<view name="grid">
-		<image name="lightbackground" extra="true">
-			<path>./../assets/light/splashbg.png</path>
-			<path ifSubset="aspect-ratio:4-3">./../assets/light/4-3-ratio/splashbg.png</path>
-			<path ifSubset="aspect-ratio:16-9">./../assets/light/splashbg.png</path>
-			<pos>0 0</pos>
-			<origin>0 0</origin>
-			<size>1 1</size>
-			<linearSmooth>true</linearSmooth>
-			<zIndex>0</zIndex>
+		<!-- Fundo claro da tela de jogos (mesmos arquivos da tela principal) -->
+		<image name="gridbackground" extra="true">
+			<path>./../assets/light/fundo.png</path>
+			<path ifSubset="aspect-ratio:4-3">./../assets/light/4-3-ratio/fundo.png</path>
+			<path ifSubset="aspect-ratio:16-9">./../assets/light/fundo.png</path>
 		</image>
 
-		<!-- Placa escura atras do logo do sistema, para os logos com partes brancas -->
-		<image name="logoplate" extra="true">
-			<path>./../assets/light/logoplate.svg</path>
-			<origin>0.5 0.5</origin>
-			<pos>0.10 0.08</pos>
-			<pos ifSubset="aspect-ratio:4-3">0.145 0.08</pos>
-			<pos ifSubset="aspect-ratio:16-9">0.10 0.08</pos>
-			<size>0.15 0.13</size>
-			<size ifSubset="aspect-ratio:4-3">0.23 0.15</size>
-			<size ifSubset="aspect-ratio:16-9">0.15 0.13</size>
+		<!-- Logo da tela de jogos: versao preta, logo-preto.svg (gerada a partir do
+		     logo-branco.svg). Sistemas sem ela usam o mainlogo.svg colorido, que a
+		     cor abaixo transforma numa silhueta escura (no preto, nao muda nada).
+		     Um <path> de arquivo inexistente e ignorado e vale o anterior. -->
+		<image name="logo-mono" extra="true">
+			<path>./../../systems/${system.theme}/_inc/mainlogo.svg</path>
+			<path>./../../auto/${system.theme}/_inc/mainlogo.svg</path>
+			<path>./../../systems/${system.theme}/_inc/logo-preto.svg</path>
+			<path>./../../auto/${system.theme}/_inc/logo-preto.svg</path>
 			<color>1e1e1eff</color>
-			<linearSmooth>true</linearSmooth>
-			<zIndex>29</zIndex>
 		</image>
+
 
 		<!-- Jogos ao lado: clareados (meio transparentes) em vez de escurecidos -->
 		<gridtile name="default">
 			<imageColor>ffffff66</imageColor>
 		</gridtile>
 
+		<!-- Selo RetroAchievements preto; nos jogos ao lado, clareado como a capa -->
+		<image name="gridtile.cheevos">
+			<path>./../images/selo-preto.svg</path>
+			<color>ffffff66</color>
+		</image>
+		<image name="gridtile.cheevos:selected">
+			<path>./../images/selo-preto.svg</path>
+			<color>ffffffff</color>
+		</image>
+
+		<!-- Coroa dos masterizados: igual nos dois modos (dourada num selo
+		     escuro); nos jogos ao lado, clareada como a capa -->
+		<image name="gridtile.favorite">
+			<color>ffffff66</color>
+		</image>
+
 		<text name="md_name">
 			<color>1e1e1eff</color>
+		</text>
+
+		<text name="info-line" extra="true">
+			<color>555555ff</color>
 		</text>
 
 		<!-- Relogio, wi-fi e bateria em cinza escuro: esconde o stackpanel branco

@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	Linha de informacoes abaixo do nome do jogo (tela de jogos).
+	As opcoes "Linha de informacoes: item 1/2/3" (theme.xml) escolhem o que vai
+	em cada posicao. Cada bloco abaixo so vale para a opcao escolhida e define
+	${info.item1}, ${info.item2} e ${info.item3}, que o theme.xml junta com +.
+	Os itens 2 e 3 ja trazem o separador " • " na frente; com "Nenhum" sao "".
+	Regras que o Batocera impoe (testado no aparelho):
+	- nada de ?:, !, && ou || aqui: a expressao deixava de ser calculada e
+	  aparecia o texto da formula na tela;
+	- nao por aspas em volta de {game:...}: o Batocera ja poe aspas nos valores
+	  de texto, e aspas a mais quebram a expressao;
+	- a linha precisa ter pelo menos um {game:...}: sem nenhum, o Batocera nao
+	  calcula a expressao (por isso o item 1 nao tem "Nenhum");
+	- o primeiro bloco de cada item, sem condicao, e o padrao para quando a opcao
+	  salva no aparelho nao existe mais.
+	Gerado por script: para mudar um item, mude os tres blocos iguais (item 1, 2 e 3).
+-->
+<theme>
+	<formatVersion>7</formatVersion>
+
+	<!-- Item 1 -->
+	<variables>
+		<info.item1>({game:releaseyear})</info.item1>
+	</variables>
+	<variables ifSubset="infoItem1:ano">
+		<info.item1>({game:releaseyear})</info.item1>
+	</variables>
+	<variables ifSubset="infoItem1:genero">
+		<info.item1>({game:genre})</info.item1>
+	</variables>
+	<variables ifSubset="infoItem1:desenvolvedora">
+		<info.item1>({game:developer})</info.item1>
+	</variables>
+	<variables ifSubset="infoItem1:editora">
+		<info.item1>({game:publisher})</info.item1>
+	</variables>
+	<variables ifSubset="infoItem1:jogadores">
+		<info.item1>("Jogadores: " + {game:players})</info.item1>
+	</variables>
+	<variables ifSubset="infoItem1:nota">
+		<info.item1>({game:stars})</info.item1>
+	</variables>
+	<variables ifSubset="infoItem1:regiao">
+		<info.item1>(upper({game:region}))</info.item1>
+	</variables>
+	<variables ifSubset="infoItem1:vezes">
+		<info.item1>("Jogado " + tostring({game:playcount}) + "x")</info.item1>
+	</variables>
+	<variables ifSubset="infoItem1:tempo">
+		<info.item1>(formatseconds({game:gametime}))</info.item1>
+	</variables>
+	<variables ifSubset="infoItem1:ultima">
+		<info.item1>(date({game:lastplayed}))</info.item1>
+	</variables>
+
+	<!-- Item 2 -->
+	<variables>
+		<info.item2>""</info.item2>
+	</variables>
+	<variables ifSubset="infoItem2:ano">
+		<info.item2>(" • " + {game:releaseyear})</info.item2>
+	</variables>
+	<variables ifSubset="infoItem2:genero">
+		<info.item2>(" • " + {game:genre})</info.item2>
+	</variables>
+	<variables ifSubset="infoItem2:desenvolvedora">
+		<info.item2>(" • " + {game:developer})</info.item2>
+	</variables>
+	<variables ifSubset="infoItem2:editora">
+		<info.item2>(" • " + {game:publisher})</info.item2>
+	</variables>
+	<variables ifSubset="infoItem2:jogadores">
+		<info.item2>(" • " + "Jogadores: " + {game:players})</info.item2>
+	</variables>
+	<variables ifSubset="infoItem2:nota">
+		<info.item2>(" • " + {game:stars})</info.item2>
+	</variables>
+	<variables ifSubset="infoItem2:regiao">
+		<info.item2>(" • " + upper({game:region}))</info.item2>
+	</variables>
+	<variables ifSubset="infoItem2:vezes">
+		<info.item2>(" • " + "Jogado " + tostring({game:playcount}) + "x")</info.item2>
+	</variables>
+	<variables ifSubset="infoItem2:tempo">
+		<info.item2>(" • " + formatseconds({game:gametime}))</info.item2>
+	</variables>
+	<variables ifSubset="infoItem2:ultima">
+		<info.item2>(" • " + date({game:lastplayed}))</info.item2>
+	</variables>
+	<variables ifSubset="infoItem2:nenhum">
+		<info.item2>""</info.item2>
+	</variables>
+
+	<!-- Item 3 -->
+	<variables>
+		<info.item3>""</info.item3>
+	</variables>
+	<variables ifSubset="infoItem3:ano">
+		<info.item3>(" • " + {game:releaseyear})</info.item3>
+	</variables>
+	<variables ifSubset="infoItem3:genero">
+		<info.item3>(" • " + {game:genre})</info.item3>
+	</variables>
+	<variables ifSubset="infoItem3:desenvolvedora">
+		<info.item3>(" • " + {game:developer})</info.item3>
+	</variables>
+	<variables ifSubset="infoItem3:editora">
+		<info.item3>(" • " + {game:publisher})</info.item3>
+	</variables>
+	<variables ifSubset="infoItem3:jogadores">
+		<info.item3>(" • " + "Jogadores: " + {game:players})</info.item3>
+	</variables>
+	<variables ifSubset="infoItem3:nota">
+		<info.item3>(" • " + {game:stars})</info.item3>
+	</variables>
+	<variables ifSubset="infoItem3:regiao">
+		<info.item3>(" • " + upper({game:region}))</info.item3>
+	</variables>
+	<variables ifSubset="infoItem3:vezes">
+		<info.item3>(" • " + "Jogado " + tostring({game:playcount}) + "x")</info.item3>
+	</variables>
+	<variables ifSubset="infoItem3:tempo">
+		<info.item3>(" • " + formatseconds({game:gametime}))</info.item3>
+	</variables>
+	<variables ifSubset="infoItem3:ultima">
+		<info.item3>(" • " + date({game:lastplayed}))</info.item3>
+	</variables>
+	<variables ifSubset="infoItem3:nenhum">
+		<info.item3>""</info.item3>
+	</variables>
+</theme>
