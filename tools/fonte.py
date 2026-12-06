@@ -1,6 +1,6 @@
 """Text to SVG outlines (EmulationStation's SVG renderer does not draw <text>).
 
-Used by tools/gerar-pastas.py and tools/gerar-ajuda.py. Needs the fonttools package.
+Used by tools/gerar-pastas.py. Needs the fonttools package.
 """
 from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen

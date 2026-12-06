@@ -27,9 +27,6 @@
 		<folder.consoles>Consoles, white logo</folder.consoles>
 		<folder.consoles.color>Consoles, colored logo</folder.consoles.color>
 		<folder.silhouettes>Silhouettes, white logo</folder.silhouettes>
-		<subset.help>Button help</subset.help>
-		<help.off>Hidden</help.off>
-		<help.on>Shown</help.on>
 		<subset.stats>Folder statistics</subset.stats>
 		<stats.on>Shown</stats.on>
 		<stats.off>Hidden</stats.off>
@@ -85,9 +82,6 @@
 		<folder.consoles>Consoles, logo blanc</folder.consoles>
 		<folder.consoles.color>Consoles, logo en couleur</folder.consoles.color>
 		<folder.silhouettes>Silhouettes, logo blanc</folder.silhouettes>
-		<subset.help>Aide des boutons</subset.help>
-		<help.off>Masquée</help.off>
-		<help.on>Affichée</help.on>
 		<subset.stats>Statistiques du dossier</subset.stats>
 		<stats.on>Affichées</stats.on>
 		<stats.off>Masquées</stats.off>
@@ -143,9 +137,6 @@
 		<folder.consoles>Consolas, logo blanco</folder.consoles>
 		<folder.consoles.color>Consolas, logo a color</folder.consoles.color>
 		<folder.silhouettes>Siluetas, logo blanco</folder.silhouettes>
-		<subset.help>Ayuda de botones</subset.help>
-		<help.off>Oculta</help.off>
-		<help.on>Visible</help.on>
 		<subset.stats>Estadísticas de la carpeta</subset.stats>
 		<stats.on>Visibles</stats.on>
 		<stats.off>Ocultas</stats.off>
@@ -201,9 +192,6 @@
 		<folder.consoles>Consoles com logo branco</folder.consoles>
 		<folder.consoles.color>Consoles com logo colorido</folder.consoles.color>
 		<folder.silhouettes>Silhuetas com logo branco</folder.silhouettes>
-		<subset.help>Ajuda dos botões</subset.help>
-		<help.off>Escondida</help.off>
-		<help.on>Visível</help.on>
 		<subset.stats>Estatísticas da pasta</subset.stats>
 		<stats.on>Visíveis</stats.on>
 		<stats.off>Escondidas</stats.off>
@@ -259,9 +247,6 @@
 		<folder.consoles>Konsolen, weißes Logo</folder.consoles>
 		<folder.consoles.color>Konsolen, farbiges Logo</folder.consoles.color>
 		<folder.silhouettes>Silhouetten, weißes Logo</folder.silhouettes>
-		<subset.help>Tastenhilfe</subset.help>
-		<help.off>Ausgeblendet</help.off>
-		<help.on>Angezeigt</help.on>
 		<subset.stats>Ordnerstatistik</subset.stats>
 		<stats.on>Angezeigt</stats.on>
 		<stats.off>Ausgeblendet</stats.off>
@@ -317,9 +302,6 @@
 		<folder.consoles>Console, logo bianco</folder.consoles>
 		<folder.consoles.color>Console, logo a colori</folder.consoles.color>
 		<folder.silhouettes>Sagome, logo bianco</folder.silhouettes>
-		<subset.help>Aiuto pulsanti</subset.help>
-		<help.off>Nascosto</help.off>
-		<help.on>Visibile</help.on>
 		<subset.stats>Statistiche della cartella</subset.stats>
 		<stats.on>Visibili</stats.on>
 		<stats.off>Nascoste</stats.off>
@@ -375,9 +357,6 @@
 		<folder.consoles>ゲーム機本体・白ロゴ</folder.consoles>
 		<folder.consoles.color>ゲーム機本体・カラーロゴ</folder.consoles.color>
 		<folder.silhouettes>シルエット・白ロゴ</folder.silhouettes>
-		<subset.help>ボタンガイド</subset.help>
-		<help.off>非表示</help.off>
-		<help.on>表示</help.on>
 		<subset.stats>フォルダの統計</subset.stats>
 		<stats.on>表示</stats.on>
 		<stats.off>非表示</stats.off>
@@ -433,9 +412,6 @@
 		<folder.consoles>콘솔, 흰색 로고</folder.consoles>
 		<folder.consoles.color>콘솔, 컬러 로고</folder.consoles.color>
 		<folder.silhouettes>실루엣, 흰색 로고</folder.silhouettes>
-		<subset.help>버튼 도움말</subset.help>
-		<help.off>숨김</help.off>
-		<help.on>표시</help.on>
 		<subset.stats>폴더 통계</subset.stats>
 		<stats.on>표시</stats.on>
 		<stats.off>숨김</stats.off>
@@ -491,9 +467,6 @@
 		<folder.consoles>主机，白色标志</folder.consoles>
 		<folder.consoles.color>主机，彩色标志</folder.consoles.color>
 		<folder.silhouettes>剪影，白色标志</folder.silhouettes>
-		<subset.help>按键提示</subset.help>
-		<help.off>隐藏</help.off>
-		<help.on>显示</help.on>
 		<subset.stats>文件夹统计</subset.stats>
 		<stats.on>显示</stats.on>
 		<stats.off>隐藏</stats.off>

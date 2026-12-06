@@ -30,7 +30,6 @@ In Batocera / Knulli: Main menu > User interface settings > Theme configuration.
   last played or nothing). Empty items are skipped.
 - **Folder statistics:** shows or hides the home screen lines about what was played
   (games played, most played, time played, last played).
-- **Button help:** shows or hides the bar with what each button does.
 - **Video delay on games screen**, **Animations**, **Theme screen ratio**.
 - **Theme language:** see below.
 
@@ -92,8 +91,6 @@ Credits:
 - The camera line art of the Screenshots gallery (`systems/imageviewer/_inc/silhueta.svg`) was
   made for this theme, in the style of the Carbon drawings.
 - Sounds (`_inc/sound/*.wav`) were made for this theme (`tools/gerar-sons.py`).
-- Button help icons (`resources/help/*.svg`, also used in the menus) were made for this theme
-  (`tools/gerar-ajuda.py`), in the style of Retrofix's help graphics.
 
 
 Notice:
