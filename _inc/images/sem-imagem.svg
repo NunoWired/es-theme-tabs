@@ -1,8 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="300" height="400" viewBox="0 0 300 400">
-  <!-- Games without artwork: colored folders, made by tools/gerar-pastas.py -->
-  <path d="M22 70 V48 Q22 40 30 40 H86 Q94 40 94 48 V70 Z" fill="#5b3e8f"/><rect x="16" y="70" width="268" height="314" rx="10" fill="#5b3e8f"/><rect x="16" y="70" width="268" height="5" fill="#000000" fill-opacity="0.18"/>
-  <path d="M68 124 V102 Q68 94 76 94 H132 Q140 94 140 102 V124 Z" fill="#1d4fa0"/><rect x="16" y="124" width="268" height="260" rx="10" fill="#1d4fa0"/><rect x="16" y="124" width="268" height="5" fill="#000000" fill-opacity="0.18"/>
-  <path d="M114 178 V156 Q114 148 122 148 H178 Q186 148 186 156 V178 Z" fill="#6f7f32"/><rect x="16" y="178" width="268" height="206" rx="10" fill="#6f7f32"/><rect x="16" y="178" width="268" height="5" fill="#000000" fill-opacity="0.18"/>
-  <path d="M160 232 V210 Q160 202 168 202 H224 Q232 202 232 210 V232 Z" fill="#f2c200"/><rect x="16" y="232" width="268" height="152" rx="10" fill="#f2c200"/><rect x="16" y="232" width="268" height="5" fill="#000000" fill-opacity="0.18"/>
-  <path d="M206 286 V264 Q206 256 214 256 H270 Q278 256 278 264 V286 Z" fill="#c4161c"/><rect x="16" y="286" width="268" height="98" rx="10" fill="#c4161c"/><rect x="16" y="286" width="268" height="5" fill="#000000" fill-opacity="0.18"/>
+  <!-- Games without artwork: empty folder outline, made by tools/gerar-pastas.py -->
+  <g fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="8" stroke-linejoin="round">
+    <path d="M50 140 V122 Q50 112 60 112 H118 Q126 112 131 119 L141 132 H240 Q250 132 250 142 V278 Q250 288 240 288 H60 Q50 288 50 278 Z"/>
+    <path d="M50 158 H250"/>
+  </g>
 </svg>

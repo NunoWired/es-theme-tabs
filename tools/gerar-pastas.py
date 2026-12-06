@@ -181,23 +181,17 @@ def logo():
 grava(os.path.join(RAIZ, '_inc', 'assets', 'logo-tabs.svg'), logo())
 
 # Image for games without artwork (and for the "no entries found" placeholder):
-# colored folders filed one behind the other, each with its tab, cover-shaped.
+# a plain empty folder drawn in translucent white lines, cover-shaped, so it
+# sits quietly on any folder color.
 def sem_imagem():
-    w, h, base = 300, 400, 384
-    cores = [SISTEMAS[p][1] for p in ('systems/snes', 'systems/megadrive', 'systems/gb',
-                                      'systems/pokemini', 'systems/nes')]
-    partes = []
-    for i, cor in enumerate(cores):
-        y = 70 + i * 54                      # top of the folder body
-        tx = 22 + i * 46                     # tab position
-        partes.append(
-            f'<path d="M{tx} {y} V{y - 22} Q{tx} {y - 30} {tx + 8} {y - 30} H{tx + 64} '
-            f'Q{tx + 72} {y - 30} {tx + 72} {y - 22} V{y} Z" fill="{cor}"/>'
-            f'<rect x="16" y="{y}" width="{w - 32}" height="{base - y}" rx="10" fill="{cor}"/>'
-            f'<rect x="16" y="{y}" width="{w - 32}" height="5" fill="#000000" fill-opacity="0.18"/>')
+    w, h = 300, 400
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">\n'
-            f'  <!-- Games without artwork: colored folders, made by tools/gerar-pastas.py -->\n  '
-            + '\n  '.join(partes) + '\n</svg>\n')
+            f'  <!-- Games without artwork: empty folder outline, made by tools/gerar-pastas.py -->\n'
+            f'  <g fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="8" stroke-linejoin="round">\n'
+            f'    <path d="M50 140 V122 Q50 112 60 112 H118 Q126 112 131 119 L141 132 H240 Q250 132 250 142 '
+            f'V278 Q250 288 240 288 H60 Q50 288 50 278 Z"/>\n'
+            f'    <path d="M50 158 H250"/>\n'
+            f'  </g>\n</svg>\n')
 
 grava(os.path.join(RAIZ, '_inc', 'images', 'sem-imagem.svg'), sem_imagem())
 print(f'{len(TODOS)} folders ({len(SISTEMAS)} with their own color) + default + logo')
