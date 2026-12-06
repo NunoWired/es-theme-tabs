@@ -51,6 +51,13 @@ Structure:
 		<include name="silhuetas" displayName="${folder.silhouettes}"/>
 	</subset>
 
+	<!-- Button help bar at the bottom. When shown, the game name and the info
+	     line move up on the games screen to make room for it. -->
+	<subset name="showHelp" displayName="${subset.help}">
+		<include name="off" displayName="${help.off}"/>
+		<include name="on" displayName="${help.on}"/>
+	</subset>
+
 	<subset name="gameArtwork" displayName="${subset.gameArtwork}">
 		<include name="Capa 2D" displayName="${art.box2d}"/>
 		<include name="Capa 3D" displayName="${art.box3d}"/>
@@ -69,7 +76,7 @@ Structure:
 	</subset>
 
 	<!-- Info line below the game name: what goes in each item.
-	     _inc/system/info-line.xml turns the choice into ${info.item1/2/3};
+	     _inc/system/info-line.xml turns the choices into ${info.linha};
 	     it must come before the views, which use these variables. -->
 	<subset name="infoItem1" displayName="${subset.infoItem1}">
 		<include name="ano" displayName="${info.year}"/>
@@ -212,10 +219,16 @@ Structure:
 	<!-- ================= Shared by both screens ================= -->
 
 	<view name="system, grid">
-		<!-- Help (buttons) at the bottom: hidden -->
+		<!-- Help (buttons) at the bottom right: off screen unless the "Button help"
+		     option is on (helpsystem has no "visible" property) -->
 		<helpsystem name="help">
 			<pos>-2 -2</pos>
-			<visible>false</visible>
+			<pos ifSubset="showHelp:on">0.985 0.985</pos>
+			<origin>1 1</origin>
+			<textColor>ffffffcc</textColor>
+			<iconColor>ffffffcc</iconColor>
+			<fontPath>./_inc/fonts/RedHatDisplay-Regular.ttf</fontPath>
+			<fontSize>0.03</fontSize>
 		</helpsystem>
 	</view>
 
@@ -612,6 +625,7 @@ Structure:
 		<imagegrid name="gamegrid">
 			<pos>0.06 0</pos>
 			<size>0.94 0.80</size>
+			<size ifSubset="showHelp:on">0.94 0.74</size>
 			<padding>0 0.10 0 0</padding>
 			<margin>0 0</margin>
 			<autoLayout>3 1</autoLayout>
@@ -661,7 +675,11 @@ Structure:
 		<!-- Name of the selected game, below the center image -->
 		<text name="md_name">
 			<pos>0.53 0.865</pos>
+			<pos ifSubset="showHelp:on">0.53 0.80</pos>
 			<size>0.85 0.08</size>
+			<!-- Long names scroll sideways instead of being cut -->
+			<autoScroll>horizontal</autoScroll>
+			<autoScrollDelay>1500</autoScrollDelay>
 			<origin>0.5 0.5</origin>
 			<alignment>center</alignment>
 			<fontPath>./_inc/fonts/RedHatDisplay-Regular.ttf</fontPath>
@@ -673,11 +691,15 @@ Structure:
 		</text>
 
 		<!-- Info line, centered below the name. The items come from the
-		     "Info line: item 1/2/3" options (see _inc/system/info-line.xml). -->
+		     "Info line: item 1/2/3" options; empty items are skipped
+		     (_inc/system/info-line.xml, made by tools/gerar-info-linha.py). -->
 		<text name="info-line" extra="true">
-			<text>${info.item1} + ${info.item2} + ${info.item3}</text>
+			<text>${info.linha}</text>
 			<pos>0.53 0.935</pos>
+			<pos ifSubset="showHelp:on">0.53 0.865</pos>
 			<size>0.85 0.05</size>
+			<autoScroll>horizontal</autoScroll>
+			<autoScrollDelay>1500</autoScrollDelay>
 			<origin>0.5 0.5</origin>
 			<alignment>center</alignment>
 			<fontPath>./_inc/fonts/RedHatDisplay-Regular.ttf</fontPath>
