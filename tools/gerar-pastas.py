@@ -135,7 +135,7 @@ def grava(caminho, conteudo):
 # aba.svg), color spread around the color wheel (golden angle) so neighbors differ.
 import colorsys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from sistemas import NOMES  # noqa: E402
+from sistemas import NOMES, NOVOS  # noqa: E402
 from textos import ABAS as _ABAS  # noqa: E402
 
 def cor_gerada(i):
@@ -143,8 +143,12 @@ def cor_gerada(i):
     return '#%02x%02x%02x' % (round(r * 255), round(g * 255), round(b * 255))
 
 TODOS = dict(SISTEMAS)
-outros = sorted([f'systems/{d}' for d in os.listdir(os.path.join(RAIZ, 'systems'))] +
+# Systems in NOVOS come last, so adding them does not change the other colors.
+outros = sorted([f'systems/{d}' for d in os.listdir(os.path.join(RAIZ, 'systems'))
+                 if d not in NOVOS] +
                 [f'auto/{d}' for d in os.listdir(os.path.join(RAIZ, 'auto'))])
+outros += sorted(f'systems/{d}' for d in NOVOS if os.path.isdir(os.path.join(RAIZ, 'systems', d)))
+NOMES = {**NOMES, **NOVOS}
 for i, p in enumerate(q for q in outros if q not in SISTEMAS):
     nome = NOMES.get(p.split('/', 1)[1]) or (_ABAS[p][0] if p in _ABAS else p.split('/', 1)[1])
     TODOS[p] = (nome, cor_gerada(i), BRANCO)
@@ -179,6 +183,25 @@ def logo():
             f'  {abas}\n  {texto_path("Tabs", 130, w / 2, h - 18, "#ffffff")}\n</svg>\n')
 
 grava(os.path.join(RAIZ, '_inc', 'assets', 'logo-tabs.svg'), logo())
+
+# Systems with no logo at all, white or colored (none in the themes we take
+# logos from):
+# the name in white, so the folder is not left without a title. Only written
+# when logo-branco.svg is missing; a real logo saved there replaces it.
+def logo_texto(nome):
+    tamanho = 30
+    larg = fonte.largura(nome, tamanho) + 4
+    d = fonte.contorno(nome, tamanho, 2, 30)
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {larg:.1f} 40">\n'
+            f'  <!-- No logo available: the system name, made by tools/gerar-pastas.py -->\n'
+            f'  <path d="{d}" fill="#ffffff"/>\n</svg>\n')
+
+for pasta_sis, (nome, _, _) in TODOS.items():
+    destino = os.path.join(RAIZ, pasta_sis, '_inc', 'logo-branco.svg')
+    colorido = os.path.join(RAIZ, pasta_sis, '_inc', 'mainlogo.svg')
+    if pasta_sis.startswith('systems/') and not os.path.exists(destino) and not os.path.exists(colorido):
+        grava(destino, logo_texto(nome))
+        print('text logo:', pasta_sis)
 
 # Image for games without artwork (and for the "no entries found" placeholder):
 # a plain empty folder drawn in translucent white lines, cover-shaped, so it

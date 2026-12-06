@@ -56,6 +56,10 @@ Credits:
   licensed under [CC BY-NC-SA](https://creativecommons.org/licenses/by-nc-sa/2.0/).
   The black Pokemon Mini logo (`systems/pokemini/_inc/logo-preto.svg`) was derived from it
   by inverting its grayscale colors.
+  For some of the logos added later from the Knulli system list, the millimeter/point sizes
+  were removed (the viewBox is kept) and the text styles were turned into plain white fills,
+  so they draw the same in EmulationStation; the drawings are unchanged.
+  Systems with no logo in that theme show their name instead (made by `tools/gerar-pastas.py`).
   Most of those logos were sourced and modified by him from the work of
   [Dan Patrick](https://archive.org/details/console-logos-professionally-redrawn-plus-official-versions).
 - Colored system logos (`systems/*/_inc/mainlogo.svg`, "...colored logo" folder options) come from
@@ -85,6 +89,8 @@ Credits:
   (`auto/auto-retroachievements/_inc/arte.svg`) and its logos is the Material Design
   "emoji_events" icon by Google, Apache License 2.0.
 - Tabs, folders and logo (`tools/gerar-pastas.py`) were made for this theme.
+- The camera line art of the Screenshots gallery (`systems/imageviewer/_inc/silhueta.svg`) was
+  made for this theme, in the style of the Carbon drawings.
 - Sounds (`_inc/sound/*.wav`) were made for this theme (`tools/gerar-sons.py`).
 
 
