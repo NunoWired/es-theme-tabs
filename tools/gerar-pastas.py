@@ -155,6 +155,27 @@ def logo():
             f'  {abas}\n  {texto_path("Tabs", 130, w / 2, h - 18, "#ffffff")}\n</svg>\n')
 
 grava(os.path.join(RAIZ, '_inc', 'assets', 'logo-tabs.svg'), logo())
+
+# Image for games without artwork (and for the "no entries found" placeholder):
+# colored folders filed one behind the other, each with its tab, cover-shaped.
+def sem_imagem():
+    w, h, base = 300, 400, 384
+    cores = [SISTEMAS[p][1] for p in ('systems/snes', 'systems/megadrive', 'systems/gb',
+                                      'systems/pokemini', 'systems/nes')]
+    partes = []
+    for i, cor in enumerate(cores):
+        y = 70 + i * 54                      # top of the folder body
+        tx = 22 + i * 46                     # tab position
+        partes.append(
+            f'<path d="M{tx} {y} V{y - 22} Q{tx} {y - 30} {tx + 8} {y - 30} H{tx + 64} '
+            f'Q{tx + 72} {y - 30} {tx + 72} {y - 22} V{y} Z" fill="{cor}"/>'
+            f'<rect x="16" y="{y}" width="{w - 32}" height="{base - y}" rx="10" fill="{cor}"/>'
+            f'<rect x="16" y="{y}" width="{w - 32}" height="5" fill="#000000" fill-opacity="0.18"/>')
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">\n'
+            f'  <!-- Games without artwork: colored folders, made by tools/gerar-pastas.py -->\n  '
+            + '\n  '.join(partes) + '\n</svg>\n')
+
+grava(os.path.join(RAIZ, '_inc', 'images', 'sem-imagem.svg'), sem_imagem())
 print(f'{len(SISTEMAS)} systems + default + logo')
 
 # Translated versions of the collections

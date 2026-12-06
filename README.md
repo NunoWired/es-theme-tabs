@@ -33,10 +33,22 @@ Credits:
   by inverting its grayscale colors.
   Most of those logos were sourced and modified by him from the work of
   [Dan Patrick](https://archive.org/details/console-logos-professionally-redrawn-plus-official-versions).
+- Colored system logos (`systems/*/_inc/mainlogo.svg`, "Colored system logo" option) come from
+  Retrofix Mini.
 - System controller images (`systems/*/_inc/controle.webp` and
   `_inc/pastas/controle-padrao.webp`) are taken unmodified from the
   [iconic-es](https://github.com/Delgan/iconic-es) theme by Delgan, released under
   [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+- Controller silhouettes (`systems/*/_inc/silhueta.webp`) were made for this theme from the
+  iconic-es controller images above (filled shapes, 30% black).
+- Console images (`systems/*/_inc/console.webp`) are taken from the
+  [Neutral](https://github.com/Mattersons/es-theme-neutral) theme by Mattersons (based on Carbon
+  by Fabrice Caruso), licensed under CC BY-NC-SA 4.0. Changes: cropped, resized and converted to WebP.
+- Main menu icons (`_inc/menu/*.svg`) are taken unmodified from the
+  [art-book-next](https://github.com/anthonycaccese/art-book-next-es) theme by Anthony Caccese,
+  licensed under CC BY-NC-SA.
+  The plane mode, manual and netplay icons (`menu-icon-planemode.svg`, `menu-icon-manual.svg`,
+  `menu-icon-netplay.svg`) were made for this theme.
 - Font: [Red Hat Display](https://github.com/RedHatOfficial/RedHatFont), SIL Open Font License 1.1.
 - Japanese, Korean and Chinese collection tabs and logos are outlines generated from
   [Noto Sans JP/KR/SC](https://fonts.google.com/noto) (SIL Open Font License 1.1);

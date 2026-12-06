@@ -41,11 +41,22 @@ Structure:
 		<include name="Video off" displayName="${video.off}"/>
 	</subset>
 
+	<!-- What the home screen folder shows on the right (the include names are
+	     saved on the device: do not rename them) -->
+	<subset name="folderArt" displayName="${subset.folderArt}">
+		<include name="controles" displayName="${folder.controllers}"/>
+		<include name="silhuetas" displayName="${folder.silhouettes}"/>
+		<include name="consoles" displayName="${folder.consoles}"/>
+		<include name="logo" displayName="${folder.logo}"/>
+		<include name="logo-colorido" displayName="${folder.colorlogo}"/>
+	</subset>
+
 	<subset name="gameArtwork" displayName="${subset.gameArtwork}">
 		<include name="Capa 2D" displayName="${art.box2d}"/>
 		<include name="Capa 3D" displayName="${art.box3d}"/>
 		<include name="Tela de titulo" displayName="${art.title}"/>
 		<include name="Imagem do jogo" displayName="${art.image}"/>
+		<include name="Logo" displayName="${art.logo}"/>
 	</subset>
 
 	<subset name="aspect-ratio" displayName="${subset.aspectRatio}">
@@ -135,6 +146,28 @@ Structure:
 	<!-- ================= Menus (black) ================= -->
 
 	<view name="menu">
+		<!-- Menu icons (from the art-book-next theme, plus three made for this theme) -->
+		<menuIcons name="menuicons">
+			<iconSystem>./_inc/menu/menu-icon-system.svg</iconSystem>
+			<iconUpdates>./_inc/menu/menu-icon-update.svg</iconUpdates>
+			<iconControllers>./_inc/menu/menu-icon-controller.svg</iconControllers>
+			<iconGames>./_inc/menu/menu-icon-games.svg</iconGames>
+			<iconUI>./_inc/menu/menu-icon-ui.svg</iconUI>
+			<iconSound>./_inc/menu/menu-icon-sound.svg</iconSound>
+			<iconNetwork>./_inc/menu/menu-icon-network.svg</iconNetwork>
+			<iconScraper>./_inc/menu/menu-icon-scraper.svg</iconScraper>
+			<iconAdvanced>./_inc/menu/menu-icon-advanced.svg</iconAdvanced>
+			<iconQuit>./_inc/menu/menu-icon-quit.svg</iconQuit>
+			<iconRetroachievements>./_inc/menu/menu-icon-achievements.svg</iconRetroachievements>
+			<iconKodi>./_inc/menu/menu-icon-kodi.svg</iconKodi>
+			<iconRestart>./_inc/menu/menu-icon-restart.svg</iconRestart>
+			<iconShutdown>./_inc/menu/menu-icon-shutdown.svg</iconShutdown>
+			<iconFastShutdown>./_inc/menu/menu-icon-shutdown.svg</iconFastShutdown>
+			<!-- Made for this theme: names used by the Knulli menus (SELECT menu: plane mode, manual) -->
+			<iconPlanemode>./_inc/menu/menu-icon-planemode.svg</iconPlanemode>
+			<iconManual>./_inc/menu/menu-icon-manual.svg</iconManual>
+			<iconNetplay>./_inc/menu/menu-icon-netplay.svg</iconNetplay>
+		</menuIcons>
 		<menuText name="menutitle">
 			<fontPath>./_inc/fonts/RedHatDisplay-Bold.ttf</fontPath>
 			<fontSize>0.048</fontSize>
@@ -352,9 +385,23 @@ Structure:
 
 		<!-- System controller (iconic-es), on the right; without it, a generic folder -->
 		<image name="pasta-controle" extra="true">
+			<!-- "Folder image" option: controller (iconic-es), its silhouette,
+			     console (Neutral), or white or colored system logo.
+			     Collections have no colored logo: white one. Without
+			     the system's own file, a generic folder. -->
 			<path>./_inc/pastas/controle-padrao.webp</path>
-			<path>./systems/${system.theme}/_inc/controle.webp</path>
-			<path>./auto/${system.theme}/_inc/controle.webp</path>
+			<path ifSubset="folderArt:controles">./systems/${system.theme}/_inc/controle.webp</path>
+			<path ifSubset="folderArt:controles">./auto/${system.theme}/_inc/controle.webp</path>
+			<path ifSubset="folderArt:silhuetas">./systems/${system.theme}/_inc/silhueta.webp</path>
+			<path ifSubset="folderArt:consoles">./systems/${system.theme}/_inc/console.webp</path>
+			<path ifSubset="folderArt:logo">./systems/${system.theme}/_inc/mainlogo.svg</path>
+			<path ifSubset="folderArt:logo">./auto/${system.theme}/_inc/mainlogo.svg</path>
+			<path ifSubset="folderArt:logo">./systems/${system.theme}/_inc/logo-branco.svg</path>
+			<path ifSubset="folderArt:logo">./auto/${system.theme}/_inc/logo-branco.svg</path>
+			<path ifSubset="folderArt:logo">./auto/${system.theme}/_inc/logo-branco-${tema.idioma}.svg</path>
+			<path ifSubset="folderArt:logo-colorido">./systems/${system.theme}/_inc/mainlogo.svg</path>
+			<path ifSubset="folderArt:logo-colorido">./auto/${system.theme}/_inc/logo-branco.svg</path>
+			<path ifSubset="folderArt:logo-colorido">./auto/${system.theme}/_inc/logo-branco-${tema.idioma}.svg</path>
 			<origin>0.5 0.5</origin>
 			<pos>0.77 0.53</pos>
 			<maxSize>0.42 0.62</maxSize>
@@ -374,6 +421,9 @@ Structure:
 			<maxSize>0.25 0.13</maxSize>
 			<linearSmooth>true</linearSmooth>
 			<zIndex>12</zIndex>
+			<!-- With a system logo option the logo is already big on the right -->
+			<visible ifSubset="folderArt:logo">false</visible>
+			<visible ifSubset="folderArt:logo-colorido">false</visible>
 		</image>
 
 		<!-- System numbers, one per line -->
@@ -437,24 +487,26 @@ Structure:
 			<visible>false</visible>
 		</image>
 
-		<!-- RetroAchievements user, top left, on the same row as the clock:
-		     a default round picture; when RetroAchievements is on, the user's
-		     RetroAchievements picture (downloaded from the site, needs internet)
-		     goes over it and the user name shows next to it.
+		<!-- RetroAchievements user, top left, on the same row as the clock: the
+		     user's RetroAchievements picture (downloaded from the site, needs
+		     internet) over a default round picture, and the user name next to it.
+		     Nothing shows when RetroAchievements is off; without internet the
+		     default picture stays.
 		     ${global.cheevos} and ${global.cheevos.username} come from Batocera. -->
 		<image name="usuario-padrao" extra="true">
 			<path>./_inc/images/usuario.svg</path>
-			<pos>0.075 0.04</pos>
+			<pos>0.075 0.018</pos>
 			<origin>0 0</origin>
-			<size>0.03 0.0533</size>
+			<size>0.0516 0.0917</size>
 			<linearSmooth>true</linearSmooth>
+			<visible>${global.cheevos}</visible>
 			<zIndex>50</zIndex>
 		</image>
 		<webimage name="usuario-foto" extra="true">
 			<path>https://media.retroachievements.org/UserPic/${global.cheevos.username}.png</path>
-			<pos>0.075 0.04</pos>
+			<pos>0.075 0.018</pos>
 			<origin>0 0</origin>
-			<size>0.03 0.0533</size>
+			<size>0.0516 0.0917</size>
 			<roundCorners>0.5</roundCorners>
 			<linearSmooth>true</linearSmooth>
 			<visible>${global.cheevos}</visible>
@@ -462,7 +514,7 @@ Structure:
 		</webimage>
 		<text name="usuario-nome" extra="true">
 			<text>${global.cheevos.username}</text>
-			<pos>0.112 0.0417</pos>
+			<pos>0.137 0.0417</pos>
 			<origin>0 0</origin>
 			<size>0.4 0.045</size>
 			<alignment>left</alignment>
@@ -508,14 +560,15 @@ Structure:
 
 		<!-- Favorite games: golden star in a badge, centered on the top left corner
 		     of the cover (half inside, half outside), mirroring the RetroAchievements
-		     badge. On the side games it is darkened, like the cover. -->
+		     badge. Only on the selected game (hidden and transparent on the side games). -->
 		<image name="gridtile.favorite">
 			<path>./_inc/images/estrela.svg</path>
 			<pos>0 0</pos>
 			<origin>0.5 0.5</origin>
 			<maxSize>0.20 0.20</maxSize>
 			<linearSmooth>true</linearSmooth>
-			<color>4a4a4aff</color>
+			<color>4a4a4a00</color>
+			<visible>false</visible>
 		</image>
 		<image name="gridtile.favorite:selected">
 			<path>./_inc/images/estrela.svg</path>
@@ -524,10 +577,12 @@ Structure:
 			<maxSize>0.20 0.20</maxSize>
 			<linearSmooth>true</linearSmooth>
 			<color>ffffffff</color>
+			<visible>true</visible>
 		</image>
 
 		<!-- RetroAchievements badge: centered on the top right corner of the cover,
-		     only on games with achievements. Batocera positions gridtile.cheevos
+		     only on games with achievements, and only on the selected game (hidden
+		     and transparent on the side games). Batocera positions gridtile.cheevos
 		     relative to the drawn image (imageSizeMode maxSize), so the badge
 		     follows the corner of wide (SNES) or tall (Master System) covers. -->
 		<image name="gridtile.cheevos">
@@ -536,7 +591,8 @@ Structure:
 			<origin>0.5 0.5</origin>
 			<maxSize>0.20 0.20</maxSize>
 			<linearSmooth>true</linearSmooth>
-			<color>4a4a4aff</color>
+			<color>4a4a4a00</color>
+			<visible>false</visible>
 		</image>
 		<image name="gridtile.cheevos:selected">
 			<path>./_inc/images/selo-branco.svg</path>
@@ -545,6 +601,7 @@ Structure:
 			<maxSize>0.20 0.20</maxSize>
 			<linearSmooth>true</linearSmooth>
 			<color>ffffffff</color>
+			<visible>true</visible>
 		</image>
 
 		<!-- Carousel. The area goes up to the top of the screen so the badge is not cut
@@ -564,12 +621,17 @@ Structure:
 			<scrollSound>./_inc/sound/cursor.wav</scrollSound>
 			<zIndex>20</zIndex>
 
+			<!-- Games without artwork (and the "no entries found" placeholder):
+			     colored folders (made by tools/gerar-pastas.py) -->
+			<gameImage>./_inc/images/sem-imagem.svg</gameImage>
+
 			<!-- Image shown, chosen in "Game artwork" in the theme settings -->
 			<imageSource>boxart</imageSource>
 			<imageSource ifSubset="gameArtwork:Capa 2D">boxart</imageSource>
 			<imageSource ifSubset="gameArtwork:Capa 3D">thumbnail</imageSource>
 			<imageSource ifSubset="gameArtwork:Tela de titulo">titleshot</imageSource>
 			<imageSource ifSubset="gameArtwork:Imagem do jogo">image</imageSource>
+			<imageSource ifSubset="gameArtwork:Logo">marquee</imageSource>
 		</imagegrid>
 
 		<!-- Side games: smaller (no zoom) and darkened -->
