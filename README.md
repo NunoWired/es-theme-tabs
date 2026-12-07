@@ -6,8 +6,7 @@ Theme by NunoWired.
 Every system is a colored tab in a binder: pick a tab on the home screen and its
 folder opens to show the games, with covers, an info line and
 RetroAchievements / favorite badges. Launching a game shows its cover on the
-system's folder. The games screen can also show the games as folders, like the
-home screen (see "List style" below).
+system's folder.
 
 <!-- Screenshots: put device captures in screenshots/ and uncomment.
 | Home screen | Games screen | Launching a game |
@@ -26,22 +25,6 @@ In Batocera / Knulli: Main menu > User interface settings > Theme configuration.
 - **Folder image:** controllers, consoles or controller silhouettes, each with the white
   logo, and controllers or consoles with the colored logo.
 - **Game artwork:** 2D box, 3D box, title screen, screenshot or game logo.
-- **List style:** how the games screen looks: the cover grid (as before) or
-  folders, like the home screen. With folders, the system tab stays on the
-  left, then come 3 game tabs, and the selected game opens in a folder: its
-  fanart darkened as background, its logo top left, its name and info line
-  below the logo, and a single media area on the right, in the cover's
-  place, where its images and video take turns in a loop (cover, screenshot,
-  title screen, fanart, logo and video, each for 5.5 s with a 0.5 s crossfade
-  (33 s loop).
-  The game artwork option chooses the cover (the loop's first image). A game
-  without a video shows its screenshot in the video slot. The video has no
-  sound in the folders style, and it starts playing after the video delay
-  option, not when its slot shows. Up and down do not switch images of the
-  same game: they move between games, as always (the theme cannot change the
-  image with a key press). The slideshow loop uses the storyboard repeat
-  documented in the Batocera theme docs; if the images do not rotate on
-  your device, the cover stays in that spot.
 - **Info line: item 1/2/3:** what goes in the line below the game name (release year,
   genre, developer, publisher, players, rating, region, times played, time played,
   last played or nothing). Empty items are skipped.

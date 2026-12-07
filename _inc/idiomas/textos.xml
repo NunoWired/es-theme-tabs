@@ -21,9 +21,6 @@
 		<art.title>Title screen</art.title>
 		<art.image>Screenshot</art.image>
 		<art.logo>Game logo</art.logo>
-		<subset.listStyle>List style</subset.listStyle>
-		<list.grade>Grid</list.grade>
-		<list.pastas>Folders</list.pastas>
 		<subset.folderArt>Folder image</subset.folderArt>
 		<folder.controllers>Controllers, white logo</folder.controllers>
 		<folder.controllers.color>Controllers, colored logo</folder.controllers.color>
@@ -80,9 +77,6 @@
 		<art.title>Écran titre</art.title>
 		<art.image>Capture d'écran</art.image>
 		<art.logo>Logo du jeu</art.logo>
-		<subset.listStyle>Style de la liste</subset.listStyle>
-		<list.grade>Grille</list.grade>
-		<list.pastas>Dossiers</list.pastas>
 		<subset.folderArt>Image du dossier</subset.folderArt>
 		<folder.controllers>Manettes, logo blanc</folder.controllers>
 		<folder.controllers.color>Manettes, logo en couleur</folder.controllers.color>
@@ -139,9 +133,6 @@
 		<art.title>Pantalla de título</art.title>
 		<art.image>Captura de pantalla</art.image>
 		<art.logo>Logo del juego</art.logo>
-		<subset.listStyle>Estilo de lista</subset.listStyle>
-		<list.grade>Cuadrícula</list.grade>
-		<list.pastas>Carpetas</list.pastas>
 		<subset.folderArt>Imagen de la carpeta</subset.folderArt>
 		<folder.controllers>Mandos, logo blanco</folder.controllers>
 		<folder.controllers.color>Mandos, logo a color</folder.controllers.color>
@@ -198,9 +189,6 @@
 		<art.title>Tela de título</art.title>
 		<art.image>Captura de tela</art.image>
 		<art.logo>Logo do jogo</art.logo>
-		<subset.listStyle>Estilo da lista</subset.listStyle>
-		<list.grade>Grade</list.grade>
-		<list.pastas>Pastas</list.pastas>
 		<subset.folderArt>Imagem da pasta</subset.folderArt>
 		<folder.controllers>Controles com logo branco</folder.controllers>
 		<folder.controllers.color>Controles com logo colorido</folder.controllers.color>
@@ -257,9 +245,6 @@
 		<art.title>Titelbildschirm</art.title>
 		<art.image>Screenshot</art.image>
 		<art.logo>Spiel-Logo</art.logo>
-		<subset.listStyle>Listenstil</subset.listStyle>
-		<list.grade>Raster</list.grade>
-		<list.pastas>Ordner</list.pastas>
 		<subset.folderArt>Ordnerbild</subset.folderArt>
 		<folder.controllers>Controller, weißes Logo</folder.controllers>
 		<folder.controllers.color>Controller, farbiges Logo</folder.controllers.color>
@@ -316,9 +301,6 @@
 		<art.title>Schermata del titolo</art.title>
 		<art.image>Screenshot</art.image>
 		<art.logo>Logo del gioco</art.logo>
-		<subset.listStyle>Stile elenco</subset.listStyle>
-		<list.grade>Griglia</list.grade>
-		<list.pastas>Cartelle</list.pastas>
 		<subset.folderArt>Immagine della cartella</subset.folderArt>
 		<folder.controllers>Controller, logo bianco</folder.controllers>
 		<folder.controllers.color>Controller, logo a colori</folder.controllers.color>
@@ -375,9 +357,6 @@
 		<art.title>タイトル画面</art.title>
 		<art.image>スクリーンショット</art.image>
 		<art.logo>ゲームのロゴ</art.logo>
-		<subset.listStyle>リストの表示</subset.listStyle>
-		<list.grade>グリッド</list.grade>
-		<list.pastas>フォルダ</list.pastas>
 		<subset.folderArt>フォルダーの画像</subset.folderArt>
 		<folder.controllers>コントローラー・白ロゴ</folder.controllers>
 		<folder.controllers.color>コントローラー・カラーロゴ</folder.controllers.color>
@@ -434,9 +413,6 @@
 		<art.title>타이틀 화면</art.title>
 		<art.image>스크린샷</art.image>
 		<art.logo>게임 로고</art.logo>
-		<subset.listStyle>목록 스타일</subset.listStyle>
-		<list.grade>그리드</list.grade>
-		<list.pastas>폴더</list.pastas>
 		<subset.folderArt>폴더 이미지</subset.folderArt>
 		<folder.controllers>컨트롤러, 흰색 로고</folder.controllers>
 		<folder.controllers.color>컨트롤러, 컬러 로고</folder.controllers.color>
@@ -493,9 +469,6 @@
 		<art.title>标题画面</art.title>
 		<art.image>截图</art.image>
 		<art.logo>游戏标志</art.logo>
-		<subset.listStyle>列表样式</subset.listStyle>
-		<list.grade>网格</list.grade>
-		<list.pastas>文件夹</list.pastas>
 		<subset.folderArt>文件夹图片</subset.folderArt>
 		<folder.controllers>手柄，白色标志</folder.controllers>
 		<folder.controllers.color>手柄，彩色标志</folder.controllers.color>

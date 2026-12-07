@@ -59,13 +59,6 @@ MENU = {
                   'Screenshot', 'スクリーンショット', '스크린샷', '截图'],
     'art.logo': ['Game logo', 'Logo du jeu', 'Logo del juego', 'Logo do jogo', 'Spiel-Logo', 'Logo del gioco',
                  'ゲームのロゴ', '게임 로고', '游戏标志'],
-    # Games screen: the cover grid (as before) or folders, like the home screen
-    'subset.listStyle': ['List style', 'Style de la liste', 'Estilo de lista', 'Estilo da lista',
-                         'Listenstil', 'Stile elenco', 'リストの表示', '목록 스타일', '列表样式'],
-    'list.grade': ['Grid', 'Grille', 'Cuadrícula', 'Grade', 'Raster', 'Griglia',
-                   'グリッド', '그리드', '网格'],
-    'list.pastas': ['Folders', 'Dossiers', 'Carpetas', 'Pastas', 'Ordner', 'Cartelle',
-                    'フォルダ', '폴더', '文件夹'],
     'subset.folderArt': ['Folder image', 'Image du dossier', 'Imagen de la carpeta', 'Imagem da pasta',
                          'Ordnerbild', 'Immagine della cartella', 'フォルダーの画像', '폴더 이미지', '文件夹图片'],
     'folder.controllers': ['Controllers, white logo', 'Manettes, logo blanc', 'Mandos, logo blanco',
