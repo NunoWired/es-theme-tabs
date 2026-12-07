@@ -49,9 +49,10 @@ In Batocera / Knulli: Main menu > User interface settings > Theme configuration.
   under the game on the left, and the system's colored logo under the game on the
   right, in the strip between the covers and the game name. The game logo only
   shows when the game has one; the system logo falls back to the white logo when
-  there is no colored one. Both hide when the grid has 1 column (no side games);
-  with 5 columns they move to the outermost columns and repeat: the game logo
-  under columns 1 and 2, the system logo under columns 4 and 5.
+  there is no colored one. With 1 column they sit where the side games
+  would be (the 3-column positions); with 5 columns there is only one of
+  each, both at the 3-column size: the game logo centered between columns
+  1 and 2, the system logo centered between columns 4 and 5.
 - **Selected cover:** the selected cover is a bit larger than before (zoom 1.55
   instead of 1.45).
 - Games without artwork (and empty collections) show a dark grey folder with a
