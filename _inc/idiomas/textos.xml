@@ -12,6 +12,8 @@
 		<anim.off>Animations off</anim.off>
 		<subset.systemVideoDelay>Video delay on games screen</subset.systemVideoDelay>
 		<video.5s>5 seconds</video.5s>
+		<video.10s>10 seconds</video.10s>
+		<video.15s>15 seconds</video.15s>
 		<video.2s>2 seconds</video.2s>
 		<video.1s>1 second</video.1s>
 		<video.off>Video off</video.off>
@@ -31,6 +33,7 @@
 		<stats.on>Shown</stats.on>
 		<stats.off>Hidden</stats.off>
 		<subset.systemTabs>System tabs</subset.systemTabs>
+		<subset.gridColumns>Grid columns</subset.gridColumns>
 		<subset.aspectRatio>Theme screen ratio</subset.aspectRatio>
 		<subset.infoItem1>Info line: item 1</subset.infoItem1>
 		<subset.infoItem2>Info line: item 2</subset.infoItem2>
@@ -47,6 +50,9 @@
 		<info.lastplayed>Last played</info.lastplayed>
 		<info.none>None</info.none>
 		<txt.total>{system:total} games</txt.total>
+		<txt.contadorA>Total: </txt.contadorA>
+		<txt.contadorJogo> game</txt.contadorJogo>
+		<txt.contadorJogos> games</txt.contadorJogos>
 		<txt.favorites>Favorites: {system:favorites}</txt.favorites>
 		<txt.players>Players: </txt.players>
 		<txt.playedA>Played </txt.playedA>
@@ -68,6 +74,8 @@
 		<anim.off>Animations désactivées</anim.off>
 		<subset.systemVideoDelay>Délai de la vidéo (écran des jeux)</subset.systemVideoDelay>
 		<video.5s>5 secondes</video.5s>
+		<video.10s>10 secondes</video.10s>
+		<video.15s>15 secondes</video.15s>
 		<video.2s>2 secondes</video.2s>
 		<video.1s>1 seconde</video.1s>
 		<video.off>Vidéo désactivée</video.off>
@@ -87,6 +95,7 @@
 		<stats.on>Affichées</stats.on>
 		<stats.off>Masquées</stats.off>
 		<subset.systemTabs>Onglets des systèmes</subset.systemTabs>
+		<subset.gridColumns>Colonnes de la grille</subset.gridColumns>
 		<subset.aspectRatio>Format d'écran du thème</subset.aspectRatio>
 		<subset.infoItem1>Ligne d'infos : élément 1</subset.infoItem1>
 		<subset.infoItem2>Ligne d'infos : élément 2</subset.infoItem2>
@@ -103,6 +112,9 @@
 		<info.lastplayed>Dernière partie</info.lastplayed>
 		<info.none>Aucun</info.none>
 		<txt.total>{system:total} jeux</txt.total>
+		<txt.contadorA>Total : </txt.contadorA>
+		<txt.contadorJogo> jeu</txt.contadorJogo>
+		<txt.contadorJogos> jeux</txt.contadorJogos>
 		<txt.favorites>Favoris : {system:favorites}</txt.favorites>
 		<txt.players>Joueurs : </txt.players>
 		<txt.playedA>Joué </txt.playedA>
@@ -124,6 +136,8 @@
 		<anim.off>Animaciones desactivadas</anim.off>
 		<subset.systemVideoDelay>Retraso del vídeo en la pantalla de juegos</subset.systemVideoDelay>
 		<video.5s>5 segundos</video.5s>
+		<video.10s>10 segundos</video.10s>
+		<video.15s>15 segundos</video.15s>
 		<video.2s>2 segundos</video.2s>
 		<video.1s>1 segundo</video.1s>
 		<video.off>Vídeo desactivado</video.off>
@@ -143,6 +157,7 @@
 		<stats.on>Visibles</stats.on>
 		<stats.off>Ocultas</stats.off>
 		<subset.systemTabs>Pestañas de sistemas</subset.systemTabs>
+		<subset.gridColumns>Columnas de la cuadrícula</subset.gridColumns>
 		<subset.aspectRatio>Proporción de pantalla del tema</subset.aspectRatio>
 		<subset.infoItem1>Línea de información: elemento 1</subset.infoItem1>
 		<subset.infoItem2>Línea de información: elemento 2</subset.infoItem2>
@@ -159,6 +174,9 @@
 		<info.lastplayed>Última vez jugado</info.lastplayed>
 		<info.none>Ninguno</info.none>
 		<txt.total>{system:total} juegos</txt.total>
+		<txt.contadorA>Total: </txt.contadorA>
+		<txt.contadorJogo> juego</txt.contadorJogo>
+		<txt.contadorJogos> juegos</txt.contadorJogos>
 		<txt.favorites>Favoritos: {system:favorites}</txt.favorites>
 		<txt.players>Jugadores: </txt.players>
 		<txt.playedA>Jugado </txt.playedA>
@@ -180,6 +198,8 @@
 		<anim.off>Animações desligadas</anim.off>
 		<subset.systemVideoDelay>Atraso do vídeo na tela de jogos</subset.systemVideoDelay>
 		<video.5s>5 segundos</video.5s>
+		<video.10s>10 segundos</video.10s>
+		<video.15s>15 segundos</video.15s>
 		<video.2s>2 segundos</video.2s>
 		<video.1s>1 segundo</video.1s>
 		<video.off>Vídeo desligado</video.off>
@@ -199,6 +219,7 @@
 		<stats.on>Visíveis</stats.on>
 		<stats.off>Escondidas</stats.off>
 		<subset.systemTabs>Abas dos sistemas</subset.systemTabs>
+		<subset.gridColumns>Colunas da grade</subset.gridColumns>
 		<subset.aspectRatio>Proporção da tela do tema</subset.aspectRatio>
 		<subset.infoItem1>Linha de informações: item 1</subset.infoItem1>
 		<subset.infoItem2>Linha de informações: item 2</subset.infoItem2>
@@ -215,6 +236,9 @@
 		<info.lastplayed>Última vez jogado</info.lastplayed>
 		<info.none>Nenhum</info.none>
 		<txt.total>{system:total} jogos</txt.total>
+		<txt.contadorA>Total: </txt.contadorA>
+		<txt.contadorJogo> jogo</txt.contadorJogo>
+		<txt.contadorJogos> jogos</txt.contadorJogos>
 		<txt.favorites>Favoritos: {system:favorites}</txt.favorites>
 		<txt.players>Jogadores: </txt.players>
 		<txt.playedA>Jogado </txt.playedA>
@@ -236,6 +260,8 @@
 		<anim.off>Animationen aus</anim.off>
 		<subset.systemVideoDelay>Videoverzögerung (Spieleliste)</subset.systemVideoDelay>
 		<video.5s>5 Sekunden</video.5s>
+		<video.10s>10 Sekunden</video.10s>
+		<video.15s>15 Sekunden</video.15s>
 		<video.2s>2 Sekunden</video.2s>
 		<video.1s>1 Sekunde</video.1s>
 		<video.off>Video aus</video.off>
@@ -255,6 +281,7 @@
 		<stats.on>Angezeigt</stats.on>
 		<stats.off>Ausgeblendet</stats.off>
 		<subset.systemTabs>System-Tabs</subset.systemTabs>
+		<subset.gridColumns>Raster-Spalten</subset.gridColumns>
 		<subset.aspectRatio>Bildformat des Themes</subset.aspectRatio>
 		<subset.infoItem1>Infozeile: Eintrag 1</subset.infoItem1>
 		<subset.infoItem2>Infozeile: Eintrag 2</subset.infoItem2>
@@ -271,6 +298,9 @@
 		<info.lastplayed>Zuletzt gespielt</info.lastplayed>
 		<info.none>Keine</info.none>
 		<txt.total>{system:total} Spiele</txt.total>
+		<txt.contadorA>Gesamt: </txt.contadorA>
+		<txt.contadorJogo> Spiel</txt.contadorJogo>
+		<txt.contadorJogos> Spiele</txt.contadorJogos>
 		<txt.favorites>Favoriten: {system:favorites}</txt.favorites>
 		<txt.players>Spieler: </txt.players>
 		<txt.playedA></txt.playedA>
@@ -292,6 +322,8 @@
 		<anim.off>Animazioni disattivate</anim.off>
 		<subset.systemVideoDelay>Ritardo del video (schermata giochi)</subset.systemVideoDelay>
 		<video.5s>5 secondi</video.5s>
+		<video.10s>10 secondi</video.10s>
+		<video.15s>15 secondi</video.15s>
 		<video.2s>2 secondi</video.2s>
 		<video.1s>1 secondo</video.1s>
 		<video.off>Video disattivato</video.off>
@@ -311,6 +343,7 @@
 		<stats.on>Visibili</stats.on>
 		<stats.off>Nascoste</stats.off>
 		<subset.systemTabs>Schede dei sistemi</subset.systemTabs>
+		<subset.gridColumns>Colonne della griglia</subset.gridColumns>
 		<subset.aspectRatio>Proporzioni dello schermo del tema</subset.aspectRatio>
 		<subset.infoItem1>Riga info: elemento 1</subset.infoItem1>
 		<subset.infoItem2>Riga info: elemento 2</subset.infoItem2>
@@ -327,6 +360,9 @@
 		<info.lastplayed>Ultima partita</info.lastplayed>
 		<info.none>Nessuno</info.none>
 		<txt.total>{system:total} giochi</txt.total>
+		<txt.contadorA>Totale: </txt.contadorA>
+		<txt.contadorJogo> gioco</txt.contadorJogo>
+		<txt.contadorJogos> giochi</txt.contadorJogos>
 		<txt.favorites>Preferiti: {system:favorites}</txt.favorites>
 		<txt.players>Giocatori: </txt.players>
 		<txt.playedA>Giocato </txt.playedA>
@@ -348,6 +384,8 @@
 		<anim.off>アニメーションなし</anim.off>
 		<subset.systemVideoDelay>ゲーム画面の動画の遅延</subset.systemVideoDelay>
 		<video.5s>5秒</video.5s>
+		<video.10s>10秒</video.10s>
+		<video.15s>15秒</video.15s>
 		<video.2s>2秒</video.2s>
 		<video.1s>1秒</video.1s>
 		<video.off>動画なし</video.off>
@@ -367,6 +405,7 @@
 		<stats.on>表示</stats.on>
 		<stats.off>非表示</stats.off>
 		<subset.systemTabs>システムのタブ</subset.systemTabs>
+		<subset.gridColumns>グリッドの列数</subset.gridColumns>
 		<subset.aspectRatio>テーマの画面比率</subset.aspectRatio>
 		<subset.infoItem1>情報ライン：項目1</subset.infoItem1>
 		<subset.infoItem2>情報ライン：項目2</subset.infoItem2>
@@ -383,6 +422,9 @@
 		<info.lastplayed>最終プレイ</info.lastplayed>
 		<info.none>なし</info.none>
 		<txt.total>{system:total} タイトル</txt.total>
+		<txt.contadorA>合計：</txt.contadorA>
+		<txt.contadorJogo> タイトル</txt.contadorJogo>
+		<txt.contadorJogos> タイトル</txt.contadorJogos>
 		<txt.favorites>お気に入り：{system:favorites}</txt.favorites>
 		<txt.players>人数：</txt.players>
 		<txt.playedA>プレイ </txt.playedA>
@@ -404,6 +446,8 @@
 		<anim.off>애니메이션 끄기</anim.off>
 		<subset.systemVideoDelay>게임 화면 동영상 지연</subset.systemVideoDelay>
 		<video.5s>5초</video.5s>
+		<video.10s>10초</video.10s>
+		<video.15s>15초</video.15s>
 		<video.2s>2초</video.2s>
 		<video.1s>1초</video.1s>
 		<video.off>동영상 끄기</video.off>
@@ -423,6 +467,7 @@
 		<stats.on>표시</stats.on>
 		<stats.off>숨김</stats.off>
 		<subset.systemTabs>시스템 탭</subset.systemTabs>
+		<subset.gridColumns>그리드 열 수</subset.gridColumns>
 		<subset.aspectRatio>테마 화면 비율</subset.aspectRatio>
 		<subset.infoItem1>정보 줄: 항목 1</subset.infoItem1>
 		<subset.infoItem2>정보 줄: 항목 2</subset.infoItem2>
@@ -439,6 +484,9 @@
 		<info.lastplayed>마지막 플레이</info.lastplayed>
 		<info.none>없음</info.none>
 		<txt.total>게임 {system:total}개</txt.total>
+		<txt.contadorA>전체 게임 </txt.contadorA>
+		<txt.contadorJogo>개</txt.contadorJogo>
+		<txt.contadorJogos>개</txt.contadorJogos>
 		<txt.favorites>즐겨찾기: {system:favorites}</txt.favorites>
 		<txt.players>인원: </txt.players>
 		<txt.playedA>플레이 </txt.playedA>
@@ -460,6 +508,8 @@
 		<anim.off>关闭动画</anim.off>
 		<subset.systemVideoDelay>游戏界面视频延迟</subset.systemVideoDelay>
 		<video.5s>5秒</video.5s>
+		<video.10s>10秒</video.10s>
+		<video.15s>15秒</video.15s>
 		<video.2s>2秒</video.2s>
 		<video.1s>1秒</video.1s>
 		<video.off>关闭视频</video.off>
@@ -479,6 +529,7 @@
 		<stats.on>显示</stats.on>
 		<stats.off>隐藏</stats.off>
 		<subset.systemTabs>系统选项卡</subset.systemTabs>
+		<subset.gridColumns>网格列数</subset.gridColumns>
 		<subset.aspectRatio>主题屏幕比例</subset.aspectRatio>
 		<subset.infoItem1>信息栏：项目1</subset.infoItem1>
 		<subset.infoItem2>信息栏：项目2</subset.infoItem2>
@@ -495,6 +546,9 @@
 		<info.lastplayed>最近游玩</info.lastplayed>
 		<info.none>无</info.none>
 		<txt.total>{system:total} 款游戏</txt.total>
+		<txt.contadorA>总计：</txt.contadorA>
+		<txt.contadorJogo> 款游戏</txt.contadorJogo>
+		<txt.contadorJogos> 款游戏</txt.contadorJogos>
 		<txt.favorites>收藏：{system:favorites}</txt.favorites>
 		<txt.players>人数：</txt.players>
 		<txt.playedA>游玩 </txt.playedA>

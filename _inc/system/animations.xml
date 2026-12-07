@@ -4,7 +4,8 @@
 	<!-- "Animations on" option:
 	     home screen: the colored controller spins in on every system change
 	     games screen: the folder "opens" - tab and body start from the home
-	     screen position and slide to the left; then covers and texts appear -->
+	     screen position and slide to the left (500ms); then covers, logos and
+	     texts fade in (500ms, name slightly before the info line) -->
 	<view name="system">
 		<image name="pasta-controle" extra="true">
 			<storyboard>
@@ -18,102 +19,117 @@
 	<view name="grid">
 		<image name="pasta-aba" extra="true">
 			<storyboard>
-				<animation property="x" from="0.18" to="0" duration="350" mode="easeOut"/>
+				<animation property="x" from="0.18" to="0" duration="500" mode="easeOut"/>
 			</storyboard>
 			<!-- 4:3 and 1:1 screens: wider tab (see theme.xml); replace the one above -->
 			<storyboard ifSubset="aspect-ratio:4-3">
-				<animation property="x" from="0.2406" to="0" duration="350" mode="easeOut"/>
+				<animation property="x" from="0.2406" to="0" duration="500" mode="easeOut"/>
 			</storyboard>
 			<storyboard ifSubset="aspect-ratio:1-1">
-				<animation property="x" from="0.2138" to="0" duration="350" mode="easeOut"/>
+				<animation property="x" from="0.2138" to="0" duration="500" mode="easeOut"/>
 			</storyboard>
 			<!-- System tabs option: the selected tab starts further left on the home
 			     screen (see theme.xml); the animation starts from there -->
 			<storyboard ifSubset="systemTabs:2">
-				<animation property="x" from="0.12" to="0" duration="350" mode="easeOut"/>
+				<animation property="x" from="0.12" to="0" duration="500" mode="easeOut"/>
 			</storyboard>
 			<storyboard ifSubset="systemTabs:2, aspect-ratio:4-3">
-				<animation property="x" from="0.1604" to="0" duration="350" mode="easeOut"/>
+				<animation property="x" from="0.1604" to="0" duration="500" mode="easeOut"/>
 			</storyboard>
 			<storyboard ifSubset="systemTabs:2, aspect-ratio:1-1">
-				<animation property="x" from="0.2138" to="0" duration="350" mode="easeOut"/>
+				<animation property="x" from="0.2138" to="0" duration="500" mode="easeOut"/>
 			</storyboard>
 			<storyboard ifSubset="systemTabs:1">
-				<animation property="x" from="0.06" to="0" duration="350" mode="easeOut"/>
+				<animation property="x" from="0.06" to="0" duration="500" mode="easeOut"/>
 			</storyboard>
 			<storyboard ifSubset="systemTabs:1, aspect-ratio:4-3">
-				<animation property="x" from="0.0802" to="0" duration="350" mode="easeOut"/>
+				<animation property="x" from="0.0802" to="0" duration="500" mode="easeOut"/>
 			</storyboard>
 			<storyboard ifSubset="systemTabs:1, aspect-ratio:1-1">
-				<animation property="x" from="0.1069" to="0" duration="350" mode="easeOut"/>
+				<animation property="x" from="0.1069" to="0" duration="500" mode="easeOut"/>
 			</storyboard>
 			<storyboard ifSubset="systemTabs:0">
-				<animation property="x" from="0" to="0" duration="350" mode="easeOut"/>
+				<animation property="x" from="0" to="0" duration="500" mode="easeOut"/>
 			</storyboard>
 		</image>
 		<image name="pasta-aberta" extra="true">
 			<storyboard>
-				<animation property="x" from="0.24" to="0.06" duration="350" mode="easeOut"/>
+				<animation property="x" from="0.24" to="0.06" duration="500" mode="easeOut"/>
 			</storyboard>
 			<storyboard ifSubset="aspect-ratio:4-3">
-				<animation property="x" from="0.3208" to="0.0802" duration="350" mode="easeOut"/>
+				<animation property="x" from="0.3208" to="0.0802" duration="500" mode="easeOut"/>
 			</storyboard>
 			<storyboard ifSubset="aspect-ratio:1-1">
-				<animation property="x" from="0.3207" to="0.1069" duration="350" mode="easeOut"/>
+				<animation property="x" from="0.3207" to="0.1069" duration="500" mode="easeOut"/>
 			</storyboard>
 			<!-- System tabs option: the folder starts further left on the home
 			     screen (see theme.xml); the animation starts from there -->
 			<storyboard ifSubset="systemTabs:2">
-				<animation property="x" from="0.18" to="0.06" duration="350" mode="easeOut"/>
+				<animation property="x" from="0.18" to="0.06" duration="500" mode="easeOut"/>
 			</storyboard>
 			<storyboard ifSubset="systemTabs:2, aspect-ratio:4-3">
-				<animation property="x" from="0.2406" to="0.0802" duration="350" mode="easeOut"/>
+				<animation property="x" from="0.2406" to="0.0802" duration="500" mode="easeOut"/>
 			</storyboard>
 			<storyboard ifSubset="systemTabs:2, aspect-ratio:1-1">
-				<animation property="x" from="0.3207" to="0.1069" duration="350" mode="easeOut"/>
+				<animation property="x" from="0.3207" to="0.1069" duration="500" mode="easeOut"/>
 			</storyboard>
 			<storyboard ifSubset="systemTabs:1">
-				<animation property="x" from="0.12" to="0.06" duration="350" mode="easeOut"/>
+				<animation property="x" from="0.12" to="0.06" duration="500" mode="easeOut"/>
 			</storyboard>
 			<storyboard ifSubset="systemTabs:1, aspect-ratio:4-3">
-				<animation property="x" from="0.1604" to="0.0802" duration="350" mode="easeOut"/>
+				<animation property="x" from="0.1604" to="0.0802" duration="500" mode="easeOut"/>
 			</storyboard>
 			<storyboard ifSubset="systemTabs:1, aspect-ratio:1-1">
-				<animation property="x" from="0.2138" to="0.1069" duration="350" mode="easeOut"/>
+				<animation property="x" from="0.2138" to="0.1069" duration="500" mode="easeOut"/>
 			</storyboard>
 			<storyboard ifSubset="systemTabs:0">
-				<animation property="x" from="0.06" to="0.06" duration="350" mode="easeOut"/>
+				<animation property="x" from="0.06" to="0.06" duration="500" mode="easeOut"/>
 			</storyboard>
 			<storyboard ifSubset="systemTabs:0, aspect-ratio:4-3">
-				<animation property="x" from="0.0802" to="0.0802" duration="350" mode="easeOut"/>
+				<animation property="x" from="0.0802" to="0.0802" duration="500" mode="easeOut"/>
 			</storyboard>
 			<storyboard ifSubset="systemTabs:0, aspect-ratio:1-1">
-				<animation property="x" from="0.1069" to="0.1069" duration="350" mode="easeOut"/>
+				<animation property="x" from="0.1069" to="0.1069" duration="500" mode="easeOut"/>
 			</storyboard>
 		</image>
 		<imagegrid name="gamegrid">
 			<storyboard>
-				<animation property="opacity" from="0" to="0" duration="250" mode="linear"/>
-				<animation property="opacity" from="0" to="1" begin="250" duration="300" mode="easeOut"/>
+				<animation property="opacity" from="0" to="0" duration="200" mode="linear"/>
+				<animation property="opacity" from="0" to="1" begin="200" duration="500" mode="easeOut"/>
 			</storyboard>
 		</imagegrid>
 		<text name="md_name">
 			<storyboard>
-				<animation property="opacity" from="0" to="0" duration="250" mode="linear"/>
-				<animation property="opacity" from="0" to="1" begin="250" duration="300" mode="easeOut"/>
+				<animation property="opacity" from="0" to="0" duration="150" mode="linear"/>
+				<animation property="opacity" from="0" to="1" begin="150" duration="500" mode="easeOut"/>
 			</storyboard>
 		</text>
 		<text name="info-line" extra="true">
 			<storyboard>
-				<animation property="opacity" from="0" to="0" duration="250" mode="linear"/>
-				<animation property="opacity" from="0" to="1" begin="250" duration="300" mode="easeOut"/>
+				<animation property="opacity" from="0" to="0" duration="200" mode="linear"/>
+				<animation property="opacity" from="0" to="1" begin="200" duration="500" mode="easeOut"/>
 			</storyboard>
 		</text>
+
+		<!-- Game and system logos under the side games: same fade-in as the
+		     grid, so they appear together with the covers -->
+		<image name="logo-jogo" extra="true">
+			<storyboard>
+				<animation property="opacity" from="0" to="0" duration="200" mode="linear"/>
+				<animation property="opacity" from="0" to="1" begin="200" duration="500" mode="easeOut"/>
+			</storyboard>
+		</image>
+		<image name="logo-sistema" extra="true">
+			<storyboard>
+				<animation property="opacity" from="0" to="0" duration="200" mode="linear"/>
+				<animation property="opacity" from="0" to="1" begin="200" duration="500" mode="easeOut"/>
+			</storyboard>
+		</image>
 
 
 		<video name="md_video">
 			<storyboard event="activate">
-				<animation property="opacity" from="0" to="1" begin="0" duration="300" mode="easeIn"/>
+				<animation property="opacity" from="0" to="1" begin="0" duration="450" mode="easeIn"/>
 			</storyboard>
 		</video>
 	</view>
