@@ -58,6 +58,17 @@ Structure:
 		<include name="off" displayName="${stats.off}"/>
 	</subset>
 
+	<!-- Home screen: how many system tabs show before the selected one
+	     (3 = as before). 0 hides the tabs and the folder takes the whole
+	     screen; 1 or 2 show only the closest tabs. The first include is the
+	     default. The carousel and folder geometry below follow this option. -->
+	<subset name="systemTabs" displayName="${subset.systemTabs}">
+		<include name="3" displayName="3"/>
+		<include name="2" displayName="2"/>
+		<include name="1" displayName="1"/>
+		<include name="0" displayName="0"/>
+	</subset>
+
 	<subset name="gameArtwork" displayName="${subset.gameArtwork}">
 		<include name="Capa 2D" displayName="${art.box2d}"/>
 		<include name="Capa 3D" displayName="${art.box3d}"/>
@@ -331,7 +342,12 @@ Structure:
 	     4:3 screens (aspect-ratio:4-3 lines): the tab keeps its shape, so it is wider
 	     (0.0802) and everything to its right moves over. 1:1 screens (aspect-ratio:1-1):
 	     tab 0.1069, only 2 tabs before the selected one, and the folder contents in
-	     a column (logo, image, texts). -->
+	     a column (logo, image, texts).
+	     The "System tabs" option (systemTabs subset) shows fewer tabs before the
+	     selected one (2, 1 or 0): the carousel narrows to (2 * tabs + 1) tab widths
+	     and the folder starts right after the selected tab; with 0 tabs the folder
+	     goes from 0 to 1.0 and covers the single selected tab. The folder contents
+	     stay where they are. -->
 
 	<view name="system">
 
@@ -364,6 +380,18 @@ Structure:
 			<size>0.42 1.0</size>
 			<size ifSubset="aspect-ratio:4-3">0.5614 1.0</size>
 			<size ifSubset="aspect-ratio:1-1">0.5345 1.0</size>
+			<!-- System tabs option: the carousel is (2 * tabs + 1) tabs wide, so the
+			     selected tab stays in the middle and the folder starts right after
+			     it. 1:1 screens show at most 2 tabs, as before. -->
+			<size ifSubset="systemTabs:2">0.30 1.0</size>
+			<size ifSubset="systemTabs:2, aspect-ratio:4-3">0.401 1.0</size>
+			<size ifSubset="systemTabs:2, aspect-ratio:1-1">0.5345 1.0</size>
+			<size ifSubset="systemTabs:1">0.18 1.0</size>
+			<size ifSubset="systemTabs:1, aspect-ratio:4-3">0.2406 1.0</size>
+			<size ifSubset="systemTabs:1, aspect-ratio:1-1">0.3207 1.0</size>
+			<size ifSubset="systemTabs:0">0.06 1.0</size>
+			<size ifSubset="systemTabs:0, aspect-ratio:4-3">0.0802 1.0</size>
+			<size ifSubset="systemTabs:0, aspect-ratio:1-1">0.1069 1.0</size>
 			<maxLogoCount ifSubset="aspect-ratio:1-1">5</maxLogoCount>
 			<origin>0 0</origin>
 			<logoSize>0.06 1.0</logoSize>
@@ -373,6 +401,10 @@ Structure:
 			<logoRotation>0</logoRotation>
 			<logoAlignment>center</logoAlignment>
 			<maxLogoCount>7</maxLogoCount>
+			<!-- System tabs option: 2 * tabs + 1 logos (tabs before, selected, tabs after) -->
+			<maxLogoCount ifSubset="systemTabs:2">5</maxLogoCount>
+			<maxLogoCount ifSubset="systemTabs:1">3</maxLogoCount>
+			<maxLogoCount ifSubset="systemTabs:0">1</maxLogoCount>
 			<minLogoOpacity>1</minLogoOpacity>
 			<color>00000000</color>
 			<zIndex>5</zIndex>
@@ -397,10 +429,25 @@ Structure:
 			<pos>0.24 0</pos>
 			<pos ifSubset="aspect-ratio:4-3">0.3208 0</pos>
 			<pos ifSubset="aspect-ratio:1-1">0.3207 0</pos>
+			<!-- System tabs option: the folder starts right after the selected tab -->
+			<pos ifSubset="systemTabs:2">0.18 0</pos>
+			<pos ifSubset="systemTabs:2, aspect-ratio:4-3">0.2406 0</pos>
+			<pos ifSubset="systemTabs:2, aspect-ratio:1-1">0.3207 0</pos>
+			<pos ifSubset="systemTabs:1">0.12 0</pos>
+			<pos ifSubset="systemTabs:1, aspect-ratio:4-3">0.1604 0</pos>
+			<pos ifSubset="systemTabs:1, aspect-ratio:1-1">0.2138 0</pos>
+			<pos ifSubset="systemTabs:0">0 0</pos>
 			<origin>0 0</origin>
 			<size>0.76 1.0</size>
 			<size ifSubset="aspect-ratio:4-3">0.6792 1.0</size>
 			<size ifSubset="aspect-ratio:1-1">0.6793 1.0</size>
+			<size ifSubset="systemTabs:2">0.82 1.0</size>
+			<size ifSubset="systemTabs:2, aspect-ratio:4-3">0.7594 1.0</size>
+			<size ifSubset="systemTabs:2, aspect-ratio:1-1">0.6793 1.0</size>
+			<size ifSubset="systemTabs:1">0.88 1.0</size>
+			<size ifSubset="systemTabs:1, aspect-ratio:4-3">0.8396 1.0</size>
+			<size ifSubset="systemTabs:1, aspect-ratio:1-1">0.7862 1.0</size>
+			<size ifSubset="systemTabs:0">1.0 1.0</size>
 			<zIndex>10</zIndex>
 		</image>
 
@@ -704,7 +751,7 @@ Structure:
 			<path>./_inc/images/estrela.svg</path>
 			<pos>0 0</pos>
 			<origin>0.5 0.5</origin>
-			<maxSize>0.20 0.20</maxSize>
+			<maxSize>0.17 0.17</maxSize>
 			<linearSmooth>true</linearSmooth>
 			<color>4a4a4a00</color>
 			<visible>false</visible>
@@ -713,7 +760,7 @@ Structure:
 			<path>./_inc/images/estrela.svg</path>
 			<pos>0 0</pos>
 			<origin>0.5 0.5</origin>
-			<maxSize>0.20 0.20</maxSize>
+			<maxSize>0.17 0.17</maxSize>
 			<linearSmooth>true</linearSmooth>
 			<color>ffffffff</color>
 			<visible>true</visible>
@@ -728,7 +775,7 @@ Structure:
 			<path>./_inc/images/selo-branco.svg</path>
 			<pos>1 0</pos>
 			<origin>0.5 0.5</origin>
-			<maxSize>0.20 0.20</maxSize>
+			<maxSize>0.17 0.17</maxSize>
 			<linearSmooth>true</linearSmooth>
 			<color>4a4a4a00</color>
 			<visible>false</visible>
@@ -737,7 +784,7 @@ Structure:
 			<path>./_inc/images/selo-branco.svg</path>
 			<pos>1 0</pos>
 			<origin>0.5 0.5</origin>
-			<maxSize>0.20 0.20</maxSize>
+			<maxSize>0.17 0.17</maxSize>
 			<linearSmooth>true</linearSmooth>
 			<color>ffffffff</color>
 			<visible>true</visible>
@@ -835,7 +882,7 @@ Structure:
 		     evaluates such variables when the theme loads (no game yet) and keeps
 		     an empty result. -->
 		<text name="info-line" extra="true">
-			<text>(${info.item1.vazio} + ${info.item2.vazio} * 2 + ${info.item3.vazio} * 4) == 0 ? ${info.item1.valor} + " • " + ${info.item2.valor} + " • " + ${info.item3.valor} : (${info.item1.vazio} + ${info.item2.vazio} * 2 + ${info.item3.vazio} * 4) == 1 ? ${info.item2.valor} + " • " + ${info.item3.valor} : (${info.item1.vazio} + ${info.item2.vazio} * 2 + ${info.item3.vazio} * 4) == 2 ? ${info.item1.valor} + " • " + ${info.item3.valor} : (${info.item1.vazio} + ${info.item2.vazio} * 2 + ${info.item3.vazio} * 4) == 3 ? ${info.item3.valor} : (${info.item1.vazio} + ${info.item2.vazio} * 2 + ${info.item3.vazio} * 4) == 4 ? ${info.item1.valor} + " • " + ${info.item2.valor} : (${info.item1.vazio} + ${info.item2.vazio} * 2 + ${info.item3.vazio} * 4) == 5 ? ${info.item2.valor} : (${info.item1.vazio} + ${info.item2.vazio} * 2 + ${info.item3.vazio} * 4) == 6 ? ${info.item1.valor} : ""</text>
+			<text>(${info.sistema.vazio} + ${info.item1.vazio} * 2 + ${info.item2.vazio} * 4 + ${info.item3.vazio} * 8) == 0 ? ${info.sistema.valor} + " • " + ${info.item1.valor} + " • " + ${info.item2.valor} + " • " + ${info.item3.valor} : (${info.sistema.vazio} + ${info.item1.vazio} * 2 + ${info.item2.vazio} * 4 + ${info.item3.vazio} * 8) == 1 ? ${info.item1.valor} + " • " + ${info.item2.valor} + " • " + ${info.item3.valor} : (${info.sistema.vazio} + ${info.item1.vazio} * 2 + ${info.item2.vazio} * 4 + ${info.item3.vazio} * 8) == 2 ? ${info.sistema.valor} + " • " + ${info.item2.valor} + " • " + ${info.item3.valor} : (${info.sistema.vazio} + ${info.item1.vazio} * 2 + ${info.item2.vazio} * 4 + ${info.item3.vazio} * 8) == 3 ? ${info.item2.valor} + " • " + ${info.item3.valor} : (${info.sistema.vazio} + ${info.item1.vazio} * 2 + ${info.item2.vazio} * 4 + ${info.item3.vazio} * 8) == 4 ? ${info.sistema.valor} + " • " + ${info.item1.valor} + " • " + ${info.item3.valor} : (${info.sistema.vazio} + ${info.item1.vazio} * 2 + ${info.item2.vazio} * 4 + ${info.item3.vazio} * 8) == 5 ? ${info.item1.valor} + " • " + ${info.item3.valor} : (${info.sistema.vazio} + ${info.item1.vazio} * 2 + ${info.item2.vazio} * 4 + ${info.item3.vazio} * 8) == 6 ? ${info.sistema.valor} + " • " + ${info.item3.valor} : (${info.sistema.vazio} + ${info.item1.vazio} * 2 + ${info.item2.vazio} * 4 + ${info.item3.vazio} * 8) == 7 ? ${info.item3.valor} : (${info.sistema.vazio} + ${info.item1.vazio} * 2 + ${info.item2.vazio} * 4 + ${info.item3.vazio} * 8) == 8 ? ${info.sistema.valor} + " • " + ${info.item1.valor} + " • " + ${info.item2.valor} : (${info.sistema.vazio} + ${info.item1.vazio} * 2 + ${info.item2.vazio} * 4 + ${info.item3.vazio} * 8) == 9 ? ${info.item1.valor} + " • " + ${info.item2.valor} : (${info.sistema.vazio} + ${info.item1.vazio} * 2 + ${info.item2.vazio} * 4 + ${info.item3.vazio} * 8) == 10 ? ${info.sistema.valor} + " • " + ${info.item2.valor} : (${info.sistema.vazio} + ${info.item1.vazio} * 2 + ${info.item2.vazio} * 4 + ${info.item3.vazio} * 8) == 11 ? ${info.item2.valor} : (${info.sistema.vazio} + ${info.item1.vazio} * 2 + ${info.item2.vazio} * 4 + ${info.item3.vazio} * 8) == 12 ? ${info.sistema.valor} + " • " + ${info.item1.valor} : (${info.sistema.vazio} + ${info.item1.vazio} * 2 + ${info.item2.vazio} * 4 + ${info.item3.vazio} * 8) == 13 ? ${info.item1.valor} : (${info.sistema.vazio} + ${info.item1.vazio} * 2 + ${info.item2.vazio} * 4 + ${info.item3.vazio} * 8) == 14 ? ${info.sistema.valor} : ""</text>
 			<pos>0.53 0.935</pos>
 			<pos ifSubset="aspect-ratio:4-3">0.54 0.935</pos>
 			<pos ifSubset="aspect-ratio:1-1">0.553 0.935</pos>

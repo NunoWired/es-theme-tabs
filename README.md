@@ -6,7 +6,8 @@ Theme by NunoWired.
 Every system is a colored tab in a binder: pick a tab on the home screen and its
 folder opens to show the games, with covers, an info line and
 RetroAchievements / favorite badges. Launching a game shows its cover on the
-system's folder.
+system's folder. Inside a collection (All Games, Favorites, ...), the info line
+starts with the system the game belongs to.
 
 <!-- Screenshots: put device captures in screenshots/ and uncomment.
 | Home screen | Games screen | Launching a game |
@@ -30,6 +31,9 @@ In Batocera / Knulli: Main menu > User interface settings > Theme configuration.
   last played or nothing). Empty items are skipped.
 - **Folder statistics:** shows or hides the home screen lines about what was played
   (games played, most played, time played, last played).
+- **System tabs:** how many system tabs show on the home screen before the selected
+  one (3, 2, 1 or 0; 3 is the current look). Fewer tabs leave more room for the
+  folder; with 0 the folder takes the whole screen.
 - **Video delay on games screen**, **Animations**, **Theme screen ratio**.
 - **Theme language:** see below.
 

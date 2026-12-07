@@ -6,6 +6,12 @@
 <theme>
 	<formatVersion>7</formatVersion>
 
+	<!-- Sistema do jogo (só em coleções; ver SISTEMA acima) -->
+	<variables>
+		<info.sistema.vazio>empty({collection:name}) || empty({game:system:fullName})</info.sistema.vazio>
+		<info.sistema.valor>{game:system:fullName}</info.sistema.valor>
+	</variables>
+
 	<!-- Item 1 -->
 	<variables>
 		<info.item1.vazio>empty({game:releaseyear})</info.item1.vazio>

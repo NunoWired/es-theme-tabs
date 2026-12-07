@@ -30,6 +30,7 @@
 		<subset.stats>Folder statistics</subset.stats>
 		<stats.on>Shown</stats.on>
 		<stats.off>Hidden</stats.off>
+		<subset.systemTabs>System tabs</subset.systemTabs>
 		<subset.aspectRatio>Theme screen ratio</subset.aspectRatio>
 		<subset.infoItem1>Info line: item 1</subset.infoItem1>
 		<subset.infoItem2>Info line: item 2</subset.infoItem2>
@@ -85,6 +86,7 @@
 		<subset.stats>Statistiques du dossier</subset.stats>
 		<stats.on>Affichées</stats.on>
 		<stats.off>Masquées</stats.off>
+		<subset.systemTabs>Onglets des systèmes</subset.systemTabs>
 		<subset.aspectRatio>Format d'écran du thème</subset.aspectRatio>
 		<subset.infoItem1>Ligne d'infos : élément 1</subset.infoItem1>
 		<subset.infoItem2>Ligne d'infos : élément 2</subset.infoItem2>
@@ -140,6 +142,7 @@
 		<subset.stats>Estadísticas de la carpeta</subset.stats>
 		<stats.on>Visibles</stats.on>
 		<stats.off>Ocultas</stats.off>
+		<subset.systemTabs>Pestañas de sistemas</subset.systemTabs>
 		<subset.aspectRatio>Proporción de pantalla del tema</subset.aspectRatio>
 		<subset.infoItem1>Línea de información: elemento 1</subset.infoItem1>
 		<subset.infoItem2>Línea de información: elemento 2</subset.infoItem2>
@@ -195,6 +198,7 @@
 		<subset.stats>Estatísticas da pasta</subset.stats>
 		<stats.on>Visíveis</stats.on>
 		<stats.off>Escondidas</stats.off>
+		<subset.systemTabs>Abas dos sistemas</subset.systemTabs>
 		<subset.aspectRatio>Proporção da tela do tema</subset.aspectRatio>
 		<subset.infoItem1>Linha de informações: item 1</subset.infoItem1>
 		<subset.infoItem2>Linha de informações: item 2</subset.infoItem2>
@@ -250,6 +254,7 @@
 		<subset.stats>Ordnerstatistik</subset.stats>
 		<stats.on>Angezeigt</stats.on>
 		<stats.off>Ausgeblendet</stats.off>
+		<subset.systemTabs>System-Tabs</subset.systemTabs>
 		<subset.aspectRatio>Bildformat des Themes</subset.aspectRatio>
 		<subset.infoItem1>Infozeile: Eintrag 1</subset.infoItem1>
 		<subset.infoItem2>Infozeile: Eintrag 2</subset.infoItem2>
@@ -305,6 +310,7 @@
 		<subset.stats>Statistiche della cartella</subset.stats>
 		<stats.on>Visibili</stats.on>
 		<stats.off>Nascoste</stats.off>
+		<subset.systemTabs>Schede dei sistemi</subset.systemTabs>
 		<subset.aspectRatio>Proporzioni dello schermo del tema</subset.aspectRatio>
 		<subset.infoItem1>Riga info: elemento 1</subset.infoItem1>
 		<subset.infoItem2>Riga info: elemento 2</subset.infoItem2>
@@ -360,6 +366,7 @@
 		<subset.stats>フォルダの統計</subset.stats>
 		<stats.on>表示</stats.on>
 		<stats.off>非表示</stats.off>
+		<subset.systemTabs>システムのタブ</subset.systemTabs>
 		<subset.aspectRatio>テーマの画面比率</subset.aspectRatio>
 		<subset.infoItem1>情報ライン：項目1</subset.infoItem1>
 		<subset.infoItem2>情報ライン：項目2</subset.infoItem2>
@@ -415,6 +422,7 @@
 		<subset.stats>폴더 통계</subset.stats>
 		<stats.on>표시</stats.on>
 		<stats.off>숨김</stats.off>
+		<subset.systemTabs>시스템 탭</subset.systemTabs>
 		<subset.aspectRatio>테마 화면 비율</subset.aspectRatio>
 		<subset.infoItem1>정보 줄: 항목 1</subset.infoItem1>
 		<subset.infoItem2>정보 줄: 항목 2</subset.infoItem2>
@@ -470,6 +478,7 @@
 		<subset.stats>文件夹统计</subset.stats>
 		<stats.on>显示</stats.on>
 		<stats.off>隐藏</stats.off>
+		<subset.systemTabs>系统选项卡</subset.systemTabs>
 		<subset.aspectRatio>主题屏幕比例</subset.aspectRatio>
 		<subset.infoItem1>信息栏：项目1</subset.infoItem1>
 		<subset.infoItem2>信息栏：项目2</subset.infoItem2>

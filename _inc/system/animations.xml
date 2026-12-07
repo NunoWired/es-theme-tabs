@@ -27,6 +27,29 @@
 			<storyboard ifSubset="aspect-ratio:1-1">
 				<animation property="x" from="0.2138" to="0" duration="350" mode="easeOut"/>
 			</storyboard>
+			<!-- System tabs option: the selected tab starts further left on the home
+			     screen (see theme.xml); the animation starts from there -->
+			<storyboard ifSubset="systemTabs:2">
+				<animation property="x" from="0.12" to="0" duration="350" mode="easeOut"/>
+			</storyboard>
+			<storyboard ifSubset="systemTabs:2, aspect-ratio:4-3">
+				<animation property="x" from="0.1604" to="0" duration="350" mode="easeOut"/>
+			</storyboard>
+			<storyboard ifSubset="systemTabs:2, aspect-ratio:1-1">
+				<animation property="x" from="0.2138" to="0" duration="350" mode="easeOut"/>
+			</storyboard>
+			<storyboard ifSubset="systemTabs:1">
+				<animation property="x" from="0.06" to="0" duration="350" mode="easeOut"/>
+			</storyboard>
+			<storyboard ifSubset="systemTabs:1, aspect-ratio:4-3">
+				<animation property="x" from="0.0802" to="0" duration="350" mode="easeOut"/>
+			</storyboard>
+			<storyboard ifSubset="systemTabs:1, aspect-ratio:1-1">
+				<animation property="x" from="0.1069" to="0" duration="350" mode="easeOut"/>
+			</storyboard>
+			<storyboard ifSubset="systemTabs:0">
+				<animation property="x" from="0" to="0" duration="350" mode="easeOut"/>
+			</storyboard>
 		</image>
 		<image name="pasta-aberta" extra="true">
 			<storyboard>
@@ -37,6 +60,35 @@
 			</storyboard>
 			<storyboard ifSubset="aspect-ratio:1-1">
 				<animation property="x" from="0.3207" to="0.1069" duration="350" mode="easeOut"/>
+			</storyboard>
+			<!-- System tabs option: the folder starts further left on the home
+			     screen (see theme.xml); the animation starts from there -->
+			<storyboard ifSubset="systemTabs:2">
+				<animation property="x" from="0.18" to="0.06" duration="350" mode="easeOut"/>
+			</storyboard>
+			<storyboard ifSubset="systemTabs:2, aspect-ratio:4-3">
+				<animation property="x" from="0.2406" to="0.0802" duration="350" mode="easeOut"/>
+			</storyboard>
+			<storyboard ifSubset="systemTabs:2, aspect-ratio:1-1">
+				<animation property="x" from="0.3207" to="0.1069" duration="350" mode="easeOut"/>
+			</storyboard>
+			<storyboard ifSubset="systemTabs:1">
+				<animation property="x" from="0.12" to="0.06" duration="350" mode="easeOut"/>
+			</storyboard>
+			<storyboard ifSubset="systemTabs:1, aspect-ratio:4-3">
+				<animation property="x" from="0.1604" to="0.0802" duration="350" mode="easeOut"/>
+			</storyboard>
+			<storyboard ifSubset="systemTabs:1, aspect-ratio:1-1">
+				<animation property="x" from="0.2138" to="0.1069" duration="350" mode="easeOut"/>
+			</storyboard>
+			<storyboard ifSubset="systemTabs:0">
+				<animation property="x" from="0" to="0.06" duration="350" mode="easeOut"/>
+			</storyboard>
+			<storyboard ifSubset="systemTabs:0, aspect-ratio:4-3">
+				<animation property="x" from="0" to="0.0802" duration="350" mode="easeOut"/>
+			</storyboard>
+			<storyboard ifSubset="systemTabs:0, aspect-ratio:1-1">
+				<animation property="x" from="0" to="0.1069" duration="350" mode="easeOut"/>
 			</storyboard>
 		</image>
 		<imagegrid name="gamegrid">
