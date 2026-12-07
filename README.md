@@ -34,7 +34,27 @@ In Batocera / Knulli: Main menu > User interface settings > Theme configuration.
   the selected one (3, 2, 1 or 0; 3 is the current look). Fewer tabs leave more room
   for the folder; with 0 only the selected tab shows. The folder contents (system
   image and info) shift to stay centered in the folder as the tabs change.
-- **Video delay on games screen**, **Animations**, **Theme screen ratio**.
+- **Video delay on games screen:** how long to wait before the game video starts
+  (1, 2, 5, 10 or 15 seconds, or off; 5 seconds is the default). **Animations**,
+  **Theme screen ratio**.
+- **Grid columns:** how many game covers show per row on the games screen (1, 3 or
+  5; 3 is the current look). Only odd numbers, so the selected game stays in the
+  middle. With 1 only the selected game shows, large; with 5 five games show,
+  smaller.
+- **Game counter:** the games screen shows the total number of games in the system
+  at the top center, on the same row as the RetroAchievements user name
+  ("Total: 50 games", "Total: 1 game"), in the theme language. Only the total:
+  the current game number does not exist in Batocera's theme variables.
+- **Game and system logos:** on the games screen, the selected game's logo shows
+  under the game on the left, and the system's colored logo under the game on the
+  right, in the strip between the covers and the game name. The game logo only
+  shows when the game has one; the system logo falls back to the white logo when
+  there is no colored one. Both hide when the grid has 1 column (no side games)
+  and move to the outermost columns with 5 columns.
+- **Selected cover:** the selected cover is a bit larger than before (zoom 1.55
+  instead of 1.45).
+- Games without artwork (and empty collections) show a dark grey folder with a
+  small controller, instead of the white folder outline.
 - **Theme language:** see below.
 
 Languages: English, Français, Español, Português (Brasil), Deutsch, Italiano, 日本語, 한국어
