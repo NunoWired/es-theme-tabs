@@ -756,9 +756,9 @@ Structure:
 	     home screen, as tabs. The system tab stays on the left, then come 3 game
 	     tabs, and the 4th tab is the open folder with the selected game: darkened
 	     fanart as background, the game logo top left, the name and info line below
-	     it, a slideshow of the game's images below that (cover, screenshot, title
-	     screen, fanart and logo, crossfading in a loop), a video window below the
-	     slideshow, and the cover on the right. The game carousel
+	     it, and a single media area on the right, in the cover's place, where the
+	     game's images and video take turns in a loop (cover, screenshot, title
+	     screen, fanart, logo, video). The game carousel
 	     becomes the tab strip (7 tabs, the selected one centered under the folder,
 	     so the 3 tabs to its left are the previous games); the folder body sits
 	     above it and hides the selected tab and the next ones. -->
@@ -1059,8 +1059,12 @@ Structure:
 		</text>
 
 		<!-- Folders style: the game's cover, on the right, like the system
-		     controller on the home screen. The art follows the "Game artwork"
-		     option (2D box, 3D box, title screen, screenshot or logo). -->
+		     controller on the home screen. Hidden in the folders style now:
+		     the slideshow (pasta-slide-*, below) occupies this same spot and
+		     starts with the cover, so the static cover would only duplicate
+		     its first image. The art follows the "Game artwork" option
+		     (2D box, 3D box, title screen, screenshot or logo), which now
+		     chooses the slideshow's first image instead. -->
 		<image name="pasta-capa" extra="true">
 			<path>{game:thumbnail}</path>
 			<path ifSubset="gameArtwork:Capa 2D">{game:boxart}</path>
@@ -1078,7 +1082,7 @@ Structure:
 			<maxSize ifSubset="aspect-ratio:1-1">0.50 0.30</maxSize>
 			<linearSmooth>true</linearSmooth>
 			<visible>false</visible>
-			<visible ifSubset="listStyle:pastas">true</visible>
+			<visible ifSubset="listStyle:pastas">false</visible>
 			<zIndex>30</zIndex>
 		</image>
 
@@ -1198,16 +1202,15 @@ Structure:
 		<rating name="md_rating">
 			<visible>false</visible>
 		</rating>
-		<!-- The game's screenshot: hidden in the grid style, shown in the folders
-		     style below the info line, in the left column. It is the base layer
-		     of the slideshow (pasta-slide-*, below): the 5 slideshow images
-		     stack on this same spot and take turns showing with a looping fade;
-		     when none of them shows (for example a game without that image),
-		     the screenshot stays. The theme cannot switch images with up/down
-		     (see the pull request). -->
+		<!-- The game's screenshot: hidden in the grid style and in the folders
+		     style. It used to show below the info line, in the left column;
+		     now it is only one of the slideshow images (pasta-slide-imagem,
+		     below), in the single media area on the right, in the cover's
+		     place. The theme cannot switch images with up/down (see the pull
+		     request). -->
 		<image name="md_image">
 			<visible>false</visible>
-			<visible ifSubset="listStyle:pastas">true</visible>
+			<visible ifSubset="listStyle:pastas">false</visible>
 			<pos ifSubset="listStyle:pastas">0.275 0.68</pos>
 			<pos ifSubset="listStyle:pastas, aspect-ratio:4-3">0.36 0.68</pos>
 			<pos ifSubset="listStyle:pastas, aspect-ratio:1-1">0.467 0.78</pos>
@@ -1220,41 +1223,50 @@ Structure:
 			<zIndex ifSubset="listStyle:pastas">30</zIndex>
 		</image>
 
-		<!-- Folders style: slideshow of the game's images, stacked on the
-		     screenshot area above (md_image) and taking turns with a looping
-		     fade (storyboards in _inc/system/animations.xml, one 17.5 s cycle
-		     repeating forever): cover 0-3.5 s, screenshot 3.5-7 s, title
-		     screen 7-10.5 s, fanart 10.5-14 s, logo 14-17.5 s, then it repeats;
-		     each image shows for 3 s and crossfades with the next one for
-		     0.5 s. Base opacity 0, so if the loop does not run on this
-		     EmulationStation build, the images stay hidden and the screenshot
-		     (md_image) shows instead. A game without one of the images simply
-		     skips it (that slot shows the screenshot underneath). -->
+		<!-- Folders style: slideshow of the game's images and video, stacked on
+		     the cover's place on the right (where pasta-capa was) and taking
+		     turns with a looping fade (storyboards in _inc/system/animations.xml,
+		     one 33 s cycle repeating forever): cover 0-5.5 s, screenshot 5.5-11 s,
+		     title screen 11-16.5 s, fanart 16.5-22 s, logo 22-27.5 s, video
+		     27.5-33 s, then it repeats; each item has a 5.5 s slot (5 s fully
+		     visible) and crossfades with the next one for 0.5 s. The first image is the cover, following
+		     the "Game artwork" option like pasta-capa did, and its base opacity
+		     is 1 (the others are 0), so if the loop does not run on this
+		     EmulationStation build, the cover still shows in this spot. A game
+		     without one of the images simply skips it (that slot shows the
+		     darkened fanart background underneath); a game without a video shows
+		     the screenshot in the video slot (see md_video below). -->
 		<image name="pasta-slide-capa" extra="true">
 			<path>{game:thumbnail}</path>
-			<pos ifSubset="listStyle:pastas">0.275 0.68</pos>
-			<pos ifSubset="listStyle:pastas, aspect-ratio:4-3">0.36 0.68</pos>
-			<pos ifSubset="listStyle:pastas, aspect-ratio:1-1">0.467 0.78</pos>
-			<origin ifSubset="listStyle:pastas">0 0.5</origin>
-			<maxSize ifSubset="listStyle:pastas">0.26 0.20</maxSize>
-			<maxSize ifSubset="listStyle:pastas, aspect-ratio:4-3">0.27 0.20</maxSize>
-			<maxSize ifSubset="listStyle:pastas, aspect-ratio:1-1">0.47 0.15</maxSize>
+			<path ifSubset="gameArtwork:Capa 2D">{game:boxart}</path>
+			<path ifSubset="gameArtwork:Capa 3D">{game:thumbnail}</path>
+			<path ifSubset="gameArtwork:Tela de titulo">{game:titleshot}</path>
+			<path ifSubset="gameArtwork:Imagem do jogo">{game:image}</path>
+			<path ifSubset="gameArtwork:Logo">{game:marquee}</path>
+			<default>./_inc/images/sem-imagem.svg</default>
+			<pos ifSubset="listStyle:pastas">0.77 0.53</pos>
+			<pos ifSubset="listStyle:pastas, aspect-ratio:4-3">0.80 0.53</pos>
+			<pos ifSubset="listStyle:pastas, aspect-ratio:1-1">0.7138 0.39</pos>
+			<origin ifSubset="listStyle:pastas">0.5 0.5</origin>
+			<maxSize ifSubset="listStyle:pastas">0.42 0.62</maxSize>
+			<maxSize ifSubset="listStyle:pastas, aspect-ratio:4-3">0.33 0.48</maxSize>
+			<maxSize ifSubset="listStyle:pastas, aspect-ratio:1-1">0.50 0.30</maxSize>
 			<roundCorners ifSubset="listStyle:pastas">0.015</roundCorners>
 			<linearSmooth ifSubset="listStyle:pastas">true</linearSmooth>
-			<opacity>0</opacity>
+			<opacity>1</opacity>
 			<visible>false</visible>
 			<visible ifSubset="listStyle:pastas">true</visible>
 			<zIndex ifSubset="listStyle:pastas">31</zIndex>
 		</image>
 		<image name="pasta-slide-imagem" extra="true">
 			<path>{game:image}</path>
-			<pos ifSubset="listStyle:pastas">0.275 0.68</pos>
-			<pos ifSubset="listStyle:pastas, aspect-ratio:4-3">0.36 0.68</pos>
-			<pos ifSubset="listStyle:pastas, aspect-ratio:1-1">0.467 0.78</pos>
-			<origin ifSubset="listStyle:pastas">0 0.5</origin>
-			<maxSize ifSubset="listStyle:pastas">0.26 0.20</maxSize>
-			<maxSize ifSubset="listStyle:pastas, aspect-ratio:4-3">0.27 0.20</maxSize>
-			<maxSize ifSubset="listStyle:pastas, aspect-ratio:1-1">0.47 0.15</maxSize>
+			<pos ifSubset="listStyle:pastas">0.77 0.53</pos>
+			<pos ifSubset="listStyle:pastas, aspect-ratio:4-3">0.80 0.53</pos>
+			<pos ifSubset="listStyle:pastas, aspect-ratio:1-1">0.7138 0.39</pos>
+			<origin ifSubset="listStyle:pastas">0.5 0.5</origin>
+			<maxSize ifSubset="listStyle:pastas">0.42 0.62</maxSize>
+			<maxSize ifSubset="listStyle:pastas, aspect-ratio:4-3">0.33 0.48</maxSize>
+			<maxSize ifSubset="listStyle:pastas, aspect-ratio:1-1">0.50 0.30</maxSize>
 			<roundCorners ifSubset="listStyle:pastas">0.015</roundCorners>
 			<linearSmooth ifSubset="listStyle:pastas">true</linearSmooth>
 			<opacity>0</opacity>
@@ -1264,13 +1276,13 @@ Structure:
 		</image>
 		<image name="pasta-slide-titulo" extra="true">
 			<path>{game:titleshot}</path>
-			<pos ifSubset="listStyle:pastas">0.275 0.68</pos>
-			<pos ifSubset="listStyle:pastas, aspect-ratio:4-3">0.36 0.68</pos>
-			<pos ifSubset="listStyle:pastas, aspect-ratio:1-1">0.467 0.78</pos>
-			<origin ifSubset="listStyle:pastas">0 0.5</origin>
-			<maxSize ifSubset="listStyle:pastas">0.26 0.20</maxSize>
-			<maxSize ifSubset="listStyle:pastas, aspect-ratio:4-3">0.27 0.20</maxSize>
-			<maxSize ifSubset="listStyle:pastas, aspect-ratio:1-1">0.47 0.15</maxSize>
+			<pos ifSubset="listStyle:pastas">0.77 0.53</pos>
+			<pos ifSubset="listStyle:pastas, aspect-ratio:4-3">0.80 0.53</pos>
+			<pos ifSubset="listStyle:pastas, aspect-ratio:1-1">0.7138 0.39</pos>
+			<origin ifSubset="listStyle:pastas">0.5 0.5</origin>
+			<maxSize ifSubset="listStyle:pastas">0.42 0.62</maxSize>
+			<maxSize ifSubset="listStyle:pastas, aspect-ratio:4-3">0.33 0.48</maxSize>
+			<maxSize ifSubset="listStyle:pastas, aspect-ratio:1-1">0.50 0.30</maxSize>
 			<roundCorners ifSubset="listStyle:pastas">0.015</roundCorners>
 			<linearSmooth ifSubset="listStyle:pastas">true</linearSmooth>
 			<opacity>0</opacity>
@@ -1280,13 +1292,13 @@ Structure:
 		</image>
 		<image name="pasta-slide-fanart" extra="true">
 			<path>{game:fanart}</path>
-			<pos ifSubset="listStyle:pastas">0.275 0.68</pos>
-			<pos ifSubset="listStyle:pastas, aspect-ratio:4-3">0.36 0.68</pos>
-			<pos ifSubset="listStyle:pastas, aspect-ratio:1-1">0.467 0.78</pos>
-			<origin ifSubset="listStyle:pastas">0 0.5</origin>
-			<maxSize ifSubset="listStyle:pastas">0.26 0.20</maxSize>
-			<maxSize ifSubset="listStyle:pastas, aspect-ratio:4-3">0.27 0.20</maxSize>
-			<maxSize ifSubset="listStyle:pastas, aspect-ratio:1-1">0.47 0.15</maxSize>
+			<pos ifSubset="listStyle:pastas">0.77 0.53</pos>
+			<pos ifSubset="listStyle:pastas, aspect-ratio:4-3">0.80 0.53</pos>
+			<pos ifSubset="listStyle:pastas, aspect-ratio:1-1">0.7138 0.39</pos>
+			<origin ifSubset="listStyle:pastas">0.5 0.5</origin>
+			<maxSize ifSubset="listStyle:pastas">0.42 0.62</maxSize>
+			<maxSize ifSubset="listStyle:pastas, aspect-ratio:4-3">0.33 0.48</maxSize>
+			<maxSize ifSubset="listStyle:pastas, aspect-ratio:1-1">0.50 0.30</maxSize>
 			<roundCorners ifSubset="listStyle:pastas">0.015</roundCorners>
 			<linearSmooth ifSubset="listStyle:pastas">true</linearSmooth>
 			<opacity>0</opacity>
@@ -1296,13 +1308,13 @@ Structure:
 		</image>
 		<image name="pasta-slide-logo" extra="true">
 			<path>{game:marquee}</path>
-			<pos ifSubset="listStyle:pastas">0.275 0.68</pos>
-			<pos ifSubset="listStyle:pastas, aspect-ratio:4-3">0.36 0.68</pos>
-			<pos ifSubset="listStyle:pastas, aspect-ratio:1-1">0.467 0.78</pos>
-			<origin ifSubset="listStyle:pastas">0 0.5</origin>
-			<maxSize ifSubset="listStyle:pastas">0.26 0.20</maxSize>
-			<maxSize ifSubset="listStyle:pastas, aspect-ratio:4-3">0.27 0.20</maxSize>
-			<maxSize ifSubset="listStyle:pastas, aspect-ratio:1-1">0.47 0.15</maxSize>
+			<pos ifSubset="listStyle:pastas">0.77 0.53</pos>
+			<pos ifSubset="listStyle:pastas, aspect-ratio:4-3">0.80 0.53</pos>
+			<pos ifSubset="listStyle:pastas, aspect-ratio:1-1">0.7138 0.39</pos>
+			<origin ifSubset="listStyle:pastas">0.5 0.5</origin>
+			<maxSize ifSubset="listStyle:pastas">0.42 0.62</maxSize>
+			<maxSize ifSubset="listStyle:pastas, aspect-ratio:4-3">0.33 0.48</maxSize>
+			<maxSize ifSubset="listStyle:pastas, aspect-ratio:1-1">0.50 0.30</maxSize>
 			<roundCorners ifSubset="listStyle:pastas">0.015</roundCorners>
 			<linearSmooth ifSubset="listStyle:pastas">true</linearSmooth>
 			<opacity>0</opacity>
@@ -1343,18 +1355,22 @@ Structure:
 			<pos>0.53 0.5</pos>
 			<pos ifSubset="aspect-ratio:4-3">0.54 0.5</pos>
 			<pos ifSubset="aspect-ratio:1-1">0.553 0.5</pos>
-		<!-- Folders style: a small video window in the left column, below
-		     the slideshow (pasta-slide-*), so it never covers the cover,
-		     the logo or the info. Games without a video show a still
-		     image (the screenshot) in the window instead. -->
-			<pos ifSubset="listStyle:pastas">0.405 0.89</pos>
-			<pos ifSubset="listStyle:pastas, aspect-ratio:4-3">0.495 0.89</pos>
-			<pos ifSubset="listStyle:pastas, aspect-ratio:1-1">0.702 0.925</pos>
+		<!-- Folders style: the video is the last item of the slideshow
+		     (pasta-slide-*, above), in the single media area on the right,
+		     in the cover's place. It starts playing after the video delay
+		     option, not when its slot shows, so it may already be playing
+		     when it fades in. Its audio is off in the folders style, so no
+		     sound plays while the video is hidden. Games without a video show
+		     the screenshot in this slot instead (showSnapshotNoVideo below). -->
+			<pos ifSubset="listStyle:pastas">0.77 0.53</pos>
+			<pos ifSubset="listStyle:pastas, aspect-ratio:4-3">0.80 0.53</pos>
+			<pos ifSubset="listStyle:pastas, aspect-ratio:1-1">0.7138 0.39</pos>
 			<maxSize>0.78 0.78</maxSize>
-			<maxSize ifSubset="listStyle:pastas">0.26 0.20</maxSize>
-			<maxSize ifSubset="listStyle:pastas, aspect-ratio:4-3">0.27 0.20</maxSize>
-			<maxSize ifSubset="listStyle:pastas, aspect-ratio:1-1">0.47 0.12</maxSize>
+			<maxSize ifSubset="listStyle:pastas">0.42 0.62</maxSize>
+			<maxSize ifSubset="listStyle:pastas, aspect-ratio:4-3">0.33 0.48</maxSize>
+			<maxSize ifSubset="listStyle:pastas, aspect-ratio:1-1">0.50 0.30</maxSize>
 			<roundCorners>0.015</roundCorners>
+			<audio ifSubset="listStyle:pastas">false</audio>
 			<showSnapshotNoVideo>false</showSnapshotNoVideo>
 			<showSnapshotNoVideo ifSubset="listStyle:pastas">true</showSnapshotNoVideo>
 			<snapshotSource ifSubset="listStyle:pastas">image</snapshotSource>
