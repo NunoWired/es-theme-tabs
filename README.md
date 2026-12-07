@@ -30,11 +30,15 @@ In Batocera / Knulli: Main menu > User interface settings > Theme configuration.
   folders, like the home screen. With folders, the system tab stays on the
   left, then come 3 game tabs, and the selected game opens in a folder: its
   fanart darkened as background, its logo top left, its name and info line
-  below the logo, a screenshot below that, and its cover on the right. The
-  game artwork option chooses the cover; the video window is not shown in
-  this style (the screenshot takes its place). Up and down do not switch
-  images of the same game: they move between games, as always (the theme
-  cannot change the image with a key press).
+  below the logo, a slideshow of its images below that (cover, screenshot,
+  title screen, fanart and logo, each for 3 s with a 0.5 s crossfade, in a
+  loop), a video window below the slideshow (a still screenshot when the
+  game has no video), and its cover on the right. The game artwork option
+  chooses the cover. Up and down do not switch images of the same game:
+  they move between games, as always (the theme cannot change the image
+  with a key press). The slideshow loop uses the storyboard repeat
+  documented in the Batocera theme docs; if the images do not rotate on
+  your device, the screenshot stays in that spot.
 - **Info line: item 1/2/3:** what goes in the line below the game name (release year,
   genre, developer, publisher, players, rating, region, times played, time played,
   last played or nothing). Empty items are skipped.

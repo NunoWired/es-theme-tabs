@@ -116,5 +116,56 @@
 				<animation property="opacity" from="0" to="1" begin="0" duration="300" mode="easeIn"/>
 			</storyboard>
 		</video>
+
+		<!-- Folders style: slideshow of the game's images (see theme.xml,
+		     pasta-slide-*). One 17.5 s cycle, repeating forever: each image
+		     shows for 3 s and crossfades with the next one for 0.5 s (cover,
+		     screenshot, title screen, fanart, logo). The storyboards use the
+		     documented repeat="forever" (THEMES.md); if this
+		     EmulationStation build does not loop them, the images keep their
+		     base opacity (0) and the screenshot (md_image) shows instead. -->
+		<image name="pasta-slide-capa" extra="true">
+			<storyboard repeat="forever">
+				<animation property="opacity" from="1" to="1" begin="0" duration="3000" mode="linear"/>
+				<animation property="opacity" from="1" to="0" begin="3000" duration="500" mode="linear"/>
+				<animation property="opacity" from="0" to="0" begin="3500" duration="13500" mode="linear"/>
+				<animation property="opacity" from="0" to="1" begin="17000" duration="500" mode="linear"/>
+			</storyboard>
+		</image>
+		<image name="pasta-slide-imagem" extra="true">
+			<storyboard repeat="forever">
+				<animation property="opacity" from="0" to="0" begin="0" duration="3000" mode="linear"/>
+				<animation property="opacity" from="0" to="1" begin="3000" duration="500" mode="linear"/>
+				<animation property="opacity" from="1" to="1" begin="3500" duration="3000" mode="linear"/>
+				<animation property="opacity" from="1" to="0" begin="6500" duration="500" mode="linear"/>
+				<animation property="opacity" from="0" to="0" begin="7000" duration="10500" mode="linear"/>
+			</storyboard>
+		</image>
+		<image name="pasta-slide-titulo" extra="true">
+			<storyboard repeat="forever">
+				<animation property="opacity" from="0" to="0" begin="0" duration="6500" mode="linear"/>
+				<animation property="opacity" from="0" to="1" begin="6500" duration="500" mode="linear"/>
+				<animation property="opacity" from="1" to="1" begin="7000" duration="3000" mode="linear"/>
+				<animation property="opacity" from="1" to="0" begin="10000" duration="500" mode="linear"/>
+				<animation property="opacity" from="0" to="0" begin="10500" duration="7000" mode="linear"/>
+			</storyboard>
+		</image>
+		<image name="pasta-slide-fanart" extra="true">
+			<storyboard repeat="forever">
+				<animation property="opacity" from="0" to="0" begin="0" duration="10000" mode="linear"/>
+				<animation property="opacity" from="0" to="1" begin="10000" duration="500" mode="linear"/>
+				<animation property="opacity" from="1" to="1" begin="10500" duration="3000" mode="linear"/>
+				<animation property="opacity" from="1" to="0" begin="13500" duration="500" mode="linear"/>
+				<animation property="opacity" from="0" to="0" begin="14000" duration="3500" mode="linear"/>
+			</storyboard>
+		</image>
+		<image name="pasta-slide-logo" extra="true">
+			<storyboard repeat="forever">
+				<animation property="opacity" from="0" to="0" begin="0" duration="13500" mode="linear"/>
+				<animation property="opacity" from="0" to="1" begin="13500" duration="500" mode="linear"/>
+				<animation property="opacity" from="1" to="1" begin="14000" duration="3000" mode="linear"/>
+				<animation property="opacity" from="1" to="0" begin="17000" duration="500" mode="linear"/>
+			</storyboard>
+		</image>
 	</view>
 </theme>
