@@ -6,7 +6,8 @@ Theme by NunoWired.
 Every system is a colored tab in a binder: pick a tab on the home screen and its
 folder opens to show the games, with covers, an info line and
 RetroAchievements / favorite badges. Launching a game shows its cover on the
-system's folder.
+system's folder. The games screen can also show the games as folders, like the
+home screen (see "List style" below).
 
 <!-- Screenshots: put device captures in screenshots/ and uncomment.
 | Home screen | Games screen | Launching a game |
@@ -25,6 +26,15 @@ In Batocera / Knulli: Main menu > User interface settings > Theme configuration.
 - **Folder image:** controllers, consoles or controller silhouettes, each with the white
   logo, and controllers or consoles with the colored logo.
 - **Game artwork:** 2D box, 3D box, title screen, screenshot or game logo.
+- **List style:** how the games screen looks: the cover grid (as before) or
+  folders, like the home screen. With folders, the system tab stays on the
+  left, then come 3 game tabs, and the selected game opens in a folder: its
+  fanart darkened as background, its logo top left, its name and info line
+  below the logo, a screenshot below that, and its cover on the right. The
+  game artwork option chooses the cover; the video window is not shown in
+  this style (the screenshot takes its place). Up and down do not switch
+  images of the same game: they move between games, as always (the theme
+  cannot change the image with a key press).
 - **Info line: item 1/2/3:** what goes in the line below the game name (release year,
   genre, developer, publisher, players, rating, region, times played, time played,
   last played or nothing). Empty items are skipped.
