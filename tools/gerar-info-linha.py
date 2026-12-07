@@ -6,8 +6,6 @@ The "Info line: item 1/2/3" options pick what goes in each position. For each
 item this file defines two variables:
   ${info.itemN.vazio}  1 when the item has nothing to show, 0 otherwise
   ${info.itemN.valor}  the text to show
-The game's system (${info.sistema.vazio} / ${info.sistema.valor}) is a fourth
-item, shown first, but only inside collections: see SISTEMA below.
 The line itself (the <text> of info-line in theme.xml, rewritten by this script)
 is a single conditional expression that skips empty items, so no stray " • " or
 "Players:" is left on screen.
@@ -47,35 +45,25 @@ ITENS = {
 PADRAO = {1: 'ano', 2: 'genero', 3: 'jogadores'}   # first option of each subset
 SEP = '" • "'
 
-# The game's system, shown first in the line, but only inside collections
-# (empty({collection:name}) is true outside them): in a collection the games
-# come from several systems, and this is how the player knows which one a game
-# belongs to. In a plain system the line is unchanged. The value has {game:...}
-# like the items below, so its text is kept as it is (see the rules above).
-SISTEMA = ('empty({collection:name}) || empty({game:system:fullName})',
-           '{game:system:fullName}')
-
 
 def linha():
-    """One top-level conditional chain over the 16 empty/filled combinations
-    of the system name and the 3 items."""
-    nomes = ['${info.sistema.valor}', '${info.item1.valor}',
-             '${info.item2.valor}', '${info.item3.valor}']
-    k = ('(${info.sistema.vazio} + ${info.item1.vazio} * 2 + '
-         '${info.item2.vazio} * 4 + ${info.item3.vazio} * 8)')
-    casos = []
-    for mascara in range(15):
-        valores = [v for i, v in enumerate(nomes) if not (mascara >> i) & 1]
-        casos.append((mascara, f' + {SEP} + '.join(valores)))
+    """One top-level conditional chain over the 8 empty/filled combinations."""
+    v = {n: f'${{info.item{n}.valor}}' for n in (1, 2, 3)}
+    k = '(${info.item1.vazio} + ${info.item2.vazio} * 2 + ${info.item3.vazio} * 4)'
+    casos = [
+        (0, f'{v[1]} + {SEP} + {v[2]} + {SEP} + {v[3]}'),
+        (1, f'{v[2]} + {SEP} + {v[3]}'),
+        (2, f'{v[1]} + {SEP} + {v[3]}'),
+        (3, v[3]),
+        (4, f'{v[1]} + {SEP} + {v[2]}'),
+        (5, v[2]),
+        (6, v[1]),
+    ]
     return ' : '.join(f'{k} == {c} ? {val}' for c, val in casos) + ' : ""'
 
 
 def main():
-    blocos = ['\t<!-- Sistema do jogo (só em coleções; ver SISTEMA acima) -->',
-              '\t<variables>\n\t\t<info.sistema.vazio>' + SISTEMA[0] +
-              '</info.sistema.vazio>\n\t\t<info.sistema.valor>' + SISTEMA[1] +
-              '</info.sistema.valor>\n\t</variables>',
-              '']
+    blocos = []
     for n in (1, 2, 3):
         blocos.append(f'\t<!-- Item {n} -->')
         teste, valor = ITENS[PADRAO[n]]

@@ -58,10 +58,10 @@ Structure:
 		<include name="off" displayName="${stats.off}"/>
 	</subset>
 
-	<!-- Home screen: how many system tabs show before the selected one
-	     (3 = as before). 0 hides the tabs and the folder takes the whole
-	     screen; 1 or 2 show only the closest tabs. The first include is the
-	     default. The carousel and folder geometry below follow this option. -->
+	<!-- Home screen: how many extra system tabs show to the left of the
+	     selected one (3 = as before). 0 shows only the selected tab; 1 or 2
+	     add that many tabs to its left. The first include is the default.
+	     The carousel and folder geometry below follow this option. -->
 	<subset name="systemTabs" displayName="${subset.systemTabs}">
 		<include name="3" displayName="3"/>
 		<include name="2" displayName="2"/>
@@ -343,11 +343,11 @@ Structure:
 	     (0.0802) and everything to its right moves over. 1:1 screens (aspect-ratio:1-1):
 	     tab 0.1069, only 2 tabs before the selected one, and the folder contents in
 	     a column (logo, image, texts).
-	     The "System tabs" option (systemTabs subset) shows fewer tabs before the
-	     selected one (2, 1 or 0): the carousel narrows to (2 * tabs + 1) tab widths
-	     and the folder starts right after the selected tab; with 0 tabs the folder
-	     goes from 0 to 1.0 and covers the single selected tab. The folder contents
-	     stay where they are. -->
+	     The "System tabs" option (systemTabs subset) shows fewer extra tabs to the
+	     left of the selected one (2, 1 or 0): the carousel narrows to
+	     (2 * tabs + 1) tab widths and the folder starts right after the selected
+	     tab; with 0 only the selected tab shows and the folder starts right after
+	     it. The folder contents stay where they are. -->
 
 	<view name="system">
 
@@ -382,7 +382,7 @@ Structure:
 			<size ifSubset="aspect-ratio:1-1">0.5345 1.0</size>
 			<!-- System tabs option: the carousel is (2 * tabs + 1) tabs wide, so the
 			     selected tab stays in the middle and the folder starts right after
-			     it. 1:1 screens show at most 2 tabs, as before. -->
+			     it. 1:1 screens show at most 2 extra tabs, as before. -->
 			<size ifSubset="systemTabs:2">0.30 1.0</size>
 			<size ifSubset="systemTabs:2, aspect-ratio:4-3">0.401 1.0</size>
 			<size ifSubset="systemTabs:2, aspect-ratio:1-1">0.5345 1.0</size>
@@ -436,7 +436,9 @@ Structure:
 			<pos ifSubset="systemTabs:1">0.12 0</pos>
 			<pos ifSubset="systemTabs:1, aspect-ratio:4-3">0.1604 0</pos>
 			<pos ifSubset="systemTabs:1, aspect-ratio:1-1">0.2138 0</pos>
-			<pos ifSubset="systemTabs:0">0 0</pos>
+			<pos ifSubset="systemTabs:0">0.06 0</pos>
+			<pos ifSubset="systemTabs:0, aspect-ratio:4-3">0.0802 0</pos>
+			<pos ifSubset="systemTabs:0, aspect-ratio:1-1">0.1069 0</pos>
 			<origin>0 0</origin>
 			<size>0.76 1.0</size>
 			<size ifSubset="aspect-ratio:4-3">0.6792 1.0</size>
@@ -447,7 +449,9 @@ Structure:
 			<size ifSubset="systemTabs:1">0.88 1.0</size>
 			<size ifSubset="systemTabs:1, aspect-ratio:4-3">0.8396 1.0</size>
 			<size ifSubset="systemTabs:1, aspect-ratio:1-1">0.7862 1.0</size>
-			<size ifSubset="systemTabs:0">1.0 1.0</size>
+			<size ifSubset="systemTabs:0">0.94 1.0</size>
+			<size ifSubset="systemTabs:0, aspect-ratio:4-3">0.9198 1.0</size>
+			<size ifSubset="systemTabs:0, aspect-ratio:1-1">0.8931 1.0</size>
 			<zIndex>10</zIndex>
 		</image>
 
@@ -882,7 +886,7 @@ Structure:
 		     evaluates such variables when the theme loads (no game yet) and keeps
 		     an empty result. -->
 		<text name="info-line" extra="true">
-			<text>(${info.sistema.vazio} + ${info.item1.vazio} * 2 + ${info.item2.vazio} * 4 + ${info.item3.vazio} * 8) == 0 ? ${info.sistema.valor} + " • " + ${info.item1.valor} + " • " + ${info.item2.valor} + " • " + ${info.item3.valor} : (${info.sistema.vazio} + ${info.item1.vazio} * 2 + ${info.item2.vazio} * 4 + ${info.item3.vazio} * 8) == 1 ? ${info.item1.valor} + " • " + ${info.item2.valor} + " • " + ${info.item3.valor} : (${info.sistema.vazio} + ${info.item1.vazio} * 2 + ${info.item2.vazio} * 4 + ${info.item3.vazio} * 8) == 2 ? ${info.sistema.valor} + " • " + ${info.item2.valor} + " • " + ${info.item3.valor} : (${info.sistema.vazio} + ${info.item1.vazio} * 2 + ${info.item2.vazio} * 4 + ${info.item3.vazio} * 8) == 3 ? ${info.item2.valor} + " • " + ${info.item3.valor} : (${info.sistema.vazio} + ${info.item1.vazio} * 2 + ${info.item2.vazio} * 4 + ${info.item3.vazio} * 8) == 4 ? ${info.sistema.valor} + " • " + ${info.item1.valor} + " • " + ${info.item3.valor} : (${info.sistema.vazio} + ${info.item1.vazio} * 2 + ${info.item2.vazio} * 4 + ${info.item3.vazio} * 8) == 5 ? ${info.item1.valor} + " • " + ${info.item3.valor} : (${info.sistema.vazio} + ${info.item1.vazio} * 2 + ${info.item2.vazio} * 4 + ${info.item3.vazio} * 8) == 6 ? ${info.sistema.valor} + " • " + ${info.item3.valor} : (${info.sistema.vazio} + ${info.item1.vazio} * 2 + ${info.item2.vazio} * 4 + ${info.item3.vazio} * 8) == 7 ? ${info.item3.valor} : (${info.sistema.vazio} + ${info.item1.vazio} * 2 + ${info.item2.vazio} * 4 + ${info.item3.vazio} * 8) == 8 ? ${info.sistema.valor} + " • " + ${info.item1.valor} + " • " + ${info.item2.valor} : (${info.sistema.vazio} + ${info.item1.vazio} * 2 + ${info.item2.vazio} * 4 + ${info.item3.vazio} * 8) == 9 ? ${info.item1.valor} + " • " + ${info.item2.valor} : (${info.sistema.vazio} + ${info.item1.vazio} * 2 + ${info.item2.vazio} * 4 + ${info.item3.vazio} * 8) == 10 ? ${info.sistema.valor} + " • " + ${info.item2.valor} : (${info.sistema.vazio} + ${info.item1.vazio} * 2 + ${info.item2.vazio} * 4 + ${info.item3.vazio} * 8) == 11 ? ${info.item2.valor} : (${info.sistema.vazio} + ${info.item1.vazio} * 2 + ${info.item2.vazio} * 4 + ${info.item3.vazio} * 8) == 12 ? ${info.sistema.valor} + " • " + ${info.item1.valor} : (${info.sistema.vazio} + ${info.item1.vazio} * 2 + ${info.item2.vazio} * 4 + ${info.item3.vazio} * 8) == 13 ? ${info.item1.valor} : (${info.sistema.vazio} + ${info.item1.vazio} * 2 + ${info.item2.vazio} * 4 + ${info.item3.vazio} * 8) == 14 ? ${info.sistema.valor} : ""</text>
+			<text>(${info.item1.vazio} + ${info.item2.vazio} * 2 + ${info.item3.vazio} * 4) == 0 ? ${info.item1.valor} + " • " + ${info.item2.valor} + " • " + ${info.item3.valor} : (${info.item1.vazio} + ${info.item2.vazio} * 2 + ${info.item3.vazio} * 4) == 1 ? ${info.item2.valor} + " • " + ${info.item3.valor} : (${info.item1.vazio} + ${info.item2.vazio} * 2 + ${info.item3.vazio} * 4) == 2 ? ${info.item1.valor} + " • " + ${info.item3.valor} : (${info.item1.vazio} + ${info.item2.vazio} * 2 + ${info.item3.vazio} * 4) == 3 ? ${info.item3.valor} : (${info.item1.vazio} + ${info.item2.vazio} * 2 + ${info.item3.vazio} * 4) == 4 ? ${info.item1.valor} + " • " + ${info.item2.valor} : (${info.item1.vazio} + ${info.item2.vazio} * 2 + ${info.item3.vazio} * 4) == 5 ? ${info.item2.valor} : (${info.item1.vazio} + ${info.item2.vazio} * 2 + ${info.item3.vazio} * 4) == 6 ? ${info.item1.valor} : ""</text>
 			<pos>0.53 0.935</pos>
 			<pos ifSubset="aspect-ratio:4-3">0.54 0.935</pos>
 			<pos ifSubset="aspect-ratio:1-1">0.553 0.935</pos>
