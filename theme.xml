@@ -347,7 +347,9 @@ Structure:
 	     left of the selected one (2, 1 or 0): the carousel narrows to
 	     (2 * tabs + 1) tab widths and the folder starts right after the selected
 	     tab; with 0 only the selected tab shows and the folder starts right after
-	     it. The folder contents stay where they are. -->
+	     it. The folder contents move with it: every content element shifts
+	     left by half the folder's move, so the block (image and texts,
+	     same layout between them) stays centered in the folder. -->
 
 	<view name="system">
 
@@ -479,6 +481,15 @@ Structure:
 			<pos>0.77 0.53</pos>
 			<pos ifSubset="aspect-ratio:4-3">0.80 0.53</pos>
 			<pos ifSubset="aspect-ratio:1-1">0.66 0.39</pos>
+			<pos ifSubset="systemTabs:2">0.74 0.53</pos>
+			<pos ifSubset="systemTabs:2, aspect-ratio:4-3">0.7599 0.53</pos>
+			<pos ifSubset="systemTabs:2, aspect-ratio:1-1">0.66 0.39</pos>
+			<pos ifSubset="systemTabs:1">0.71 0.53</pos>
+			<pos ifSubset="systemTabs:1, aspect-ratio:4-3">0.7198 0.53</pos>
+			<pos ifSubset="systemTabs:1, aspect-ratio:1-1">0.6066 0.39</pos>
+			<pos ifSubset="systemTabs:0">0.68 0.53</pos>
+			<pos ifSubset="systemTabs:0, aspect-ratio:4-3">0.6797 0.53</pos>
+			<pos ifSubset="systemTabs:0, aspect-ratio:1-1">0.5531 0.39</pos>
 			<maxSize>0.42 0.62</maxSize>
 			<maxSize ifSubset="aspect-ratio:4-3">0.33 0.48</maxSize>
 			<maxSize ifSubset="aspect-ratio:1-1">0.56 0.30</maxSize>
@@ -508,6 +519,15 @@ Structure:
 			<pos>0.275 0.22</pos>
 			<pos ifSubset="aspect-ratio:4-3">0.36 0.22</pos>
 			<pos ifSubset="aspect-ratio:1-1">0.36 0.13</pos>
+			<pos ifSubset="systemTabs:2">0.245 0.22</pos>
+			<pos ifSubset="systemTabs:2, aspect-ratio:4-3">0.3199 0.22</pos>
+			<pos ifSubset="systemTabs:2, aspect-ratio:1-1">0.36 0.13</pos>
+			<pos ifSubset="systemTabs:1">0.215 0.22</pos>
+			<pos ifSubset="systemTabs:1, aspect-ratio:4-3">0.2798 0.22</pos>
+			<pos ifSubset="systemTabs:1, aspect-ratio:1-1">0.3066 0.13</pos>
+			<pos ifSubset="systemTabs:0">0.185 0.22</pos>
+			<pos ifSubset="systemTabs:0, aspect-ratio:4-3">0.2397 0.22</pos>
+			<pos ifSubset="systemTabs:0, aspect-ratio:1-1">0.2531 0.13</pos>
 			<maxSize>0.25 0.13</maxSize>
 			<maxSize ifSubset="aspect-ratio:4-3">0.30 0.12</maxSize>
 			<maxSize ifSubset="aspect-ratio:1-1">0.50 0.11</maxSize>
@@ -522,6 +542,15 @@ Structure:
 			<pos>0.275 0.47</pos>
 			<pos ifSubset="aspect-ratio:4-3">0.36 0.47</pos>
 			<pos ifSubset="aspect-ratio:1-1">0.36 0.61</pos>
+			<pos ifSubset="systemTabs:2">0.245 0.47</pos>
+			<pos ifSubset="systemTabs:2, aspect-ratio:4-3">0.3199 0.47</pos>
+			<pos ifSubset="systemTabs:2, aspect-ratio:1-1">0.36 0.61</pos>
+			<pos ifSubset="systemTabs:1">0.215 0.47</pos>
+			<pos ifSubset="systemTabs:1, aspect-ratio:4-3">0.2798 0.47</pos>
+			<pos ifSubset="systemTabs:1, aspect-ratio:1-1">0.3066 0.61</pos>
+			<pos ifSubset="systemTabs:0">0.185 0.47</pos>
+			<pos ifSubset="systemTabs:0, aspect-ratio:4-3">0.2397 0.47</pos>
+			<pos ifSubset="systemTabs:0, aspect-ratio:1-1">0.2531 0.61</pos>
 			<origin>0 0.5</origin>
 			<size>0.26 0.07</size>
 			<size ifSubset="aspect-ratio:4-3">0.27 0.07</size>
@@ -538,6 +567,15 @@ Structure:
 			<pos>0.275 0.535</pos>
 			<pos ifSubset="aspect-ratio:4-3">0.36 0.535</pos>
 			<pos ifSubset="aspect-ratio:1-1">0.36 0.665</pos>
+			<pos ifSubset="systemTabs:2">0.245 0.535</pos>
+			<pos ifSubset="systemTabs:2, aspect-ratio:4-3">0.3199 0.535</pos>
+			<pos ifSubset="systemTabs:2, aspect-ratio:1-1">0.36 0.665</pos>
+			<pos ifSubset="systemTabs:1">0.215 0.535</pos>
+			<pos ifSubset="systemTabs:1, aspect-ratio:4-3">0.2798 0.535</pos>
+			<pos ifSubset="systemTabs:1, aspect-ratio:1-1">0.3066 0.665</pos>
+			<pos ifSubset="systemTabs:0">0.185 0.535</pos>
+			<pos ifSubset="systemTabs:0, aspect-ratio:4-3">0.2397 0.535</pos>
+			<pos ifSubset="systemTabs:0, aspect-ratio:1-1">0.2531 0.665</pos>
 			<origin>0 0.5</origin>
 			<size>0.26 0.05</size>
 			<size ifSubset="aspect-ratio:4-3">0.27 0.05</size>
@@ -553,6 +591,15 @@ Structure:
 			<pos>0.275 0.585</pos>
 			<pos ifSubset="aspect-ratio:4-3">0.36 0.585</pos>
 			<pos ifSubset="aspect-ratio:1-1">0.36 0.705</pos>
+			<pos ifSubset="systemTabs:2">0.245 0.585</pos>
+			<pos ifSubset="systemTabs:2, aspect-ratio:4-3">0.3199 0.585</pos>
+			<pos ifSubset="systemTabs:2, aspect-ratio:1-1">0.36 0.705</pos>
+			<pos ifSubset="systemTabs:1">0.215 0.585</pos>
+			<pos ifSubset="systemTabs:1, aspect-ratio:4-3">0.2798 0.585</pos>
+			<pos ifSubset="systemTabs:1, aspect-ratio:1-1">0.3066 0.705</pos>
+			<pos ifSubset="systemTabs:0">0.185 0.585</pos>
+			<pos ifSubset="systemTabs:0, aspect-ratio:4-3">0.2397 0.585</pos>
+			<pos ifSubset="systemTabs:0, aspect-ratio:1-1">0.2531 0.705</pos>
 			<origin>0 0.5</origin>
 			<size>0.26 0.05</size>
 			<size ifSubset="aspect-ratio:4-3">0.27 0.05</size>
@@ -568,6 +615,15 @@ Structure:
 			<pos>0.275 0.65</pos>
 			<pos ifSubset="aspect-ratio:4-3">0.36 0.65</pos>
 			<pos ifSubset="aspect-ratio:1-1">0.36 0.755</pos>
+			<pos ifSubset="systemTabs:2">0.245 0.65</pos>
+			<pos ifSubset="systemTabs:2, aspect-ratio:4-3">0.3199 0.65</pos>
+			<pos ifSubset="systemTabs:2, aspect-ratio:1-1">0.36 0.755</pos>
+			<pos ifSubset="systemTabs:1">0.215 0.65</pos>
+			<pos ifSubset="systemTabs:1, aspect-ratio:4-3">0.2798 0.65</pos>
+			<pos ifSubset="systemTabs:1, aspect-ratio:1-1">0.3066 0.755</pos>
+			<pos ifSubset="systemTabs:0">0.185 0.65</pos>
+			<pos ifSubset="systemTabs:0, aspect-ratio:4-3">0.2397 0.65</pos>
+			<pos ifSubset="systemTabs:0, aspect-ratio:1-1">0.2531 0.755</pos>
 			<origin>0 0.5</origin>
 			<size>0.26 0.05</size>
 			<size ifSubset="aspect-ratio:4-3">0.27 0.05</size>
@@ -582,6 +638,15 @@ Structure:
 			<pos>0.275 0.7</pos>
 			<pos ifSubset="aspect-ratio:4-3">0.36 0.7</pos>
 			<pos ifSubset="aspect-ratio:1-1">0.36 0.795</pos>
+			<pos ifSubset="systemTabs:2">0.245 0.7</pos>
+			<pos ifSubset="systemTabs:2, aspect-ratio:4-3">0.3199 0.7</pos>
+			<pos ifSubset="systemTabs:2, aspect-ratio:1-1">0.36 0.795</pos>
+			<pos ifSubset="systemTabs:1">0.215 0.7</pos>
+			<pos ifSubset="systemTabs:1, aspect-ratio:4-3">0.2798 0.7</pos>
+			<pos ifSubset="systemTabs:1, aspect-ratio:1-1">0.3066 0.795</pos>
+			<pos ifSubset="systemTabs:0">0.185 0.7</pos>
+			<pos ifSubset="systemTabs:0, aspect-ratio:4-3">0.2397 0.7</pos>
+			<pos ifSubset="systemTabs:0, aspect-ratio:1-1">0.2531 0.795</pos>
 			<origin>0 0.5</origin>
 			<size>0.26 0.05</size>
 			<size ifSubset="aspect-ratio:4-3">0.27 0.05</size>
@@ -598,6 +663,15 @@ Structure:
 			<pos>0.275 0.77</pos>
 			<pos ifSubset="aspect-ratio:4-3">0.36 0.77</pos>
 			<pos ifSubset="aspect-ratio:1-1">0.36 0.845</pos>
+			<pos ifSubset="systemTabs:2">0.245 0.77</pos>
+			<pos ifSubset="systemTabs:2, aspect-ratio:4-3">0.3199 0.77</pos>
+			<pos ifSubset="systemTabs:2, aspect-ratio:1-1">0.36 0.845</pos>
+			<pos ifSubset="systemTabs:1">0.215 0.77</pos>
+			<pos ifSubset="systemTabs:1, aspect-ratio:4-3">0.2798 0.77</pos>
+			<pos ifSubset="systemTabs:1, aspect-ratio:1-1">0.3066 0.845</pos>
+			<pos ifSubset="systemTabs:0">0.185 0.77</pos>
+			<pos ifSubset="systemTabs:0, aspect-ratio:4-3">0.2397 0.77</pos>
+			<pos ifSubset="systemTabs:0, aspect-ratio:1-1">0.2531 0.845</pos>
 			<origin>0 0.5</origin>
 			<size>0.26 0.05</size>
 			<size ifSubset="aspect-ratio:4-3">0.27 0.05</size>
@@ -617,6 +691,15 @@ Structure:
 			<pos>0.275 0.82</pos>
 			<pos ifSubset="aspect-ratio:4-3">0.36 0.82</pos>
 			<pos ifSubset="aspect-ratio:1-1">0.36 0.885</pos>
+			<pos ifSubset="systemTabs:2">0.245 0.82</pos>
+			<pos ifSubset="systemTabs:2, aspect-ratio:4-3">0.3199 0.82</pos>
+			<pos ifSubset="systemTabs:2, aspect-ratio:1-1">0.36 0.885</pos>
+			<pos ifSubset="systemTabs:1">0.215 0.82</pos>
+			<pos ifSubset="systemTabs:1, aspect-ratio:4-3">0.2798 0.82</pos>
+			<pos ifSubset="systemTabs:1, aspect-ratio:1-1">0.3066 0.885</pos>
+			<pos ifSubset="systemTabs:0">0.185 0.82</pos>
+			<pos ifSubset="systemTabs:0, aspect-ratio:4-3">0.2397 0.82</pos>
+			<pos ifSubset="systemTabs:0, aspect-ratio:1-1">0.2531 0.885</pos>
 			<origin>0 0.5</origin>
 			<size>0.26 0.05</size>
 			<size ifSubset="aspect-ratio:4-3">0.27 0.05</size>
@@ -633,6 +716,15 @@ Structure:
 			<pos>0.275 0.87</pos>
 			<pos ifSubset="aspect-ratio:4-3">0.36 0.87</pos>
 			<pos ifSubset="aspect-ratio:1-1">0.36 0.925</pos>
+			<pos ifSubset="systemTabs:2">0.245 0.87</pos>
+			<pos ifSubset="systemTabs:2, aspect-ratio:4-3">0.3199 0.87</pos>
+			<pos ifSubset="systemTabs:2, aspect-ratio:1-1">0.36 0.925</pos>
+			<pos ifSubset="systemTabs:1">0.215 0.87</pos>
+			<pos ifSubset="systemTabs:1, aspect-ratio:4-3">0.2798 0.87</pos>
+			<pos ifSubset="systemTabs:1, aspect-ratio:1-1">0.3066 0.925</pos>
+			<pos ifSubset="systemTabs:0">0.185 0.87</pos>
+			<pos ifSubset="systemTabs:0, aspect-ratio:4-3">0.2397 0.87</pos>
+			<pos ifSubset="systemTabs:0, aspect-ratio:1-1">0.2531 0.925</pos>
 			<origin>0 0.5</origin>
 			<size>0.26 0.05</size>
 			<size ifSubset="aspect-ratio:4-3">0.27 0.05</size>
