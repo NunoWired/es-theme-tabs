@@ -32,7 +32,8 @@ In Batocera / Knulli: Main menu > User interface settings > Theme configuration.
   (games played, most played, time played, last played).
 - **System tabs:** how many extra system tabs show on the home screen to the left of
   the selected one (3, 2, 1 or 0; 3 is the current look). Fewer tabs leave more room
-  for the folder; with 0 only the selected tab shows.
+  for the folder; with 0 only the selected tab shows. The folder contents (system
+  image and info) shift to stay centered in the folder as the tabs change.
 - **Video delay on games screen**, **Animations**, **Theme screen ratio**.
 - **Theme language:** see below.
 
