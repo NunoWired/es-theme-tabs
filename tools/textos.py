@@ -82,6 +82,10 @@ MENU = {
                      'フォルダの統計', '폴더 통계', '文件夹统计'],
     'stats.on': ['Shown', 'Affichées', 'Visibles', 'Visíveis', 'Angezeigt', 'Visibili', '表示', '표시', '显示'],
     'stats.off': ['Hidden', 'Masquées', 'Ocultas', 'Escondidas', 'Ausgeblendet', 'Nascoste', '非表示', '숨김', '隐藏'],
+    # Home screen: how many system tabs show before the selected one (3 = as before)
+    'subset.systemTabs': ['System tabs', 'Onglets des systèmes', 'Pestañas de sistemas',
+                          'Abas dos sistemas', 'System-Tabs', 'Schede dei sistemi',
+                          'システムのタブ', '시스템 탭', '系统选项卡'],
     'subset.aspectRatio': ['Theme screen ratio', "Format d'écran du thème",
                            'Proporción de pantalla del tema', 'Proporção da tela do tema',
                            'Bildformat des Themes', 'Proporzioni dello schermo del tema',
