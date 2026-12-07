@@ -966,7 +966,10 @@ Structure:
 		     the side game images: 0.20 with 3 columns, 0.09 with 5 columns
 		     (the side covers are narrower there). With 1 column there are no
 		     side games, so both logos hide; with 5 columns they move to the
-		     outermost columns. -->
+		     outermost columns and repeat: the game logo under columns 1 and
+		     2, the system logo under columns 4 and 5. (Only the selected
+		     game's logo is known to the theme, so the repeats show the same
+		     logo, not each side game's own logo.) -->
 		<image name="logo-jogo" extra="true">
 			<path>{game:marquee}</path>
 			<pos>0.217 0.74</pos>
@@ -981,6 +984,18 @@ Structure:
 			<linearSmooth>true</linearSmooth>
 			<visible>exists({game:marquee})</visible>
 			<visible ifSubset="gridColumns:1">false</visible>
+			<zIndex>30</zIndex>
+		</image>
+		<image name="logo-jogo-2" extra="true">
+			<path>{game:marquee}</path>
+			<pos>0.342 0.74</pos>
+			<pos ifSubset="aspect-ratio:4-3">0.3561 0.74</pos>
+			<pos ifSubset="aspect-ratio:1-1">0.3748 0.74</pos>
+			<origin>0.5 0.5</origin>
+			<maxSize>0.09 0.07</maxSize>
+			<linearSmooth>true</linearSmooth>
+			<visible>false</visible>
+			<visible ifSubset="gridColumns:5">exists({game:marquee})</visible>
 			<zIndex>30</zIndex>
 		</image>
 		<image name="logo-sistema" extra="true">
@@ -999,6 +1014,21 @@ Structure:
 			<maxSize ifSubset="gridColumns:5">0.09 0.07</maxSize>
 			<linearSmooth>true</linearSmooth>
 			<visible ifSubset="gridColumns:1">false</visible>
+			<zIndex>30</zIndex>
+		</image>
+		<image name="logo-sistema-2" extra="true">
+			<path>./systems/${system.theme}/_inc/mainlogo.svg</path>
+			<path>./auto/${system.theme}/_inc/mainlogo.svg</path>
+			<path>./systems/${system.theme}/_inc/logo-branco.svg</path>
+			<path>./auto/${system.theme}/_inc/logo-branco.svg</path>
+			<pos>0.718 0.74</pos>
+			<pos ifSubset="aspect-ratio:4-3">0.7241 0.74</pos>
+			<pos ifSubset="aspect-ratio:1-1">0.7321 0.74</pos>
+			<origin>0.5 0.5</origin>
+			<maxSize>0.09 0.07</maxSize>
+			<linearSmooth>true</linearSmooth>
+			<visible>false</visible>
+			<visible ifSubset="gridColumns:5">true</visible>
 			<zIndex>30</zIndex>
 		</image>
 
