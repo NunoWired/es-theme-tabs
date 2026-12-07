@@ -45,14 +45,14 @@ In Batocera / Knulli: Main menu > User interface settings > Theme configuration.
   at the top center, on the same row as the RetroAchievements user name
   ("Total: 50 games", "Total: 1 game"), in the theme language. Only the total:
   the current game number does not exist in Batocera's theme variables.
-- **Game and system logos:** on the games screen, the selected game's logo shows
-  under the game on the left, and the system's colored logo under the game on the
+- **Game and system logos:** on the games screen, the system's colored logo shows
+  under the game on the left, and the selected game's logo under the game on the
   right, in the strip between the covers and the game name. The game logo only
   shows when the game has one; the system logo falls back to the white logo when
   there is no colored one. With 1 column they sit where the side games
   would be (the 3-column positions); with 5 columns there is only one of
-  each, both at the 3-column size: the game logo centered between columns
-  1 and 2, the system logo centered between columns 4 and 5.
+  each, both at the 3-column size: the system logo centered between columns
+  1 and 2, the game logo centered between columns 4 and 5.
 - **Selected cover:** the selected cover is a bit larger than before (zoom 1.55
   instead of 1.45).
 - Games without artwork (and empty collections) show a dark grey folder with a

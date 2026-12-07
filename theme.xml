@@ -960,25 +960,25 @@ Structure:
 
 		<!-- Logos under the side games, in the strip between the bottom of the
 		     side covers (~0.65) and the top of the game name (~0.825): they
-		     never touch either. The left logo is the selected game's logo
-		     (only when the game has one); the right logo is the system's
-		     colored logo (white logo only as a fallback). Both keep the
+		     never touch either. The left logo is the system's colored logo
+		     (white logo only as a fallback); the right logo is the selected
+		     game's logo (only when the game has one). Both keep the
 		     3-column size (maxSize 0.20 x 0.07) in every grid size. With
 		     1 column they sit where the side games would be (the 3-column
-		     positions); with 5 columns there is only one of each: the game
-		     logo centered between columns 1 and 2, the system logo centered
+		     positions); with 5 columns there is only one of each: the system
+		     logo centered between columns 1 and 2, the game logo centered
 		     between columns 4 and 5. -->
 		<image name="logo-jogo" extra="true">
 			<path>{game:marquee}</path>
-			<pos>0.217 0.74</pos>
-			<pos ifSubset="gridColumns:1">0.217 0.74</pos>
-			<pos ifSubset="gridColumns:5">0.248 0.74</pos>
-			<pos ifSubset="gridColumns:1, aspect-ratio:4-3">0.2335 0.74</pos>
-			<pos ifSubset="gridColumns:3, aspect-ratio:4-3">0.2335 0.74</pos>
-			<pos ifSubset="gridColumns:5, aspect-ratio:4-3">0.2642 0.74</pos>
-			<pos ifSubset="gridColumns:1, aspect-ratio:1-1">0.2558 0.74</pos>
-			<pos ifSubset="gridColumns:3, aspect-ratio:1-1">0.2558 0.74</pos>
-			<pos ifSubset="gridColumns:5, aspect-ratio:1-1">0.2855 0.74</pos>
+			<pos>0.843 0.74</pos>
+			<pos ifSubset="gridColumns:1">0.843 0.74</pos>
+			<pos ifSubset="gridColumns:5">0.812 0.74</pos>
+			<pos ifSubset="gridColumns:1, aspect-ratio:4-3">0.8467 0.74</pos>
+			<pos ifSubset="gridColumns:3, aspect-ratio:4-3">0.8467 0.74</pos>
+			<pos ifSubset="gridColumns:5, aspect-ratio:4-3">0.8160 0.74</pos>
+			<pos ifSubset="gridColumns:1, aspect-ratio:1-1">0.8511 0.74</pos>
+			<pos ifSubset="gridColumns:3, aspect-ratio:1-1">0.8511 0.74</pos>
+			<pos ifSubset="gridColumns:5, aspect-ratio:1-1">0.8214 0.74</pos>
 			<origin>0.5 0.5</origin>
 			<maxSize>0.20 0.07</maxSize>
 			<linearSmooth>true</linearSmooth>
@@ -990,15 +990,15 @@ Structure:
 			<path>./auto/${system.theme}/_inc/mainlogo.svg</path>
 			<path>./systems/${system.theme}/_inc/logo-branco.svg</path>
 			<path>./auto/${system.theme}/_inc/logo-branco.svg</path>
-			<pos>0.843 0.74</pos>
-			<pos ifSubset="gridColumns:1">0.843 0.74</pos>
-			<pos ifSubset="gridColumns:5">0.812 0.74</pos>
-			<pos ifSubset="gridColumns:1, aspect-ratio:4-3">0.8467 0.74</pos>
-			<pos ifSubset="gridColumns:3, aspect-ratio:4-3">0.8467 0.74</pos>
-			<pos ifSubset="gridColumns:5, aspect-ratio:4-3">0.8160 0.74</pos>
-			<pos ifSubset="gridColumns:1, aspect-ratio:1-1">0.8511 0.74</pos>
-			<pos ifSubset="gridColumns:3, aspect-ratio:1-1">0.8511 0.74</pos>
-			<pos ifSubset="gridColumns:5, aspect-ratio:1-1">0.8214 0.74</pos>
+			<pos>0.217 0.74</pos>
+			<pos ifSubset="gridColumns:1">0.217 0.74</pos>
+			<pos ifSubset="gridColumns:5">0.248 0.74</pos>
+			<pos ifSubset="gridColumns:1, aspect-ratio:4-3">0.2335 0.74</pos>
+			<pos ifSubset="gridColumns:3, aspect-ratio:4-3">0.2335 0.74</pos>
+			<pos ifSubset="gridColumns:5, aspect-ratio:4-3">0.2642 0.74</pos>
+			<pos ifSubset="gridColumns:1, aspect-ratio:1-1">0.2558 0.74</pos>
+			<pos ifSubset="gridColumns:3, aspect-ratio:1-1">0.2558 0.74</pos>
+			<pos ifSubset="gridColumns:5, aspect-ratio:1-1">0.2855 0.74</pos>
 			<origin>0.5 0.5</origin>
 			<maxSize>0.20 0.07</maxSize>
 			<linearSmooth>true</linearSmooth>
