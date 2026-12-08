@@ -6,7 +6,9 @@
 	     games screen: the folder "opens" - tab and body start from the home
 	     screen position and slide to the left; then covers and texts appear
 	     (with the system tab hidden the tab keeps sliding left and out of
-	     the screen, and the folder stays full width from the start) -->
+	     the screen, and the folder stays full width from the start; with
+	     the home tabs hidden there is no tab to slide, so it stays hidden
+	     and the folder is already full width from the start) -->
 	<view name="system">
 		<image name="pasta-controle" extra="true">
 			<storyboard>
@@ -93,6 +95,19 @@
 			<storyboard ifSubset="gamesSystemTab:off, systemTabs:0, aspect-ratio:1-1">
 				<animation property="x" from="0" to="-0.1069" duration="350" mode="easeOut"/>
 			</storyboard>
+			<!-- Home tabs hidden (homeTabs:off): there is no tab on the home
+			     screen to slide from, so the tab stays hidden (from and to off
+			     screen, per aspect ratio) instead of sliding out. These come
+			     last so they replace the ones above. -->
+			<storyboard ifSubset="homeTabs:off">
+				<animation property="x" from="-0.06" to="-0.06" duration="350" mode="easeOut"/>
+			</storyboard>
+			<storyboard ifSubset="homeTabs:off, aspect-ratio:4-3">
+				<animation property="x" from="-0.0802" to="-0.0802" duration="350" mode="easeOut"/>
+			</storyboard>
+			<storyboard ifSubset="homeTabs:off, aspect-ratio:1-1">
+				<animation property="x" from="-0.1069" to="-0.1069" duration="350" mode="easeOut"/>
+			</storyboard>
 		</image>
 		<image name="pasta-aberta" extra="true">
 			<storyboard>
@@ -138,6 +153,11 @@
 			     this, the default animation would end at 0.06 and leave a black
 			     strip on the left edge once the static strip is gone. -->
 			<storyboard ifSubset="gamesSystemTab:off">
+				<animation property="x" from="0" to="0" duration="350" mode="easeOut"/>
+			</storyboard>
+			<!-- Home tabs hidden (homeTabs:off): same as above, the folder is
+			     already full width from the start, so it does not slide. -->
+			<storyboard ifSubset="homeTabs:off">
 				<animation property="x" from="0" to="0" duration="350" mode="easeOut"/>
 			</storyboard>
 		</image>

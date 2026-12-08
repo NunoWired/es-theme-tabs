@@ -90,6 +90,10 @@ MENU = {
     'subset.systemTabs': ['System tabs', 'Onglets des systèmes', 'Pestañas de sistemas',
                           'Abas dos sistemas', 'System-Tabs', 'Schede dei sistemi',
                           'システムのタブ', '시스템 탭', '系统选项卡'],
+    # Home screen: show or hide ALL system tabs (the selected one too)
+    'subset.homeTabs': ['Home screen tabs', "Onglets de l'écran d'accueil", 'Pestañas de la pantalla inicial',
+                        'Abas na tela inicial', 'Tabs auf dem Startbildschirm', 'Schede della schermata iniziale',
+                        'ホーム画面のタブ', '홈 화면 탭', '主屏幕选项卡'],
     # Games screen: how many game covers show per row (odd numbers only, so the
     # selected game stays in the middle)
     'subset.gridColumns': ['Grid columns', 'Colonnes de la grille', 'Columnas de la cuadrícula',
