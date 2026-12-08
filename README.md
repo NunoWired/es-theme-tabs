@@ -1,6 +1,6 @@
 Tabs - A folder-style theme for Batocera and Knulli handhelds
 =============================================================
-Version 1.0.17
+Version 1.0.18
 
 Theme by NunoWired.
 
@@ -59,6 +59,14 @@ In Batocera / Knulli: Main menu > User interface settings > Theme configuration.
   steering wheel (Wheel Games, green). They show with the "Folder image"
   option on Controller or Console, like the images above; with
   Silhouettes the silhouette art still shows instead.
+- **"Finalizados" and "Masterizados" collection folder images:** the two new
+  fixed collections below also have their own glossy 3D image inside the
+  folder, in the same style and in each collection's color: a laurel wreath
+  in a U shape (Finalizados, emerald green) and a royal crown, slightly
+  tilted (Masterizados, vivid gold). They show with the "Folder image"
+  option on Controller or Console, like the images above; with Silhouettes
+  there is no silhouette art for them yet, so they show no folder image
+  in that option.
 - **Game artwork:** 2D box, 3D box, title screen, screenshot or game logo.
 - **Info line: item 1/2/3:** what goes in the line below the game name (release year,
   genre, developer, publisher, players, rating, region, times played, time played,
@@ -167,6 +175,34 @@ the 9 languages (tab and logo in `systems/tools/_inc/`, made by
 `tools/gerar-pastas.py`). Before, it only had the color strip and used the
 default grey folder; the collection is now complete in the 9 languages too
 (Japanese, Korean and Chinese were missing).
+
+
+"Finalizados" and "Masterizados" collections
+--------------------------------------------
+The theme styles two fixed collections for the games the player has
+finished (Finalizados) and the games with all achievements earned
+(Masterizados): **Finalizados** (Completed in English) and **Masterizados**
+(Mastered in English), translated to the other languages — their tab,
+folder and logo are in `auto/Finalizados/_inc/` and
+`auto/Masterizados/_inc/`. The mechanism is the same as the "Ferramentas"
+collection above.
+
+The theme does NOT create the collections by itself: create each one in
+EmulationStation (Main menu > Game collection settings > Create new custom
+collection), name it exactly **Finalizados** and **Masterizados**, and add
+the games to it. The theme then shows each as its own entry on the home
+screen, with the translated name. The `collections.info` file at the theme
+root lists both collections so EmulationStation gives them their own
+entries instead of grouping them under "Collections".
+
+Each collection has its own glossy 3D image inside the folder
+(`controle.webp`, same style as the other collection images, in the
+collection's color): a laurel wreath in a U shape (Finalizados, emerald
+green) and a royal crown, slightly tilted as if about to crown the viewer
+(Masterizados, vivid gold). They show with the "Folder image" option on
+Controller or Console (the default is Controller); with Silhouettes there
+is no silhouette art for them yet, so they show no folder image in that
+option.
 
 
 Versioning and updates

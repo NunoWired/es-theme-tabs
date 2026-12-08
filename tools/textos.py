@@ -253,6 +253,14 @@ ABAS = {
                         'Brettspiele', 'Giochi da tavolo', 'ボードゲーム', '보드 게임', '棋盘游戏'],
     'auto/auto-favorites': ['Favorites', 'Favoris', 'Favoritos', 'Favoritos', 'Favoriten',
                             'Preferiti', 'お気に入り', '즐겨찾기', '收藏'],
+    # Fixed collections the user creates in EmulationStation with these names
+    # (see collections.info at the theme root): games the player has beaten
+    # (Finalizados) and games with all achievements earned (Masterizados).
+    # Translations proposed for this version — the user can correct them.
+    'auto/Finalizados': ['Completed', 'Terminés', 'Completados', 'Finalizados',
+                         'Durchgespielt', 'Completati', 'クリア済み', '클리어 완료', '已通关'],
+    'auto/Masterizados': ['Mastered', 'Maîtrisés', 'Dominados', 'Masterizados',
+                          'Gemeistert', 'Padroneggiati', 'マスター済み', '마스터 완료', '全成就'],
 }
 
 

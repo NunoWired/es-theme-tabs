@@ -71,6 +71,13 @@ SISTEMAS = {
     # a custom collection the user creates in EmulationStation with this name
     # (see collections.info at the theme root).
     'auto/Ferramentas':     ('Ferramentas',          '#00796b', BRANCO),
+    # Fixed collections the user creates in EmulationStation with these names
+    # (see collections.info at the theme root): games the player has beaten
+    # (Finalizados) and games with all achievements earned (Masterizados).
+    # Colors chosen for this version, distinct from every faixa already in
+    # the theme. See tools/textos.py ABAS for the translated names.
+    'auto/Finalizados':     ('Finalizados',          '#009e60', BRANCO),
+    'auto/Masterizados':    ('Masterizados',         '#e8a90c', BRANCO),
     # New genre collections (1.0.17): colors chosen for this version, distinct
     # from every faixa already in the theme. The ES genre key is the folder
     # name (auto-<key>); see tools/textos.py ABAS for the translated names.
