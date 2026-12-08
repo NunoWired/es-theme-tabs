@@ -2,7 +2,7 @@
 
 <!--
 theme name:     Tabs
-version:        1.0.18
+version:        1.0.19
 author:         NunoWired
 based on:       Retrofix Mini, by 20goto10 (CC BY-NC-SA 4.0)
 System      	Batocera, Knulli 5.41+
@@ -1471,7 +1471,7 @@ Structure:
 			     selected game stays in the middle. Base is 3, as before. -->
 			<autoLayout>3 1</autoLayout>
 			<autoLayout ifSubset="gridColumns:1">1 1</autoLayout>
-			<autoLayoutSelectedZoom>1.38</autoLayoutSelectedZoom>
+			<autoLayoutSelectedZoom>1.13</autoLayoutSelectedZoom>
 			<centerSelection>true</centerSelection>
 			<scrollLoop>true</scrollLoop>
 			<scrollDirection>horizontal</scrollDirection>
@@ -1528,22 +1528,29 @@ Structure:
 			     4:3 and 1:1 values are for 640 x 480 and 720 x 720 screens.
 			     With the system tab hidden the grid is wider, so the horizontal
 			     padding grows by the tab width (half per side, per column) and
-			     the covers keep the same size as with the tab shown. -->
-			<padding>70 112</padding>
-			<padding ifSubset="aspect-ratio:4-3">35 75</padding>
-			<padding ifSubset="aspect-ratio:1-1">39 112</padding>
-			<padding ifSubset="gamesSystemTab:off">83 112</padding>
-			<padding ifSubset="homeTabs:off">83 112</padding>
-			<padding ifSubset="gamesSystemTab:off, aspect-ratio:4-3">44 75</padding>
-			<padding ifSubset="homeTabs:off, aspect-ratio:4-3">44 75</padding>
-			<padding ifSubset="gamesSystemTab:off, aspect-ratio:1-1">52 112</padding>
-			<padding ifSubset="homeTabs:off, aspect-ratio:1-1">52 112</padding>
-			<padding ifSubset="gamesSystemTab:off, gridColumns:1">108 112</padding>
-			<padding ifSubset="homeTabs:off, gridColumns:1">108 112</padding>
-			<padding ifSubset="gamesSystemTab:off, gridColumns:1, aspect-ratio:4-3">61 75</padding>
-			<padding ifSubset="homeTabs:off, gridColumns:1, aspect-ratio:4-3">61 75</padding>
-			<padding ifSubset="gamesSystemTab:off, gridColumns:1, aspect-ratio:1-1">78 112</padding>
-			<padding ifSubset="homeTabs:off, gridColumns:1, aspect-ratio:1-1">78 112</padding>
+			     the covers keep the same size as with the tab shown.
+			     The selected tile has its OWN padding, smaller than the
+			     default tile's: the square cover is limited by the box width
+			     and the tall (2:3) cover by the box height, so a wider box
+			     grows only the square while a shorter box shrinks only the
+			     tall cover, and the tall cover never gets cut at the
+			     bottom. The default tile keeps the old padding, so the side
+			     covers stay exactly as before. -->
+			<padding>0 78</padding>
+			<padding ifSubset="aspect-ratio:4-3">21 57</padding>
+			<padding ifSubset="aspect-ratio:1-1">24 112</padding>
+			<padding ifSubset="gamesSystemTab:off">13 78</padding>
+			<padding ifSubset="homeTabs:off">13 78</padding>
+			<padding ifSubset="gamesSystemTab:off, aspect-ratio:4-3">30 57</padding>
+			<padding ifSubset="homeTabs:off, aspect-ratio:4-3">30 57</padding>
+			<padding ifSubset="gamesSystemTab:off, aspect-ratio:1-1">37 112</padding>
+			<padding ifSubset="homeTabs:off, aspect-ratio:1-1">37 112</padding>
+			<padding ifSubset="gamesSystemTab:off, gridColumns:1">38 78</padding>
+			<padding ifSubset="homeTabs:off, gridColumns:1">38 78</padding>
+			<padding ifSubset="gamesSystemTab:off, gridColumns:1, aspect-ratio:4-3">47 57</padding>
+			<padding ifSubset="homeTabs:off, gridColumns:1, aspect-ratio:4-3">47 57</padding>
+			<padding ifSubset="gamesSystemTab:off, gridColumns:1, aspect-ratio:1-1">62 112</padding>
+			<padding ifSubset="homeTabs:off, gridColumns:1, aspect-ratio:1-1">62 112</padding>
 			<imageSizeMode>maxSize</imageSizeMode>
 			<backgroundColor>00000000</backgroundColor>
 			<backgroundCornerSize>0 0</backgroundCornerSize>

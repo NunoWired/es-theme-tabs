@@ -1,6 +1,6 @@
 Tabs - A folder-style theme for Batocera and Knulli handhelds
 =============================================================
-Version 1.0.18
+Version 1.0.19
 
 Theme by NunoWired.
 
@@ -142,7 +142,11 @@ In Batocera / Knulli: Main menu > User interface settings > Theme configuration.
 - **Games screen layout:** the game name and the info lines now sit close to the
   bottom of the screen, and the covers are a bit smaller than in 1.0.2, so tall
   covers (for example Atari 2600) fit whole. The RetroAchievements and favorite
-  badges are also a bit smaller, both the same size.
+  badges are also a bit smaller, both the same size. In 1.0.19 the selected
+  cover is bigger: the selected tile has its own smaller padding, so a square
+  cover grows (360 to 434 px on a 16:9 screen) while a tall 2:3 cover gets
+  slightly smaller instead of being cut at the bottom; the side covers keep
+  their size. On 4:3 and 1:1 screens the cover sizes stay as before.
 - **Theme language:** see below.
 
 Languages: English, Français, Español, Português (Brasil), Deutsch, Italiano, 日本語, 한국어
