@@ -1,6 +1,6 @@
 Tabs - A folder-style theme for Batocera and Knulli handhelds
 =============================================================
-Version 1.0.7
+Version 1.0.8
 
 Theme by NunoWired.
 
@@ -124,7 +124,19 @@ To install or update the theme on the device, use the **Update Tabs Theme** tool
    entry in `roms/ports/gamelist.xml` and any old copy of the script in
    `roms/ports/`). After a successful update the tool also updates
    itself with the new `Update.Tabs.Theme.sh` from the release, so the
-   next update needs no manual copy. The result screen closes by itself
+   next update needs no manual copy.
+   After the theme, the tool also installs or updates **CoverSwap** in
+   Tools: it reads the installed CoverSwap version
+   (`/userdata/system/coverswap/coverswap.py`), checks the latest
+   CoverSwap release on GitHub, and when there is a newer version — or
+   when CoverSwap is not in Tools yet — it downloads the release and
+   installs it in Tools (app, launcher, images, gamelist entry), then
+   removes the old CoverSwap traces from Ports. Key files, config,
+   cache, frames and originals are never touched, and the iiDB key is
+   not handled here: the user adds it later inside the CoverSwap app
+   (first-run assistant). The two steps are independent: a failure in
+   one never stops the other, and the result screen reports each one
+   separately. The result screen closes by itself
    after a few seconds; the full log is at
    `/userdata/system/tema-tabs-update.log`. The tool lives in Tools: run
    it again any time a new version comes out.
