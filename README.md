@@ -1,6 +1,6 @@
 Tabs - A folder-style theme for Batocera and Knulli handhelds
 =============================================================
-Version 1.0.3
+Version 1.0.4
 
 Theme by NunoWired.
 
@@ -97,7 +97,10 @@ To update the theme on the device, use the **Update Tabs Theme** tool:
    checks the latest release on GitHub and, when there is a newer version,
    downloads it, checks that it really is a Tabs theme of that version,
    and only then deletes the old theme folder and moves the new one in.
-   There is NO backup of the theme on the device: the theme can always
+   Both steps are checked: if the old folder cannot be removed the
+   update stops before the move, and after the move the tool checks
+   that the new `theme.xml` and `VERSION` are in place before reporting
+   success. There is NO backup of the theme on the device: the theme can always
    be downloaded again from GitHub. A backup inside `/userdata/themes/`
    would become a second theme that EmulationStation may load instead
    of the new one. On every run the tool also deletes any stray
@@ -110,13 +113,21 @@ To update the theme on the device, use the **Update Tabs Theme** tool:
    `/userdata/system/tema-tabs-update.log`. The tool lives in Tools: run
    it again any time a new version comes out.
 
-   To update to version 1.0.3, copy the new `Update.Tabs.Theme.sh` once by
-   hand to `roms/tools/` (the older tool, in Ports, cannot update itself
-   or move itself to Tools); from 1.0.3 on the tool updates itself. On its
-   first run from Tools it removes the old Ports entry and the old Ports
-   copy by itself.
+   From 1.0.3 on the tool updates itself, so updating to a newer version
+   needs no manual copy: just run it from Tools. (To update to 1.0.3, the
+   new `Update.Tabs.Theme.sh` had to be copied once by hand to `roms/tools/`,
+   because the older tool, in Ports, could not update itself or move itself
+   to Tools; on its first run from Tools it removes the old Ports entry
+   and the old Ports copy by itself.)
 4. After an update, restart EmulationStation from its menu so the new
    theme loads.
+
+If an update fails, the tool says so on screen and in the log
+(`/userdata/system/tema-tabs-update.log`) — it never reports success
+without checking that the new `theme.xml` and `VERSION` are in place.
+If EmulationStation shows a broken or empty theme after a failed
+update, download the theme from GitHub and copy the folder to
+`/userdata/themes/` by hand, then restart EmulationStation.
 
 The port needs no login, so the repository must stay public.
 

@@ -7,6 +7,9 @@ For each system in the SISTEMAS table it creates, in the system's _inc folder:
              (read from bottom to top, like a book spine)
   pasta.svg  body of the selected system's folder, in the same color
   pasta-aberta.svg  wider body, for the games screen (open folder)
+  faixa.svg  solid strip in the system color, for the games screen when
+             the system tab is hidden: it fills the strip where the tab
+             was, so no dark strip is left on the left edge
 It also creates _inc/pastas/aba-padrao.svg and pasta-padrao.svg, used by
 systems that are not in the table, and _inc/assets/logo-tabs.svg.
 Collections (tools/textos.py, ABAS): aba-<lang>.svg with the translated name, and
@@ -106,6 +109,16 @@ def pasta(cor, largura=PASTA_L):
 </svg>
 '''
 
+def faixa(cor):
+    """Solid strip in the system color, for the games screen when the
+    system tab is hidden: it fills the strip where the tab was (same
+    size as the tab: ABA_L x ABA_A), so no dark strip is left on the
+    left edge. Square corners, so the strip is filled edge to edge."""
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{ABA_L}" height="{ABA_A}" viewBox="0 0 {ABA_L} {ABA_A}">
+  <rect x="0" y="0" width="{ABA_L}" height="{ABA_A}" fill="{cor}"/>
+</svg>
+'''
+
 def grava(caminho, conteudo):
     os.makedirs(os.path.dirname(caminho), exist_ok=True)
     with open(caminho, 'w', encoding='utf-8', newline='') as f:
@@ -139,10 +152,12 @@ for pasta_sis, (nome, cor, cor_texto) in TODOS.items():
     grava(os.path.join(base, 'aba.svg'), aba(nome, cor, cor_texto))
     grava(os.path.join(base, 'pasta.svg'), pasta(cor))
     grava(os.path.join(base, 'pasta-aberta.svg'), pasta(cor, ABERTA_L))
+    grava(os.path.join(base, 'faixa.svg'), faixa(cor))
 nome, cor, cor_texto = PADRAO
 grava(os.path.join(RAIZ, '_inc', 'pastas', 'aba-padrao.svg'), aba(nome, cor, cor_texto))
 grava(os.path.join(RAIZ, '_inc', 'pastas', 'pasta-padrao.svg'), pasta(cor))
 grava(os.path.join(RAIZ, '_inc', 'pastas', 'pasta-aberta-padrao.svg'), pasta(cor, ABERTA_L))
+grava(os.path.join(RAIZ, '_inc', 'pastas', 'faixa-padrao.svg'), faixa(cor))
 
 
 # "Tabs" logo (loading screens): one tab per system, in the table colors,
