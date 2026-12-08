@@ -2,7 +2,7 @@
 
 <!--
 theme name:     Tabs
-version:        1.0.12
+version:        1.0.13
 author:         NunoWired
 based on:       Retrofix Mini, by 20goto10 (CC BY-NC-SA 4.0)
 System      	Batocera, Knulli 5.41+
@@ -557,20 +557,27 @@ Structure:
 		<image name="pasta-controle" extra="true">
 			<!-- "Folder image" option: controller (iconic-es), console (Neutral) or
 			     controller line art (Carbon); the "-colorido" options only change the
-			     small logo at the top (see pasta-logo). arte.svg: the RetroAchievements
-			     collection's own art (trophy). Without the system's own file, a
+			     small logo at the top (see pasta-logo). A system or collection with
+			     its own controle.webp shows that 3D art first, in the Controller
+			     and Console options (a console.webp still wins for its own system);
+			     arte.svg is the fallback for collections that have it (the
+			     RetroAchievements trophy). Without the system's own file, a
 			     generic folder. -->
 			<path>./_inc/pastas/controle-padrao.webp</path>
-			<path ifSubset="folderArt:controles">./systems/${system.theme}/_inc/controle.webp</path>
-			<path ifSubset="folderArt:controles-colorido">./systems/${system.theme}/_inc/controle.webp</path>
-			<path ifSubset="folderArt:controles">./auto/${system.theme}/_inc/controle.webp</path>
-			<path ifSubset="folderArt:controles-colorido">./auto/${system.theme}/_inc/controle.webp</path>
 			<path ifSubset="folderArt:controles">./auto/${system.theme}/_inc/arte.svg</path>
 			<path ifSubset="folderArt:controles-colorido">./auto/${system.theme}/_inc/arte.svg</path>
-			<path ifSubset="folderArt:consoles">./systems/${system.theme}/_inc/console.webp</path>
-			<path ifSubset="folderArt:consoles-colorido">./systems/${system.theme}/_inc/console.webp</path>
+			<path ifSubset="folderArt:controles">./auto/${system.theme}/_inc/controle.webp</path>
+			<path ifSubset="folderArt:controles-colorido">./auto/${system.theme}/_inc/controle.webp</path>
+			<path ifSubset="folderArt:controles">./systems/${system.theme}/_inc/controle.webp</path>
+			<path ifSubset="folderArt:controles-colorido">./systems/${system.theme}/_inc/controle.webp</path>
 			<path ifSubset="folderArt:consoles">./auto/${system.theme}/_inc/arte.svg</path>
 			<path ifSubset="folderArt:consoles-colorido">./auto/${system.theme}/_inc/arte.svg</path>
+			<path ifSubset="folderArt:consoles">./auto/${system.theme}/_inc/controle.webp</path>
+			<path ifSubset="folderArt:consoles-colorido">./auto/${system.theme}/_inc/controle.webp</path>
+			<path ifSubset="folderArt:consoles">./systems/${system.theme}/_inc/controle.webp</path>
+			<path ifSubset="folderArt:consoles-colorido">./systems/${system.theme}/_inc/controle.webp</path>
+			<path ifSubset="folderArt:consoles">./systems/${system.theme}/_inc/console.webp</path>
+			<path ifSubset="folderArt:consoles-colorido">./systems/${system.theme}/_inc/console.webp</path>
 			<path ifSubset="folderArt:silhuetas">./systems/${system.theme}/_inc/silhueta.svg</path>
 			<path ifSubset="folderArt:silhuetas">./auto/${system.theme}/_inc/silhueta.svg</path>
 			<origin>0.5 0.5</origin>

@@ -1,6 +1,6 @@
 Tabs - A folder-style theme for Batocera and Knulli handhelds
 =============================================================
-Version 1.0.12
+Version 1.0.13
 
 Theme by NunoWired.
 
@@ -25,6 +25,19 @@ In Batocera / Knulli: Main menu > User interface settings > Theme configuration.
 
 - **Folder image:** controllers, consoles or controller silhouettes, each with the white
   logo, and controllers or consoles with the colored logo.
+- **Collection folder images:** the collections All Games, Never Played,
+  2 Players, 4 Players, Tools, Ports and RetroAchievements now have their
+  own glossy 3D image inside the folder (`controle.webp`, same style as the
+  3D stars of the Favorites collection, each in its collection's color):
+  a gamepad (All Games, slate blue-grey), an hourglass (Never Played, rust
+  brown), two gamepads side by side, slightly overlapping (2 Players,
+  purple), four gamepads (4 Players, olive), a wrench (Tools, green — the
+  same image for the native Tools system and the Ferramentas collection),
+  a game cartridge (Ports, teal-green) and a trophy (RetroAchievements,
+  dark blue). They show with the "Folder image" option on Controller or
+  Console (the default is Controller); with Silhouettes the silhouette art
+  still shows instead. The RetroAchievements 3D trophy replaces the flat
+  trophy art (`arte.svg`) in the Controller and Console options.
 - **Game artwork:** 2D box, 3D box, title screen, screenshot or game logo.
 - **Info line: item 1/2/3:** what goes in the line below the game name (release year,
   genre, developer, publisher, players, rating, region, times played, time played,
@@ -259,6 +272,11 @@ Credits:
   `_inc/pastas/controle-padrao.webp`) are taken unmodified from the
   [iconic-es](https://github.com/Delgan/iconic-es) theme by Delgan, released under
   [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+- The 3D collection images (`auto/auto-allgames/`, `auto/auto-neverplayed/`,
+  `auto/auto-at2players/`, `auto/auto-at4players/` and
+  `auto/auto-retroachievements/_inc/controle.webp`, `systems/tools/_inc/controle.webp`,
+  `systems/ports/_inc/controle.webp` and the copy in `auto/Ferramentas/_inc/`) were
+  made for this theme.
 - Controller line art (`systems/*/_inc/silhueta.svg`, `auto/*/_inc/silhueta.svg`, "Controller
   silhouettes" option) is taken from the [Carbon](https://github.com/fabricecaruso/es-theme-carbon)
   theme by Rookervik (Eric Hettervik), based on "simple" by Nils Bonenberger, licensed under
