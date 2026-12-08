@@ -8,7 +8,11 @@
 	     (with the system tab hidden the tab keeps sliding left and out of
 	     the screen, and the folder stays full width from the start; with
 	     the home tabs hidden there is no tab to slide, so it stays hidden
-	     and the folder is already full width from the start) -->
+	     and the folder is already full width from the start).
+	     With the "Tab side" option on Right everything mirrors: the tab
+	     slides right (to the right corner, or out of the screen when
+	     hidden) and the folder does not slide at all (it is already on
+	     the left at 0 from the start). -->
 	<view name="system">
 		<image name="pasta-controle" extra="true">
 			<storyboard>
@@ -108,6 +112,94 @@
 			<storyboard ifSubset="homeTabs:off, aspect-ratio:1-1">
 				<animation property="x" from="-0.1069" to="-0.1069" duration="350" mode="easeOut"/>
 			</storyboard>
+			<!-- Tab side Right: the tab slides right instead of left (to the
+			     right corner, or out of the screen when hidden); same start
+			     positions, mirrored. These come last so they replace the ones
+			     above. -->
+			<storyboard ifSubset="tabsSide:right">
+				<animation property="x" from="0.76" to="0.94" duration="350" mode="easeOut"/>
+			</storyboard>
+			<storyboard ifSubset="tabsSide:right, aspect-ratio:4-3">
+				<animation property="x" from="0.6792" to="0.9198" duration="350" mode="easeOut"/>
+			</storyboard>
+			<storyboard ifSubset="tabsSide:right, aspect-ratio:1-1">
+				<animation property="x" from="0.6793" to="0.8931" duration="350" mode="easeOut"/>
+			</storyboard>
+			<storyboard ifSubset="tabsSide:right, systemTabs:2">
+				<animation property="x" from="0.82" to="0.94" duration="350" mode="easeOut"/>
+			</storyboard>
+			<storyboard ifSubset="tabsSide:right, systemTabs:2, aspect-ratio:4-3">
+				<animation property="x" from="0.7594" to="0.9198" duration="350" mode="easeOut"/>
+			</storyboard>
+			<storyboard ifSubset="tabsSide:right, systemTabs:2, aspect-ratio:1-1">
+				<animation property="x" from="0.6793" to="0.8931" duration="350" mode="easeOut"/>
+			</storyboard>
+			<storyboard ifSubset="tabsSide:right, systemTabs:1">
+				<animation property="x" from="0.88" to="0.94" duration="350" mode="easeOut"/>
+			</storyboard>
+			<storyboard ifSubset="tabsSide:right, systemTabs:1, aspect-ratio:4-3">
+				<animation property="x" from="0.8396" to="0.9198" duration="350" mode="easeOut"/>
+			</storyboard>
+			<storyboard ifSubset="tabsSide:right, systemTabs:1, aspect-ratio:1-1">
+				<animation property="x" from="0.7862" to="0.8931" duration="350" mode="easeOut"/>
+			</storyboard>
+			<storyboard ifSubset="tabsSide:right, systemTabs:0">
+				<animation property="x" from="0.94" to="0.94" duration="350" mode="easeOut"/>
+			</storyboard>
+			<!-- systemTabs:0 has a single aspect-independent base storyboard
+			     (0->0 in all aspects), but the mirror depends on the aspect
+			     (1 - tab width): one variant per aspect is needed here. -->
+			<storyboard ifSubset="tabsSide:right, systemTabs:0, aspect-ratio:4-3">
+				<animation property="x" from="0.9198" to="0.9198" duration="350" mode="easeOut"/>
+			</storyboard>
+			<storyboard ifSubset="tabsSide:right, systemTabs:0, aspect-ratio:1-1">
+				<animation property="x" from="0.8931" to="0.8931" duration="350" mode="easeOut"/>
+			</storyboard>
+			<storyboard ifSubset="tabsSide:right, gamesSystemTab:off">
+				<animation property="x" from="0.76" to="1" duration="350" mode="easeOut"/>
+			</storyboard>
+			<storyboard ifSubset="tabsSide:right, gamesSystemTab:off, aspect-ratio:4-3">
+				<animation property="x" from="0.6792" to="1" duration="350" mode="easeOut"/>
+			</storyboard>
+			<storyboard ifSubset="tabsSide:right, gamesSystemTab:off, aspect-ratio:1-1">
+				<animation property="x" from="0.6793" to="1" duration="350" mode="easeOut"/>
+			</storyboard>
+			<storyboard ifSubset="tabsSide:right, gamesSystemTab:off, systemTabs:2">
+				<animation property="x" from="0.82" to="1" duration="350" mode="easeOut"/>
+			</storyboard>
+			<storyboard ifSubset="tabsSide:right, gamesSystemTab:off, systemTabs:2, aspect-ratio:4-3">
+				<animation property="x" from="0.7594" to="1" duration="350" mode="easeOut"/>
+			</storyboard>
+			<storyboard ifSubset="tabsSide:right, gamesSystemTab:off, systemTabs:2, aspect-ratio:1-1">
+				<animation property="x" from="0.6793" to="1" duration="350" mode="easeOut"/>
+			</storyboard>
+			<storyboard ifSubset="tabsSide:right, gamesSystemTab:off, systemTabs:1">
+				<animation property="x" from="0.88" to="1" duration="350" mode="easeOut"/>
+			</storyboard>
+			<storyboard ifSubset="tabsSide:right, gamesSystemTab:off, systemTabs:1, aspect-ratio:4-3">
+				<animation property="x" from="0.8396" to="1" duration="350" mode="easeOut"/>
+			</storyboard>
+			<storyboard ifSubset="tabsSide:right, gamesSystemTab:off, systemTabs:1, aspect-ratio:1-1">
+				<animation property="x" from="0.7862" to="1" duration="350" mode="easeOut"/>
+			</storyboard>
+			<storyboard ifSubset="tabsSide:right, gamesSystemTab:off, systemTabs:0">
+				<animation property="x" from="0.94" to="1" duration="350" mode="easeOut"/>
+			</storyboard>
+			<storyboard ifSubset="tabsSide:right, gamesSystemTab:off, systemTabs:0, aspect-ratio:4-3">
+				<animation property="x" from="0.9198" to="1" duration="350" mode="easeOut"/>
+			</storyboard>
+			<storyboard ifSubset="tabsSide:right, gamesSystemTab:off, systemTabs:0, aspect-ratio:1-1">
+				<animation property="x" from="0.8931" to="1" duration="350" mode="easeOut"/>
+			</storyboard>
+			<storyboard ifSubset="tabsSide:right, homeTabs:off">
+				<animation property="x" from="1" to="1" duration="350" mode="easeOut"/>
+			</storyboard>
+			<storyboard ifSubset="tabsSide:right, homeTabs:off, aspect-ratio:4-3">
+				<animation property="x" from="1" to="1" duration="350" mode="easeOut"/>
+			</storyboard>
+			<storyboard ifSubset="tabsSide:right, homeTabs:off, aspect-ratio:1-1">
+				<animation property="x" from="1" to="1" duration="350" mode="easeOut"/>
+			</storyboard>
 		</image>
 		<image name="pasta-aberta" extra="true">
 			<storyboard>
@@ -158,6 +250,11 @@
 			<!-- Home tabs hidden (homeTabs:off): same as above, the folder is
 			     already full width from the start, so it does not slide. -->
 			<storyboard ifSubset="homeTabs:off">
+				<animation property="x" from="0" to="0" duration="350" mode="easeOut"/>
+			</storyboard>
+			<!-- Tab side Right: the folder is already on the left at 0 from the
+			     start, so it does not slide at all (same as hidden above). -->
+			<storyboard ifSubset="tabsSide:right">
 				<animation property="x" from="0" to="0" duration="350" mode="easeOut"/>
 			</storyboard>
 		</image>

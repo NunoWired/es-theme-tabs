@@ -1,6 +1,6 @@
 Tabs - A folder-style theme for Batocera and Knulli handhelds
 =============================================================
-Version 1.0.11
+Version 1.0.12
 
 Theme by NunoWired.
 
@@ -31,6 +31,13 @@ In Batocera / Knulli: Main menu > User interface settings > Theme configuration.
   last played or nothing). Empty items are skipped.
 - **Folder statistics:** shows or hides the home screen lines about what was played
   (games played, most played, time played, last played).
+- **Game count:** shows or hides the game count of each system on the home
+  screen ("Total: N games"; shown is the default). Some people have only a
+  few games and prefer that small number not to be shown. Hiding it also
+  hides the "played of total" line, which would give the total away. The
+  favorites count is not hidden: it is not the system game count.
+  **Folder statistics** above stays as it is — it hides the four "played"
+  lines, this one hides the count itself.
 - **System tabs:** how many extra system tabs show on the home screen to the left of
   the selected one (3, 2, 1 or 0; 3 is the current look). Fewer tabs leave more room
   for the folder; with 0 only the selected tab shows. The folder contents (system
@@ -42,6 +49,18 @@ In Batocera / Knulli: Main menu > User interface settings > Theme configuration.
   screen, like **System tab on games screen** off — and on entry the tab
   does not slide out (there is no tab on the home screen to slide from),
   it simply stays hidden while the folder is already full width.
+- **Tab side:** the system tabs can now sit on the right side of the home
+  screen instead of the left (left is the default). With the tabs on the
+  right, the folder stays on the left, the top icons move to the left in
+  reverse order, the controller/console image moves to the left and the
+  system info to the right; the text itself does not move or mirror, only
+  its position changes. The tab count (0–3) still applies, with the extra
+  tabs now extending to the right of the selected tab; on entry the tab
+  slides right and out of the screen, mirroring the left-side movement.
+  The options to hide the tabs (home screen tabs, system tab on games
+  screen) keep working in the mirrored layout. One cosmetic detail: the
+  tab keeps its rounded corners on the left edge (its inner edge in the
+  mirror), because flipping it would mirror the system name written on it.
 - **Video delay on games screen:** how long to wait before the game video starts
   (15, 10, 5, 2 or 1 seconds, or off; 15 seconds is the default for new installs —
   users who already picked a value keep it). **Animations**,
@@ -97,6 +116,13 @@ theme then shows it as its own entry on the home screen, with the translated
 name. The `collections.info` file at the theme root lists the collection so
 EmulationStation gives it its own entry instead of grouping it under
 "Collections".
+
+The native **Tools** system (`roms/tools/`) now has the same art as this
+collection: a teal tab and folder and the white wrench logo, translated to
+the 9 languages (tab and logo in `systems/tools/_inc/`, made by
+`tools/gerar-pastas.py`). Before, it only had the color strip and used the
+default grey folder; the collection is now complete in the 9 languages too
+(Japanese, Korean and Chinese were missing).
 
 
 Versioning and updates
