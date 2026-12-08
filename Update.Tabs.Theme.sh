@@ -1,7 +1,8 @@
 #!/bin/sh
 # Update Tabs Theme — Batocera / Knulli. Run it from the Tools menu.
 #
-# This is the updater tool for the Tabs theme: no SSH, no terminal.
+# This is the updater and installer tool for the Tabs theme: no SSH,
+# no terminal.
 #
 # How to use:
 #   1. Download this file:
@@ -12,14 +13,18 @@
 #      "Update Tabs Theme" entry shows up in Tools.
 #   4. Open Tools > Update Tabs Theme and wait. It checks the latest
 #      Tabs theme release on GitHub and, when there is a newer version,
-#      downloads it and replaces the installed theme. At the end it
+#      downloads it and installs it — replacing the installed theme,
+#      when there is one. At the end it
 #      shows the result for a few seconds and closes BY ITSELF — it
 #      never waits for a keypress, because a handheld has no keyboard.
 #      This tool lives in Tools: run it again any time a new version
 #      comes out.
 #
 # What it does:
-#   - finds the installed Tabs theme in /userdata/themes/
+#   - finds the installed Tabs theme in /userdata/themes/; when there
+#     is none (the folder was deleted, or it is broken — no valid
+#     theme.xml on top), it installs the latest release from scratch
+#     into /userdata/themes/es-theme-tabs instead of stopping
 #   - reads its VERSION file (a theme from before versioning counts
 #     as 0.0.0)
 #   - checks the latest release on the normal GitHub web page
@@ -31,7 +36,9 @@
 #     checks that it really is a Tabs theme of that version, and only
 #     then swaps the folders by RENAME only: the old folder is moved
 #     aside to a staging folder outside /userdata/themes/, and the
-#     new one is moved in. A rename never deletes contents, so it
+#     new one is moved in (on a fresh install there is no old folder
+#     to move aside: the new one just goes in). A rename never
+#     deletes contents, so it
 #     works even while EmulationStation keeps files open — and it
 #     has to: EmulationStation keeps one controle.webp open per _inc
 #     folder while the Tabs theme is loaded, and /userdata is a FUSE
@@ -63,8 +70,8 @@
 #     system it runs in (roms/tools/gamelist.xml when run from
 #     Tools), with a backup, so it shows up as "Update Tabs Theme"
 #   - logs everything to /userdata/system/tema-tabs-update.log
-# After an update, restart EmulationStation from its menu so the new
-# theme loads. The updater never restarts it by itself.
+# After an update or an install, restart EmulationStation from its menu
+# so the new theme loads. The updater never restarts it by itself.
 #
 # NOTE on the executable bit: files copied to the device over the
 # network share arrive without the executable bit (Batocera's Samba
@@ -433,7 +440,7 @@ game_block() {
 	<game>
 		<path>./Update.Tabs.Theme.sh</path>
 		<name>Update Tabs Theme</name>
-		<desc>Updates the Tabs theme to the latest release on GitHub, when a new version is available. After updating, restart EmulationStation for the new theme to load.</desc>
+		<desc>Installs or updates the Tabs theme to the latest release on GitHub. After installing or updating, restart EmulationStation for the new theme to load.</desc>
 		<developer>NunoWired</developer>
 		<genre>Tool</genre>
 		<players>1</players>
@@ -626,12 +633,25 @@ main() {
         erro_sair "tar was not found on this device. Cannot unpack the theme."
     fi
 
-    # 3. Find the installed Tabs theme.
+    # 3. Find the installed Tabs theme. When there is none — the
+    #    folder was deleted, or it exists but has no valid theme.xml
+    #    on top (a broken install, like the 1.0.3/1.0.4 nesting) —
+    #    install from scratch into the default folder instead of
+    #    stopping: this tool is the installer too, not only the
+    #    updater.
     THEME_DIR=$(find_theme_dir) || THEME_DIR=""
+    INSTALAR=0
     if [ -z "$THEME_DIR" ]; then
-        erro_sair "the Tabs theme was not found under $THEMES_DIR. Install the theme first (see the README)."
+        THEME_DIR="$THEMES_DIR/es-theme-tabs"
+        INSTALAR=1
+        if [ -d "$THEME_DIR" ]; then
+            echo "Theme folder $THEME_DIR exists, but it has no valid theme.xml on top (broken install). It will be moved aside and replaced."
+        else
+            echo "Tabs theme is not installed. Installing it into $THEME_DIR."
+        fi
+    else
+        echo "Theme found: $THEME_DIR"
     fi
-    echo "Theme found: $THEME_DIR"
 
     # 3b. Delete any stray backup from the themes folder (see above).
     limpar_backups_perdidos
@@ -679,7 +699,11 @@ main() {
         resumo_final 0 "Tabs theme is already on the latest version ($INSTALLED)."
         exit 0
     fi
-    echo "A new version is available: $NOVA_VERSAO (installed: $INSTALLED)."
+    if [ "$INSTALAR" -eq 1 ]; then
+        echo "Installing the latest version: $NOVA_VERSAO."
+    else
+        echo "A new version is available: $NOVA_VERSAO (installed: $INSTALLED)."
+    fi
 
     # 8. Download the release tarball to a temp folder (next to the
     #    themes, so the swap below stays on the same filesystem).
@@ -751,45 +775,79 @@ main() {
     #     limpar_staging_antigo).
     echo "Installing version $NOVA_VERSAO..."
     STAGING="$USERDATA/system/.tabs-old.$$"
-    if ! mv "$THEME_DIR" "$STAGING"; then
-        rm -rf "$TMP"
-        erro_sair "could not move the old theme folder aside ($THEME_DIR). The update was stopped and the installed theme was NOT changed. Please restart EmulationStation, check the device and run Update Tabs Theme again."
+    # Move the old (or broken) theme aside first — but only when the
+    # folder exists at all. On a fresh install there is nothing to
+    # move aside, and the new folder goes straight in.
+    if [ -d "$THEME_DIR" ]; then
+        if ! mv "$THEME_DIR" "$STAGING"; then
+            rm -rf "$TMP"
+            erro_sair "could not move the old theme folder aside ($THEME_DIR). The update was stopped and the installed theme was NOT changed. Please restart EmulationStation, check the device and run Update Tabs Theme again."
+        fi
     fi
     if ! mv "$SRC" "$THEME_DIR"; then
         # The new theme could not be moved in: put the old one back,
-        # so the device is not left without a theme.
-        mv "$STAGING" "$THEME_DIR" 2>/dev/null
+        # so the device is not left without a theme. On a fresh
+        # install there is nothing to put back.
+        _tinha_antigo=0
+        if [ -d "$STAGING" ]; then
+            _tinha_antigo=1
+            mv "$STAGING" "$THEME_DIR" 2>/dev/null
+        fi
         rm -rf "$TMP"
+        if [ "$_tinha_antigo" -eq 0 ]; then
+            erro_sair "could not install the new theme. Nothing was installed. Please check the device and run Update Tabs Theme again." "No theme is installed on the device yet."
+        fi
         erro_sair "could not install the new theme. The update was stopped and the old theme was put back when possible. Please restart EmulationStation, check the device and run Update Tabs Theme again." "The old theme was put back when possible; if EmulationStation shows a broken theme, download the theme from GitHub and install it by hand."
     fi
     rm -rf "$TMP"
     _versao_instalada=$(head -n 1 "$THEME_DIR/VERSION" 2>/dev/null | tr -d '[:space:]')
     if [ ! -f "$THEME_DIR/theme.xml" ] || [ "$(ver_cmp "$_versao_instalada" "$NOVA_VERSAO")" -ne 0 ]; then
         # The new theme is not in place: move it aside (renames only
-        # — never rm -rf a theme folder) and put the old one back.
+        # — never rm -rf a theme folder) and put the old one back,
+        # when there was one. On a fresh install there is nothing
+        # to put back.
         _mau="$USERDATA/system/.tabs-bad.$$"
         mv "$THEME_DIR" "$_mau" 2>/dev/null
-        mv "$STAGING" "$THEME_DIR" 2>/dev/null
+        _tinha_antigo=0
+        if [ -d "$STAGING" ]; then
+            _tinha_antigo=1
+            mv "$STAGING" "$THEME_DIR" 2>/dev/null
+        fi
+        if [ "$_tinha_antigo" -eq 0 ]; then
+            erro_sair "the new theme was not installed correctly (theme.xml is missing or the version in $THEME_DIR is not $NOVA_VERSAO). Nothing was installed. Please check the device and run Update Tabs Theme again." "No theme is installed on the device yet."
+        fi
         erro_sair "the new theme was not installed correctly (theme.xml is missing or the version in $THEME_DIR is not $NOVA_VERSAO). The theme was NOT updated. Please restart EmulationStation, check the device and run Update Tabs Theme again." "The old theme was put back when possible; if EmulationStation shows a broken theme, download the theme from GitHub and install it by hand."
     fi
     # The old theme is now in staging: try to delete it, but do not
     # fail the update if it is still locked — EmulationStation still
     # has its controle.webp files open until it restarts with the new
     # theme. The next run deletes it (see limpar_staging_antigo).
-    if rm -rf "$STAGING" 2>/dev/null; then
-        echo "Removed the old theme from $STAGING."
-    else
-        echo "NOTE: the old theme is still in $STAGING (EmulationStation still has its files open); it will be deleted on the next run, after EmulationStation restarts with the new theme."
+    if [ -d "$STAGING" ]; then
+        if rm -rf "$STAGING" 2>/dev/null; then
+            echo "Removed the old theme from $STAGING."
+        else
+            echo "NOTE: the old theme is still in $STAGING (EmulationStation still has its files open); it will be deleted on the next run, after EmulationStation restarts with the new theme."
+        fi
     fi
     echo "Installed version $NOVA_VERSAO in $THEME_DIR (no backup kept: the theme can always be downloaded again from GitHub)."
     printf '%s\n%s\n' "$NOVA_VERSAO" "$THEME_DIR/Update.Tabs.Theme.sh" > "$_UPDATE_FILE" 2>/dev/null || true
-    resumo_final 0 "Tabs theme updated to $NOVA_VERSAO!
+    if [ "$INSTALAR" -eq 1 ]; then
+        resumo_final 0 "Tabs theme installed (version $NOVA_VERSAO)!
 
 Please restart EmulationStation from its menu
 so the new theme loads.
 
 No backup was kept on the device: the theme
 can always be downloaded again from GitHub."
+    else
+        resumo_final 0 "Tabs theme updated to $NOVA_VERSAO!
+
+Please restart EmulationStation from its menu
+so the new theme loads.
+
+No backup was kept on the device: the theme
+can always be downloaded again from GitHub."
+    fi
     exit 0
 }
 
