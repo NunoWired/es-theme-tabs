@@ -5,6 +5,12 @@ Usage:  python tools/gerar-pastas.py      (needs the fonttools package)
 For each system in the SISTEMAS table it creates, in the system's _inc folder:
   aba.svg    narrow, tall tab in the system color, with the name rotated
              (read from bottom to top, like a book spine)
+  aba-direita.svg  same tab rotated 180 degrees around its center (38.5,
+             360), for the "Tabs side: Right" mode: the rounded corners
+             move to the outer (right) edge, the dark stripe to the inner
+             (left) edge, and the name reads top to bottom, facing into
+             the theme. Every aba*.svg gets its aba-direita*.svg mirror
+             (aba.svg, aba-<lang>.svg and aba-padrao.svg alike).
   pasta.svg  body of the selected system's folder, in the same color
   pasta-aberta.svg  wider body, for the games screen (open folder)
 It also creates _inc/pastas/aba-padrao.svg and pasta-padrao.svg, used by
@@ -99,6 +105,17 @@ def aba(nome, cor, cor_texto, f=fonte):
 </svg>
 '''
 
+def aba_direita(nome, cor, cor_texto, f=fonte):
+    """Mirror of aba(): the same tab rotated 180 degrees around its center
+    (38.5, 360), for the "Tabs side: Right" mode. Wraps the output of aba()
+    in <g transform="rotate(180 38.5 360)">...</g> by textual insertion, so
+    the inner content stays byte-identical to the normal tab."""
+    svg = aba(nome, cor, cor_texto, f)
+    i = svg.index('>', svg.index('<svg')) + 1
+    j = svg.rindex('</svg>')
+    return (svg[:i] + '\n  <g transform="rotate(180 38.5 360)">' + svg[i:j]
+            + '  </g>\n' + svg[j:])
+
 def pasta(cor, largura=PASTA_L):
     r = RAIO * 2
     forma = (f'M0 0 H{largura - r} Q{largura} 0 {largura} {r} V{PASTA_A - r} '
@@ -145,10 +162,12 @@ TODOS['systems/tools'] = ('Tools', '#00796b', BRANCO)
 for pasta_sis, (nome, cor, cor_texto) in TODOS.items():
     base = os.path.join(RAIZ, pasta_sis, '_inc')
     grava(os.path.join(base, 'aba.svg'), aba(nome, cor, cor_texto))
+    grava(os.path.join(base, 'aba-direita.svg'), aba_direita(nome, cor, cor_texto))
     grava(os.path.join(base, 'pasta.svg'), pasta(cor))
     grava(os.path.join(base, 'pasta-aberta.svg'), pasta(cor, ABERTA_L))
 nome, cor, cor_texto = PADRAO
 grava(os.path.join(RAIZ, '_inc', 'pastas', 'aba-padrao.svg'), aba(nome, cor, cor_texto))
+grava(os.path.join(RAIZ, '_inc', 'pastas', 'aba-padrao-direita.svg'), aba_direita(nome, cor, cor_texto))
 grava(os.path.join(RAIZ, '_inc', 'pastas', 'pasta-padrao.svg'), pasta(cor))
 grava(os.path.join(RAIZ, '_inc', 'pastas', 'pasta-aberta-padrao.svg'), pasta(cor, ABERTA_L))
 
@@ -316,6 +335,7 @@ for pasta_sis, nomes in ABAS.items():
             pulados.add(codigo)
             continue
         grava(os.path.join(base, f'aba-{codigo}.svg'), aba(nome, cor, cor_texto, f))
+        grava(os.path.join(base, f'aba-direita-{codigo}.svg'), aba_direita(nome, cor, cor_texto, f))
         if pasta_sis in ('auto/auto-favorites', 'auto/auto-retroachievements', 'auto/Ferramentas'):
             if pasta_sis == 'auto/auto-favorites':
                 logo = logo_favoritos(nome, f)
@@ -341,6 +361,7 @@ for codigo, nome in zip(CODIGOS, ABAS['auto/Ferramentas']):
     if f is None:
         continue
     grava(os.path.join(base_tools, f'aba-{codigo}.svg'), aba(nome, cor_tools, cor_texto_tools, f))
+    grava(os.path.join(base_tools, f'aba-direita-{codigo}.svg'), aba_direita(nome, cor_tools, cor_texto_tools, f))
     logo = logo_icone(nome, f, CHAVE, 'Ferramentas collection')
     grava(os.path.join(base_tools, f'logo-branco-{codigo}.svg'), logo)
     if codigo == 'en':
