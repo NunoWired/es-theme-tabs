@@ -1,6 +1,6 @@
 Tabs - A folder-style theme for Batocera and Knulli handhelds
 =============================================================
-Version 1.0.14
+Version 1.0.15
 
 Theme by NunoWired.
 
@@ -40,6 +40,21 @@ In Batocera / Knulli: Main menu > User interface settings > Theme configuration.
   silhouette art still shows instead. The RetroAchievements 3D trophy
   replaces the flat trophy art (`arte.svg`) in the Controller and Console
   options.
+- **Genre collection folder images:** the 19 genre collections now have
+  their own glossy 3D image inside the folder too, in the same style and
+  in each collection's color: a lightning bolt (Action, dark red), a
+  compass (Adventure, green), a boxing glove (Beat 'em Up, petrol blue),
+  a bare fist (Fighting, magenta), a light gun (Lightgun, blue-purple), a
+  classic pinball machine (Pinball, teal-green), a mushroom (Platform,
+  purple), a puzzle piece (Puzzle, olive), a Formula 1 car (Racing, steel
+  blue), a mirror (Reflection, crimson), a 20-sided die (RPG, green), a
+  spaceship (Shoot 'em Up, purple), a target with crosshair (Shooter,
+  gold), a rotary knob (Spinner Games, cyan), a soccer ball (Sports,
+  magenta), a chess king (Strategy, olive green), a trackball (Trackball
+  Games, dark blue), an arcade joystick (Vertical Arcade, red) and a
+  steering wheel (Wheel Games, green). They show with the "Folder image"
+  option on Controller or Console, like the images above; with
+  Silhouettes the silhouette art still shows instead.
 - **Game artwork:** 2D box, 3D box, title screen, screenshot or game logo.
 - **Info line: item 1/2/3:** what goes in the line below the game name (release year,
   genre, developer, publisher, players, rating, region, times played, time played,
