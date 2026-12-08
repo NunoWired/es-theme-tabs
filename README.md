@@ -1,6 +1,6 @@
 Tabs - A folder-style theme for Batocera and Knulli handhelds
 =============================================================
-Version 1.0.9
+Version 1.0.10
 
 Theme by NunoWired.
 
@@ -35,6 +35,13 @@ In Batocera / Knulli: Main menu > User interface settings > Theme configuration.
   the selected one (3, 2, 1 or 0; 3 is the current look). Fewer tabs leave more room
   for the folder; with 0 only the selected tab shows. The folder contents (system
   image and info) shift to stay centered in the folder as the tabs change.
+- **Home screen tabs:** shows or hides ALL system tabs on the home screen
+  (shown is the default). When hidden, only the selected system's folder
+  shows, full width, with its contents centered; **System tabs** then has no
+  visible effect. Hiding the home tabs also hides the tab on the games
+  screen, like **System tab on games screen** off — and on entry the tab
+  does not slide out (there is no tab on the home screen to slide from),
+  it simply stays hidden while the folder is already full width.
 - **Video delay on games screen:** how long to wait before the game video starts
   (15, 10, 5, 2 or 1 seconds, or off; 15 seconds is the default for new installs —
   users who already picked a value keep it). **Animations**,
@@ -49,6 +56,18 @@ In Batocera / Knulli: Main menu > User interface settings > Theme configuration.
   On entry the tab keeps sliding left and out of the screen, over the left
   game's cover, while the folder is already full width from the start, so no
   black gap appears while the tab slides.
+- **Rounded game covers:** the covers in the grid now have rounded corners
+  with the same radius as the iiDB system frames (platform_border) that
+  CoverSwap pastes on framed covers, so framed and unframed covers look
+  identical in the grid. The radius (0.05, a fraction of the cover side)
+  is an estimate — no frame image could be measured without an iiDB key —
+  compare framed and unframed covers side by side and adjust the single
+  `roundCorners` value in `theme.xml` (`gridtile.image`) if needed. The
+  selected cover keeps the same radius, the tile video inherits it, and the
+  "no image" icon stays square. Logos and marquees are not rounded. 3D box
+  art has empty corners, so the rounding does not change it visibly.
+- **Top right icons:** the order is now clock, network, battery icon,
+  battery percentage (left to right) on both screens.
 - **Games screen layout:** the game name and the info lines now sit close to the
   bottom of the screen, and the covers are a bit smaller than in 1.0.2, so tall
   covers (for example Atari 2600) fit whole. The RetroAchievements and favorite

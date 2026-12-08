@@ -33,6 +33,7 @@
 		<stats.on>Shown</stats.on>
 		<stats.off>Hidden</stats.off>
 		<subset.systemTabs>System tabs</subset.systemTabs>
+		<subset.homeTabs>Home screen tabs</subset.homeTabs>
 		<subset.gridColumns>Grid columns</subset.gridColumns>
 		<subset.gamesSystemTab>System tab on games screen</subset.gamesSystemTab>
 		<subset.aspectRatio>Theme screen ratio</subset.aspectRatio>
@@ -93,6 +94,7 @@
 		<stats.on>Affichées</stats.on>
 		<stats.off>Masquées</stats.off>
 		<subset.systemTabs>Onglets des systèmes</subset.systemTabs>
+		<subset.homeTabs>Onglets de l'écran d'accueil</subset.homeTabs>
 		<subset.gridColumns>Colonnes de la grille</subset.gridColumns>
 		<subset.gamesSystemTab>Onglet du système (écran des jeux)</subset.gamesSystemTab>
 		<subset.aspectRatio>Format d'écran du thème</subset.aspectRatio>
@@ -153,6 +155,7 @@
 		<stats.on>Visibles</stats.on>
 		<stats.off>Ocultas</stats.off>
 		<subset.systemTabs>Pestañas de sistemas</subset.systemTabs>
+		<subset.homeTabs>Pestañas de la pantalla inicial</subset.homeTabs>
 		<subset.gridColumns>Columnas de la cuadrícula</subset.gridColumns>
 		<subset.gamesSystemTab>Pestaña del sistema (pantalla de juegos)</subset.gamesSystemTab>
 		<subset.aspectRatio>Proporción de pantalla del tema</subset.aspectRatio>
@@ -213,6 +216,7 @@
 		<stats.on>Visíveis</stats.on>
 		<stats.off>Escondidas</stats.off>
 		<subset.systemTabs>Abas dos sistemas</subset.systemTabs>
+		<subset.homeTabs>Abas na tela inicial</subset.homeTabs>
 		<subset.gridColumns>Colunas da grade</subset.gridColumns>
 		<subset.gamesSystemTab>Aba do sistema na tela de jogos</subset.gamesSystemTab>
 		<subset.aspectRatio>Proporção da tela do tema</subset.aspectRatio>
@@ -273,6 +277,7 @@
 		<stats.on>Angezeigt</stats.on>
 		<stats.off>Ausgeblendet</stats.off>
 		<subset.systemTabs>System-Tabs</subset.systemTabs>
+		<subset.homeTabs>Tabs auf dem Startbildschirm</subset.homeTabs>
 		<subset.gridColumns>Raster-Spalten</subset.gridColumns>
 		<subset.gamesSystemTab>System-Tab (Spieleliste)</subset.gamesSystemTab>
 		<subset.aspectRatio>Bildformat des Themes</subset.aspectRatio>
@@ -333,6 +338,7 @@
 		<stats.on>Visibili</stats.on>
 		<stats.off>Nascoste</stats.off>
 		<subset.systemTabs>Schede dei sistemi</subset.systemTabs>
+		<subset.homeTabs>Schede della schermata iniziale</subset.homeTabs>
 		<subset.gridColumns>Colonne della griglia</subset.gridColumns>
 		<subset.gamesSystemTab>Scheda del sistema (schermata giochi)</subset.gamesSystemTab>
 		<subset.aspectRatio>Proporzioni dello schermo del tema</subset.aspectRatio>
@@ -393,6 +399,7 @@
 		<stats.on>表示</stats.on>
 		<stats.off>非表示</stats.off>
 		<subset.systemTabs>システムのタブ</subset.systemTabs>
+		<subset.homeTabs>ホーム画面のタブ</subset.homeTabs>
 		<subset.gridColumns>グリッドの列数</subset.gridColumns>
 		<subset.gamesSystemTab>ゲーム画面のシステムタブ</subset.gamesSystemTab>
 		<subset.aspectRatio>テーマの画面比率</subset.aspectRatio>
@@ -453,6 +460,7 @@
 		<stats.on>표시</stats.on>
 		<stats.off>숨김</stats.off>
 		<subset.systemTabs>시스템 탭</subset.systemTabs>
+		<subset.homeTabs>홈 화면 탭</subset.homeTabs>
 		<subset.gridColumns>그리드 열 수</subset.gridColumns>
 		<subset.gamesSystemTab>게임 화면 시스템 탭</subset.gamesSystemTab>
 		<subset.aspectRatio>테마 화면 비율</subset.aspectRatio>
@@ -513,6 +521,7 @@
 		<stats.on>显示</stats.on>
 		<stats.off>隐藏</stats.off>
 		<subset.systemTabs>系统选项卡</subset.systemTabs>
+		<subset.homeTabs>主屏幕选项卡</subset.homeTabs>
 		<subset.gridColumns>网格列数</subset.gridColumns>
 		<subset.gamesSystemTab>游戏界面系统选项卡</subset.gamesSystemTab>
 		<subset.aspectRatio>主题屏幕比例</subset.aspectRatio>

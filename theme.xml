@@ -2,7 +2,7 @@
 
 <!--
 theme name:     Tabs
-version:        1.0.9
+version:        1.0.10
 author:         NunoWired
 based on:       Retrofix Mini, by 20goto10 (CC BY-NC-SA 4.0)
 System      	Batocera, Knulli 5.41+
@@ -73,6 +73,15 @@ Structure:
 		<include name="2" displayName="2"/>
 		<include name="1" displayName="1"/>
 		<include name="0" displayName="0"/>
+	</subset>
+
+	<!-- Home screen: show or hide ALL system tabs (the selected tab too).
+	     Shown is the default, as before. Hidden hides the carousel and the
+	     folder goes full width; it also hides the tab on the games screen,
+	     like gamesSystemTab:off (see below). -->
+	<subset name="homeTabs" displayName="${subset.homeTabs}">
+		<include name="on" displayName="${stats.on}"/>
+		<include name="off" displayName="${stats.off}"/>
 	</subset>
 
 	<!-- Games screen: how many game covers show per row. Odd numbers only, so
@@ -263,7 +272,10 @@ Structure:
 	<!-- Clock, wi-fi and battery in the top right corner.
 	     One complete definition per screen: Batocera does not merge the children of a
 	     stackpanel redefined in another block, and does not accept ifSubset inside the
-	     children (an extra, stretched battery showed up). -->
+	     children (an extra, stretched battery showed up).
+	     Order on screen, left to right: clock, network, battery icon, battery
+	     percentage. The stackpanel is reversed, so the XML order is the
+	     opposite: batteryText, batteryIcon, networkIcon, clock. -->
 	<view name="system">
 		<stackpanel name="system-indicators" extra="true">
 			<size>0.97 0.045</size>
@@ -274,6 +286,12 @@ Structure:
 			<reverse>true</reverse>
 			<zIndex>50</zIndex>
 
+			<batteryText name="batterytext">
+				<color>ffffff</color>
+				<fontSize>0.035</fontSize>
+				<fontPath>./_inc/fonts/RedHatDisplay-Bold.ttf</fontPath>
+				<lineSpacing>1</lineSpacing>
+			</batteryText>
 			<batteryIcon name="batteryicon">
 				<maxSize>1 1</maxSize>
 				<color>ffffff</color>
@@ -285,12 +303,6 @@ Structure:
 				<empty>./_inc/system/battery-icon-0.svg</empty>
 				<incharge>./_inc/system/battery-icon-charging.svg</incharge>
 			</batteryIcon>
-			<batteryText name="batterytext">
-				<color>ffffff</color>
-				<fontSize>0.035</fontSize>
-				<fontPath>./_inc/fonts/RedHatDisplay-Bold.ttf</fontPath>
-				<lineSpacing>1</lineSpacing>
-			</batteryText>
 			<networkIcon name="system-network-icon">
 				<maxSize>1 1</maxSize>
 				<color>ffffff</color>
@@ -317,6 +329,12 @@ Structure:
 			<reverse>true</reverse>
 			<zIndex>50</zIndex>
 
+			<batteryText name="batterytext">
+				<color>ffffff</color>
+				<fontSize>0.035</fontSize>
+				<fontPath>./_inc/fonts/RedHatDisplay-Bold.ttf</fontPath>
+				<lineSpacing>1</lineSpacing>
+			</batteryText>
 			<batteryIcon name="batteryicon">
 				<maxSize>1 1</maxSize>
 				<color>ffffff</color>
@@ -328,12 +346,6 @@ Structure:
 				<empty>./_inc/system/battery-icon-0.svg</empty>
 				<incharge>./_inc/system/battery-icon-charging.svg</incharge>
 			</batteryIcon>
-			<batteryText name="batterytext">
-				<color>ffffff</color>
-				<fontSize>0.035</fontSize>
-				<fontPath>./_inc/fonts/RedHatDisplay-Bold.ttf</fontPath>
-				<lineSpacing>1</lineSpacing>
-			</batteryText>
 			<networkIcon name="system-network-icon">
 				<maxSize>1 1</maxSize>
 				<color>ffffff</color>
@@ -431,6 +443,10 @@ Structure:
 			<maxLogoCount ifSubset="systemTabs:0">1</maxLogoCount>
 			<minLogoOpacity>1</minLogoOpacity>
 			<color>00000000</color>
+			<!-- Home tabs option: hide every tab (the carousel); the folder
+			     goes full width (see pasta-corpo). Navigation still works:
+			     the view, not the carousel, handles input. -->
+			<visible ifSubset="homeTabs:off">false</visible>
 			<zIndex>5</zIndex>
 			<systemInfoDelay>700</systemInfoDelay>
 			<!-- instant: the folder itself does the transition (see animations.xml) -->
@@ -463,6 +479,10 @@ Structure:
 			<pos ifSubset="systemTabs:0">0.06 0</pos>
 			<pos ifSubset="systemTabs:0, aspect-ratio:4-3">0.0802 0</pos>
 			<pos ifSubset="systemTabs:0, aspect-ratio:1-1">0.1069 0</pos>
+			<!-- Home tabs option: no tabs at all, the folder fills the screen -->
+			<pos ifSubset="homeTabs:off">0 0</pos>
+			<pos ifSubset="homeTabs:off, aspect-ratio:4-3">0 0</pos>
+			<pos ifSubset="homeTabs:off, aspect-ratio:1-1">0 0</pos>
 			<origin>0 0</origin>
 			<size>0.76 1.0</size>
 			<size ifSubset="aspect-ratio:4-3">0.6792 1.0</size>
@@ -476,6 +496,9 @@ Structure:
 			<size ifSubset="systemTabs:0">0.94 1.0</size>
 			<size ifSubset="systemTabs:0, aspect-ratio:4-3">0.9198 1.0</size>
 			<size ifSubset="systemTabs:0, aspect-ratio:1-1">0.8931 1.0</size>
+			<size ifSubset="homeTabs:off">1.0 1.0</size>
+			<size ifSubset="homeTabs:off, aspect-ratio:4-3">1.0 1.0</size>
+			<size ifSubset="homeTabs:off, aspect-ratio:1-1">1.0 1.0</size>
 			<zIndex>10</zIndex>
 		</image>
 
@@ -512,6 +535,11 @@ Structure:
 			<pos ifSubset="systemTabs:0">0.68 0.53</pos>
 			<pos ifSubset="systemTabs:0, aspect-ratio:4-3">0.6797 0.53</pos>
 			<pos ifSubset="systemTabs:0, aspect-ratio:1-1">0.5531 0.39</pos>
+			<!-- Home tabs option: one step further than systemTabs:0, so the
+			     contents stay centered in the full width folder -->
+			<pos ifSubset="homeTabs:off">0.65 0.53</pos>
+			<pos ifSubset="homeTabs:off, aspect-ratio:4-3">0.6396 0.53</pos>
+			<pos ifSubset="homeTabs:off, aspect-ratio:1-1">0.4996 0.39</pos>
 			<maxSize>0.42 0.62</maxSize>
 			<maxSize ifSubset="aspect-ratio:4-3">0.33 0.48</maxSize>
 			<maxSize ifSubset="aspect-ratio:1-1">0.56 0.30</maxSize>
@@ -550,6 +578,10 @@ Structure:
 			<pos ifSubset="systemTabs:0">0.185 0.22</pos>
 			<pos ifSubset="systemTabs:0, aspect-ratio:4-3">0.2397 0.22</pos>
 			<pos ifSubset="systemTabs:0, aspect-ratio:1-1">0.2531 0.13</pos>
+			<!-- Home tabs option: one step further than systemTabs:0 (see pasta-controle) -->
+			<pos ifSubset="homeTabs:off">0.155 0.22</pos>
+			<pos ifSubset="homeTabs:off, aspect-ratio:4-3">0.1996 0.22</pos>
+			<pos ifSubset="homeTabs:off, aspect-ratio:1-1">0.1996 0.13</pos>
 			<maxSize>0.25 0.13</maxSize>
 			<maxSize ifSubset="aspect-ratio:4-3">0.30 0.12</maxSize>
 			<maxSize ifSubset="aspect-ratio:1-1">0.50 0.11</maxSize>
@@ -573,6 +605,9 @@ Structure:
 			<pos ifSubset="systemTabs:0">0.185 0.47</pos>
 			<pos ifSubset="systemTabs:0, aspect-ratio:4-3">0.2397 0.47</pos>
 			<pos ifSubset="systemTabs:0, aspect-ratio:1-1">0.2531 0.61</pos>
+			<pos ifSubset="homeTabs:off">0.155 0.47</pos>
+			<pos ifSubset="homeTabs:off, aspect-ratio:4-3">0.1996 0.47</pos>
+			<pos ifSubset="homeTabs:off, aspect-ratio:1-1">0.1996 0.61</pos>
 			<origin>0 0.5</origin>
 			<size>0.26 0.07</size>
 			<size ifSubset="aspect-ratio:4-3">0.27 0.07</size>
@@ -598,6 +633,9 @@ Structure:
 			<pos ifSubset="systemTabs:0">0.185 0.535</pos>
 			<pos ifSubset="systemTabs:0, aspect-ratio:4-3">0.2397 0.535</pos>
 			<pos ifSubset="systemTabs:0, aspect-ratio:1-1">0.2531 0.665</pos>
+			<pos ifSubset="homeTabs:off">0.155 0.535</pos>
+			<pos ifSubset="homeTabs:off, aspect-ratio:4-3">0.1996 0.535</pos>
+			<pos ifSubset="homeTabs:off, aspect-ratio:1-1">0.1996 0.665</pos>
 			<origin>0 0.5</origin>
 			<size>0.26 0.05</size>
 			<size ifSubset="aspect-ratio:4-3">0.27 0.05</size>
@@ -622,6 +660,9 @@ Structure:
 			<pos ifSubset="systemTabs:0">0.185 0.585</pos>
 			<pos ifSubset="systemTabs:0, aspect-ratio:4-3">0.2397 0.585</pos>
 			<pos ifSubset="systemTabs:0, aspect-ratio:1-1">0.2531 0.705</pos>
+			<pos ifSubset="homeTabs:off">0.155 0.585</pos>
+			<pos ifSubset="homeTabs:off, aspect-ratio:4-3">0.1996 0.585</pos>
+			<pos ifSubset="homeTabs:off, aspect-ratio:1-1">0.1996 0.705</pos>
 			<origin>0 0.5</origin>
 			<size>0.26 0.05</size>
 			<size ifSubset="aspect-ratio:4-3">0.27 0.05</size>
@@ -646,6 +687,9 @@ Structure:
 			<pos ifSubset="systemTabs:0">0.185 0.65</pos>
 			<pos ifSubset="systemTabs:0, aspect-ratio:4-3">0.2397 0.65</pos>
 			<pos ifSubset="systemTabs:0, aspect-ratio:1-1">0.2531 0.755</pos>
+			<pos ifSubset="homeTabs:off">0.155 0.65</pos>
+			<pos ifSubset="homeTabs:off, aspect-ratio:4-3">0.1996 0.65</pos>
+			<pos ifSubset="homeTabs:off, aspect-ratio:1-1">0.1996 0.755</pos>
 			<origin>0 0.5</origin>
 			<size>0.26 0.05</size>
 			<size ifSubset="aspect-ratio:4-3">0.27 0.05</size>
@@ -669,6 +713,9 @@ Structure:
 			<pos ifSubset="systemTabs:0">0.185 0.7</pos>
 			<pos ifSubset="systemTabs:0, aspect-ratio:4-3">0.2397 0.7</pos>
 			<pos ifSubset="systemTabs:0, aspect-ratio:1-1">0.2531 0.795</pos>
+			<pos ifSubset="homeTabs:off">0.155 0.7</pos>
+			<pos ifSubset="homeTabs:off, aspect-ratio:4-3">0.1996 0.7</pos>
+			<pos ifSubset="homeTabs:off, aspect-ratio:1-1">0.1996 0.795</pos>
 			<origin>0 0.5</origin>
 			<size>0.26 0.05</size>
 			<size ifSubset="aspect-ratio:4-3">0.27 0.05</size>
@@ -694,6 +741,9 @@ Structure:
 			<pos ifSubset="systemTabs:0">0.185 0.77</pos>
 			<pos ifSubset="systemTabs:0, aspect-ratio:4-3">0.2397 0.77</pos>
 			<pos ifSubset="systemTabs:0, aspect-ratio:1-1">0.2531 0.845</pos>
+			<pos ifSubset="homeTabs:off">0.155 0.77</pos>
+			<pos ifSubset="homeTabs:off, aspect-ratio:4-3">0.1996 0.77</pos>
+			<pos ifSubset="homeTabs:off, aspect-ratio:1-1">0.1996 0.845</pos>
 			<origin>0 0.5</origin>
 			<size>0.26 0.05</size>
 			<size ifSubset="aspect-ratio:4-3">0.27 0.05</size>
@@ -722,6 +772,9 @@ Structure:
 			<pos ifSubset="systemTabs:0">0.185 0.82</pos>
 			<pos ifSubset="systemTabs:0, aspect-ratio:4-3">0.2397 0.82</pos>
 			<pos ifSubset="systemTabs:0, aspect-ratio:1-1">0.2531 0.885</pos>
+			<pos ifSubset="homeTabs:off">0.155 0.82</pos>
+			<pos ifSubset="homeTabs:off, aspect-ratio:4-3">0.1996 0.82</pos>
+			<pos ifSubset="homeTabs:off, aspect-ratio:1-1">0.1996 0.885</pos>
 			<origin>0 0.5</origin>
 			<size>0.26 0.05</size>
 			<size ifSubset="aspect-ratio:4-3">0.27 0.05</size>
@@ -747,6 +800,9 @@ Structure:
 			<pos ifSubset="systemTabs:0">0.185 0.87</pos>
 			<pos ifSubset="systemTabs:0, aspect-ratio:4-3">0.2397 0.87</pos>
 			<pos ifSubset="systemTabs:0, aspect-ratio:1-1">0.2531 0.925</pos>
+			<pos ifSubset="homeTabs:off">0.155 0.87</pos>
+			<pos ifSubset="homeTabs:off, aspect-ratio:4-3">0.1996 0.87</pos>
+			<pos ifSubset="homeTabs:off, aspect-ratio:1-1">0.1996 0.925</pos>
 			<origin>0 0.5</origin>
 			<size>0.26 0.05</size>
 			<size ifSubset="aspect-ratio:4-3">0.27 0.05</size>
@@ -774,6 +830,11 @@ Structure:
 	     already full width from the start, so there is no black gap while
 	     the tab slides. The tab slides above the folder (zIndex 30, below
 	     the RetroAchievements row), so it sweeps over the left game's cover.
+	     Hiding ALL home tabs (homeTabs:off) forces the same hidden-tab
+	     behavior on this screen (every gamesSystemTab:off line below has a
+	     homeTabs:off twin): the only difference is on entry, where the tab
+	     does not slide at all (there is no tab on the home screen to slide
+	     from) and simply stays hidden (see _inc/system/animations.xml).
 	     Game carousel: 3 games on screen, the selected one in the middle, large; the
 	     previous and next ones on the sides, smaller and darkened. -->
 
@@ -799,8 +860,11 @@ Structure:
 			<!-- Tab hidden: shift left by the tab width so the row stays
 			     at the same place inside the (now full width) folder. -->
 			<pos ifSubset="gamesSystemTab:off">0.015 0.018</pos>
+			<pos ifSubset="homeTabs:off">0.015 0.018</pos>
 			<pos ifSubset="gamesSystemTab:off, aspect-ratio:4-3">0.02 0.018</pos>
+			<pos ifSubset="homeTabs:off, aspect-ratio:4-3">0.02 0.018</pos>
 			<pos ifSubset="gamesSystemTab:off, aspect-ratio:1-1">0.028 0.018</pos>
+			<pos ifSubset="homeTabs:off, aspect-ratio:1-1">0.028 0.018</pos>
 			<origin>0 0</origin>
 			<size>0.0516 0.0917</size>
 			<size ifSubset="aspect-ratio:4-3">0.0688 0.0917</size>
@@ -816,8 +880,11 @@ Structure:
 			<pos ifSubset="aspect-ratio:1-1">0.135 0.018</pos>
 			<!-- Tab hidden: shift left by the tab width (see usuario-padrao). -->
 			<pos ifSubset="gamesSystemTab:off">0.015 0.018</pos>
+			<pos ifSubset="homeTabs:off">0.015 0.018</pos>
 			<pos ifSubset="gamesSystemTab:off, aspect-ratio:4-3">0.02 0.018</pos>
+			<pos ifSubset="homeTabs:off, aspect-ratio:4-3">0.02 0.018</pos>
 			<pos ifSubset="gamesSystemTab:off, aspect-ratio:1-1">0.028 0.018</pos>
+			<pos ifSubset="homeTabs:off, aspect-ratio:1-1">0.028 0.018</pos>
 			<origin>0 0</origin>
 			<size>0.0516 0.0917</size>
 			<size ifSubset="aspect-ratio:4-3">0.0688 0.0917</size>
@@ -834,8 +901,11 @@ Structure:
 			<pos ifSubset="aspect-ratio:1-1">0.24 0.0417</pos>
 			<!-- Tab hidden: shift left by the tab width (see usuario-padrao). -->
 			<pos ifSubset="gamesSystemTab:off">0.077 0.0417</pos>
+			<pos ifSubset="homeTabs:off">0.077 0.0417</pos>
 			<pos ifSubset="gamesSystemTab:off, aspect-ratio:4-3">0.10 0.0417</pos>
+			<pos ifSubset="homeTabs:off, aspect-ratio:4-3">0.10 0.0417</pos>
 			<pos ifSubset="gamesSystemTab:off, aspect-ratio:1-1">0.133 0.0417</pos>
+			<pos ifSubset="homeTabs:off, aspect-ratio:1-1">0.133 0.0417</pos>
 			<origin>0 0</origin>
 			<size>0.4 0.045</size>
 			<alignment>left</alignment>
@@ -863,7 +933,10 @@ Structure:
 		     and out of the screen: its base position is off screen, so it
 		     stays hidden after the animation, and it slides above the
 		     folder (zIndex 30, below the RetroAchievements row) so it
-		     sweeps over the left game's cover while it slides. -->
+		     sweeps over the left game's cover while it slides.
+		     With the home tabs hidden (homeTabs:off) there is no tab on the
+		     home screen to slide from, so the tab does not slide at all: its
+		     base position is off screen and the animation keeps it there. -->
 		<image name="pasta-aba" extra="true">
 			<path>./_inc/pastas/aba-padrao.svg</path>
 			<path>./systems/${system.theme}/_inc/aba.svg</path>
@@ -871,8 +944,11 @@ Structure:
 			<path>./auto/${system.theme}/_inc/aba-${tema.idioma}.svg</path>
 			<pos>0 0</pos>
 			<pos ifSubset="gamesSystemTab:off">-0.06 0</pos>
+			<pos ifSubset="homeTabs:off">-0.06 0</pos>
 			<pos ifSubset="gamesSystemTab:off, aspect-ratio:4-3">-0.0802 0</pos>
+			<pos ifSubset="homeTabs:off, aspect-ratio:4-3">-0.0802 0</pos>
 			<pos ifSubset="gamesSystemTab:off, aspect-ratio:1-1">-0.1069 0</pos>
+			<pos ifSubset="homeTabs:off, aspect-ratio:1-1">-0.1069 0</pos>
 			<origin>0 0</origin>
 			<size>0.06 1.0</size>
 			<size ifSubset="aspect-ratio:4-3">0.0802 1.0</size>
@@ -880,6 +956,7 @@ Structure:
 			<linearSmooth>true</linearSmooth>
 			<zIndex>1</zIndex>
 			<zIndex ifSubset="gamesSystemTab:off">30</zIndex>
+			<zIndex ifSubset="homeTabs:off">30</zIndex>
 		</image>
 
 		<image name="pasta-aberta" extra="true">
@@ -891,11 +968,13 @@ Structure:
 			<pos ifSubset="aspect-ratio:1-1">0.1069 0</pos>
 			<!-- Tab hidden: the folder fills the whole screen (no black void). -->
 			<pos ifSubset="gamesSystemTab:off">0 0</pos>
+			<pos ifSubset="homeTabs:off">0 0</pos>
 			<origin>0 0</origin>
 			<size>0.94 1.0</size>
 			<size ifSubset="aspect-ratio:4-3">0.9198 1.0</size>
 			<size ifSubset="aspect-ratio:1-1">0.8931 1.0</size>
 			<size ifSubset="gamesSystemTab:off">1 1.0</size>
+			<size ifSubset="homeTabs:off">1 1.0</size>
 			<zIndex>2</zIndex>
 		</image>
 
@@ -945,6 +1024,27 @@ Structure:
 			<visible>true</visible>
 		</image>
 
+		<!-- Game cover in the tile: rounded corners, same radius as the iiDB
+		     system frames (platform_border) that CoverSwap pastes on framed
+		     covers, so framed and unframed covers look identical in the grid.
+		     RADIUS IS AN ESTIMATE (see README): no real frame could be measured
+		     without an iiDB key, and the radius is not in the CoverSwap code
+		     (the cover is clipped by the frame's alpha mask). 0.05 means 5% of
+		     the larger side of the rendered image (Batocera reads roundCorners
+		     below 1 as that fraction): 50 px on a 1000 px cover file, about
+		     18 px on a ~360 px tile. One single value: adjust it here and
+		     compare framed vs unframed covers side by side on the device.
+		     The selected tile keeps the same radius: gridtile.image applies to
+		     both the default and the selected tile in Batocera (there is no
+		     gridtile.image:selected here on purpose), and the tile video
+		     inherits it; the "no image" icon stays square (Batocera forces
+		     its roundCorners to 0). Logos and marquees are NOT rounded.
+		     3D box art has empty corners, so the rounding does not change it
+		     visibly; the theme cannot tell a 3D cover from a 2D one. -->
+		<image name="gridtile.image">
+			<roundCorners>0.05</roundCorners>
+		</image>
+
 		<!-- Carousel. The area goes up to the top of the screen so the badge is not cut
 		     (Batocera clips whatever goes past the imagegrid area); the top inner
 		     margin (padding, fraction of the screen) keeps the covers in place. -->
@@ -954,12 +1054,16 @@ Structure:
 			<pos ifSubset="aspect-ratio:1-1">0.1069 0</pos>
 			<!-- Tab hidden: the grid fills the whole screen (no black void). -->
 			<pos ifSubset="gamesSystemTab:off">0 0</pos>
+			<pos ifSubset="homeTabs:off">0 0</pos>
 			<size>0.94 0.85</size>
 			<size ifSubset="aspect-ratio:4-3">0.9198 0.82</size>
 			<size ifSubset="aspect-ratio:1-1">0.8931 0.81</size>
 			<size ifSubset="gamesSystemTab:off">1 0.85</size>
+			<size ifSubset="homeTabs:off">1 0.85</size>
 			<size ifSubset="gamesSystemTab:off, aspect-ratio:4-3">1 0.82</size>
+			<size ifSubset="homeTabs:off, aspect-ratio:4-3">1 0.82</size>
 			<size ifSubset="gamesSystemTab:off, aspect-ratio:1-1">1 0.81</size>
+			<size ifSubset="homeTabs:off, aspect-ratio:1-1">1 0.81</size>
 			<padding>0 0.10 0 0</padding>
 			<margin>0 0</margin>
 			<!-- Grid columns option: odd numbers only (1, 3 or 5), so the
@@ -999,11 +1103,17 @@ Structure:
 			<padding ifSubset="aspect-ratio:4-3">35 75</padding>
 			<padding ifSubset="aspect-ratio:1-1">39 112</padding>
 			<padding ifSubset="gamesSystemTab:off">83 112</padding>
+			<padding ifSubset="homeTabs:off">83 112</padding>
 			<padding ifSubset="gamesSystemTab:off, aspect-ratio:4-3">44 75</padding>
+			<padding ifSubset="homeTabs:off, aspect-ratio:4-3">44 75</padding>
 			<padding ifSubset="gamesSystemTab:off, aspect-ratio:1-1">52 112</padding>
+			<padding ifSubset="homeTabs:off, aspect-ratio:1-1">52 112</padding>
 			<padding ifSubset="gamesSystemTab:off, gridColumns:1">108 112</padding>
+			<padding ifSubset="homeTabs:off, gridColumns:1">108 112</padding>
 			<padding ifSubset="gamesSystemTab:off, gridColumns:1, aspect-ratio:4-3">61 75</padding>
+			<padding ifSubset="homeTabs:off, gridColumns:1, aspect-ratio:4-3">61 75</padding>
 			<padding ifSubset="gamesSystemTab:off, gridColumns:1, aspect-ratio:1-1">78 112</padding>
+			<padding ifSubset="homeTabs:off, gridColumns:1, aspect-ratio:1-1">78 112</padding>
 			<imageSizeMode>maxSize</imageSizeMode>
 			<backgroundColor>00000000</backgroundColor>
 			<backgroundCornerSize>0 0</backgroundCornerSize>
@@ -1022,11 +1132,17 @@ Structure:
 			<padding ifSubset="aspect-ratio:4-3">35 75</padding>
 			<padding ifSubset="aspect-ratio:1-1">39 112</padding>
 			<padding ifSubset="gamesSystemTab:off">83 112</padding>
+			<padding ifSubset="homeTabs:off">83 112</padding>
 			<padding ifSubset="gamesSystemTab:off, aspect-ratio:4-3">44 75</padding>
+			<padding ifSubset="homeTabs:off, aspect-ratio:4-3">44 75</padding>
 			<padding ifSubset="gamesSystemTab:off, aspect-ratio:1-1">52 112</padding>
+			<padding ifSubset="homeTabs:off, aspect-ratio:1-1">52 112</padding>
 			<padding ifSubset="gamesSystemTab:off, gridColumns:1">108 112</padding>
+			<padding ifSubset="homeTabs:off, gridColumns:1">108 112</padding>
 			<padding ifSubset="gamesSystemTab:off, gridColumns:1, aspect-ratio:4-3">61 75</padding>
+			<padding ifSubset="homeTabs:off, gridColumns:1, aspect-ratio:4-3">61 75</padding>
 			<padding ifSubset="gamesSystemTab:off, gridColumns:1, aspect-ratio:1-1">78 112</padding>
+			<padding ifSubset="homeTabs:off, gridColumns:1, aspect-ratio:1-1">78 112</padding>
 			<imageSizeMode>maxSize</imageSizeMode>
 			<backgroundColor>00000000</backgroundColor>
 			<backgroundCornerSize>0 0</backgroundCornerSize>
@@ -1044,6 +1160,7 @@ Structure:
 			<pos ifSubset="aspect-ratio:1-1">0.553 0.90</pos>
 			<!-- Tab hidden: centered on the full screen. -->
 			<pos ifSubset="gamesSystemTab:off">0.5 0.90</pos>
+			<pos ifSubset="homeTabs:off">0.5 0.90</pos>
 			<size>0.85 0.08</size>
 			<!-- Long names scroll sideways instead of being cut -->
 			<autoScroll>horizontal</autoScroll>
@@ -1071,6 +1188,7 @@ Structure:
 			<pos ifSubset="aspect-ratio:1-1">0.553 0.97</pos>
 			<!-- Tab hidden: centered on the full screen. -->
 			<pos ifSubset="gamesSystemTab:off">0.5 0.97</pos>
+			<pos ifSubset="homeTabs:off">0.5 0.97</pos>
 			<size>0.85 0.05</size>
 			<autoScroll>horizontal</autoScroll>
 			<autoScrollDelay>1500</autoScrollDelay>
@@ -1129,6 +1247,7 @@ Structure:
 			<pos ifSubset="aspect-ratio:1-1">0.553 0.5</pos>
 			<!-- Tab hidden: centered on the full screen. -->
 			<pos ifSubset="gamesSystemTab:off">0.5 0.5</pos>
+			<pos ifSubset="homeTabs:off">0.5 0.5</pos>
 			<maxSize>0.78 0.78</maxSize>
 			<roundCorners>0.015</roundCorners>
 			<showSnapshotNoVideo>false</showSnapshotNoVideo>
