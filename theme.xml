@@ -2,7 +2,7 @@
 
 <!--
 theme name:     Tabs
-version:        1.0.5
+version:        1.0.6
 author:         NunoWired
 based on:       Retrofix Mini, by 20goto10 (CC BY-NC-SA 4.0)
 System      	Batocera, Knulli 5.41+
@@ -768,10 +768,12 @@ Structure:
 	     stretch to the full width (0 to 1.0) and everything is centered on the
 	     screen (x = 0.5); the covers keep the same size as with the tab shown
 	     (the gridtile padding grows to take up the freed width), so nothing
-	     is left in a black void and no cover grows off screen. The strip
-	     where the tab was is filled with the selected system's color
-	     (pasta-aba-fundo, faixa.svg), so no dark strip is left on the
-	     left edge.
+	     is left in a black void and no cover grows off screen. On entry the
+	     tab keeps sliding left past the corner and out of the screen (its
+	     base position is off screen, so it stays hidden); the folder is
+	     already full width from the start, so there is no black gap while
+	     the tab slides. The tab slides above the folder (zIndex 30, below
+	     the RetroAchievements row), so it sweeps over the left game's cover.
 	     Game carousel: 3 games on screen, the selected one in the middle, large; the
 	     previous and next ones on the sides, smaller and darkened. -->
 
@@ -855,41 +857,29 @@ Structure:
 			<zIndex>0</zIndex>
 		</image>
 
+		<!-- The system tab: on entry it slides left from the home screen
+		     position to the left corner (see _inc/system/animations.xml).
+		     With the tab hidden (gamesSystemTab:off) it keeps sliding left
+		     and out of the screen: its base position is off screen, so it
+		     stays hidden after the animation, and it slides above the
+		     folder (zIndex 30, below the RetroAchievements row) so it
+		     sweeps over the left game's cover while it slides. -->
 		<image name="pasta-aba" extra="true">
 			<path>./_inc/pastas/aba-padrao.svg</path>
 			<path>./systems/${system.theme}/_inc/aba.svg</path>
 			<path>./auto/${system.theme}/_inc/aba.svg</path>
 			<path>./auto/${system.theme}/_inc/aba-${tema.idioma}.svg</path>
 			<pos>0 0</pos>
+			<pos ifSubset="gamesSystemTab:off">-0.06 0</pos>
+			<pos ifSubset="gamesSystemTab:off, aspect-ratio:4-3">-0.0802 0</pos>
+			<pos ifSubset="gamesSystemTab:off, aspect-ratio:1-1">-0.1069 0</pos>
 			<origin>0 0</origin>
 			<size>0.06 1.0</size>
 			<size ifSubset="aspect-ratio:4-3">0.0802 1.0</size>
 			<size ifSubset="aspect-ratio:1-1">0.1069 1.0</size>
 			<linearSmooth>true</linearSmooth>
-			<visible ifSubset="gamesSystemTab:off">false</visible>
 			<zIndex>1</zIndex>
-		</image>
-
-		<!-- Fill for the strip where the system tab was, when the tab is
-		     hidden: the selected system's color (same color as the tab and
-		     the folder, from tools/gerar-pastas.py), so no dark strip is
-		     left on the left edge. Only when the tab is hidden; with the
-		     tab shown it is invisible. It sits under the folder (zIndex 1,
-		     folder 2), so it never covers the folder, the grid, the badges
-		     or the texts. -->
-		<image name="pasta-aba-fundo" extra="true">
-			<path>./_inc/pastas/faixa-padrao.svg</path>
-			<path>./systems/${system.theme}/_inc/faixa.svg</path>
-			<path>./auto/${system.theme}/_inc/faixa.svg</path>
-			<pos>0 0</pos>
-			<origin>0 0</origin>
-			<size>0.06 1.0</size>
-			<size ifSubset="aspect-ratio:4-3">0.0802 1.0</size>
-			<size ifSubset="aspect-ratio:1-1">0.1069 1.0</size>
-			<linearSmooth>true</linearSmooth>
-			<visible>false</visible>
-			<visible ifSubset="gamesSystemTab:off">true</visible>
-			<zIndex>1</zIndex>
+			<zIndex ifSubset="gamesSystemTab:off">30</zIndex>
 		</image>
 
 		<image name="pasta-aberta" extra="true">

@@ -4,7 +4,9 @@
 	<!-- "Animations on" option:
 	     home screen: the colored controller spins in on every system change
 	     games screen: the folder "opens" - tab and body start from the home
-	     screen position and slide to the left; then covers and texts appear -->
+	     screen position and slide to the left; then covers and texts appear
+	     (with the system tab hidden the tab keeps sliding left and out of
+	     the screen, and the folder stays full width from the start) -->
 	<view name="system">
 		<image name="pasta-controle" extra="true">
 			<storyboard>
@@ -50,6 +52,47 @@
 			<storyboard ifSubset="systemTabs:0">
 				<animation property="x" from="0" to="0" duration="350" mode="easeOut"/>
 			</storyboard>
+			<!-- System tab hidden (gamesSystemTab:off): the tab keeps sliding
+			     left past the corner and out of the screen (to minus one tab
+			     width, per aspect ratio), instead of stopping at the corner.
+			     Same start positions as above (where the tab was on the home
+			     screen); these come last so they replace the ones above. -->
+			<storyboard ifSubset="gamesSystemTab:off">
+				<animation property="x" from="0.18" to="-0.06" duration="350" mode="easeOut"/>
+			</storyboard>
+			<storyboard ifSubset="gamesSystemTab:off, aspect-ratio:4-3">
+				<animation property="x" from="0.2406" to="-0.0802" duration="350" mode="easeOut"/>
+			</storyboard>
+			<storyboard ifSubset="gamesSystemTab:off, aspect-ratio:1-1">
+				<animation property="x" from="0.2138" to="-0.1069" duration="350" mode="easeOut"/>
+			</storyboard>
+			<storyboard ifSubset="gamesSystemTab:off, systemTabs:2">
+				<animation property="x" from="0.12" to="-0.06" duration="350" mode="easeOut"/>
+			</storyboard>
+			<storyboard ifSubset="gamesSystemTab:off, systemTabs:2, aspect-ratio:4-3">
+				<animation property="x" from="0.1604" to="-0.0802" duration="350" mode="easeOut"/>
+			</storyboard>
+			<storyboard ifSubset="gamesSystemTab:off, systemTabs:2, aspect-ratio:1-1">
+				<animation property="x" from="0.2138" to="-0.1069" duration="350" mode="easeOut"/>
+			</storyboard>
+			<storyboard ifSubset="gamesSystemTab:off, systemTabs:1">
+				<animation property="x" from="0.06" to="-0.06" duration="350" mode="easeOut"/>
+			</storyboard>
+			<storyboard ifSubset="gamesSystemTab:off, systemTabs:1, aspect-ratio:4-3">
+				<animation property="x" from="0.0802" to="-0.0802" duration="350" mode="easeOut"/>
+			</storyboard>
+			<storyboard ifSubset="gamesSystemTab:off, systemTabs:1, aspect-ratio:1-1">
+				<animation property="x" from="0.1069" to="-0.1069" duration="350" mode="easeOut"/>
+			</storyboard>
+			<storyboard ifSubset="gamesSystemTab:off, systemTabs:0">
+				<animation property="x" from="0" to="-0.06" duration="350" mode="easeOut"/>
+			</storyboard>
+			<storyboard ifSubset="gamesSystemTab:off, systemTabs:0, aspect-ratio:4-3">
+				<animation property="x" from="0" to="-0.0802" duration="350" mode="easeOut"/>
+			</storyboard>
+			<storyboard ifSubset="gamesSystemTab:off, systemTabs:0, aspect-ratio:1-1">
+				<animation property="x" from="0" to="-0.1069" duration="350" mode="easeOut"/>
+			</storyboard>
 		</image>
 		<image name="pasta-aberta" extra="true">
 			<storyboard>
@@ -89,6 +132,13 @@
 			</storyboard>
 			<storyboard ifSubset="systemTabs:0, aspect-ratio:1-1">
 				<animation property="x" from="0.1069" to="0.1069" duration="350" mode="easeOut"/>
+			</storyboard>
+			<!-- System tab hidden (gamesSystemTab:off): the folder is already
+			     full width from the start, so it does not slide at all. Without
+			     this, the default animation would end at 0.06 and leave a black
+			     strip on the left edge once the static strip is gone. -->
+			<storyboard ifSubset="gamesSystemTab:off">
+				<animation property="x" from="0" to="0" duration="350" mode="easeOut"/>
 			</storyboard>
 		</image>
 		<imagegrid name="gamegrid">

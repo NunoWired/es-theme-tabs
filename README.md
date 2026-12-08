@@ -1,6 +1,6 @@
 Tabs - A folder-style theme for Batocera and Knulli handhelds
 =============================================================
-Version 1.0.5
+Version 1.0.6
 
 Theme by NunoWired.
 
@@ -46,6 +46,9 @@ In Batocera / Knulli: Main menu > User interface settings > Theme configuration.
   left of the games screen (shown is the default). When hidden, the folder and
   the grid stretch to the full width and everything is centered on the screen,
   so no black void is left where the tab was; the covers keep the same size.
+  On entry the tab keeps sliding left and out of the screen, over the left
+  game's cover, while the folder is already full width from the start, so no
+  black gap appears while the tab slides.
 - **Games screen layout:** the game name and the info lines now sit close to the
   bottom of the screen, and the covers are a bit smaller than in 1.0.2, so tall
   covers (for example Atari 2600) fit whole. The RetroAchievements and favorite
