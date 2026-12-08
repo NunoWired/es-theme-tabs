@@ -1,6 +1,6 @@
 Tabs - A folder-style theme for Batocera and Knulli handhelds
 =============================================================
-Version 1.0.13
+Version 1.0.14
 
 Theme by NunoWired.
 
@@ -26,18 +26,20 @@ In Batocera / Knulli: Main menu > User interface settings > Theme configuration.
 - **Folder image:** controllers, consoles or controller silhouettes, each with the white
   logo, and controllers or consoles with the colored logo.
 - **Collection folder images:** the collections All Games, Never Played,
-  2 Players, 4 Players, Tools, Ports and RetroAchievements now have their
-  own glossy 3D image inside the folder (`controle.webp`, same style as the
-  3D stars of the Favorites collection, each in its collection's color):
-  a gamepad (All Games, slate blue-grey), an hourglass (Never Played, rust
-  brown), two gamepads side by side, slightly overlapping (2 Players,
-  purple), four gamepads (4 Players, olive), a wrench (Tools, green — the
-  same image for the native Tools system and the Ferramentas collection),
-  a game cartridge (Ports, teal-green) and a trophy (RetroAchievements,
-  dark blue). They show with the "Folder image" option on Controller or
-  Console (the default is Controller); with Silhouettes the silhouette art
-  still shows instead. The RetroAchievements 3D trophy replaces the flat
-  trophy art (`arte.svg`) in the Controller and Console options.
+  Last Played, 2 Players, 4 Players, Tools, Ports and RetroAchievements
+  now have their own glossy 3D image inside the folder (`controle.webp`,
+  same style as the 3D stars of the Favorites collection, each in its
+  collection's color): a gamepad (All Games, slate blue-grey), an hourglass
+  (Never Played, rust brown), an hourglass (Last Played, green — it replaces
+  the previous painted hourglass), two gamepads side by side, slightly
+  overlapping (2 Players, purple), four gamepads (4 Players, olive), a
+  wrench (Tools, green — the same image for the native Tools system and the
+  Ferramentas collection), a game cartridge (Ports, teal-green) and a trophy
+  (RetroAchievements, dark blue). They show with the "Folder image" option
+  on Controller or Console (the default is Controller); with Silhouettes the
+  silhouette art still shows instead. The RetroAchievements 3D trophy
+  replaces the flat trophy art (`arte.svg`) in the Controller and Console
+  options.
 - **Game artwork:** 2D box, 3D box, title screen, screenshot or game logo.
 - **Info line: item 1/2/3:** what goes in the line below the game name (release year,
   genre, developer, publisher, players, rating, region, times played, time played,
