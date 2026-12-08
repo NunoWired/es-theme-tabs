@@ -1363,6 +1363,16 @@ Structure:
 			<size>0.94 1.0</size>
 			<size ifSubset="aspect-ratio:4-3">0.9198 1.0</size>
 			<size ifSubset="aspect-ratio:1-1">0.8931 1.0</size>
+			<!-- Tab side Right: the folder is full width, so the tab slides
+			     over the folder colour the whole way. Without this, the
+			     one-tab-wide band at the right edge [0.94, 1.0] shows the
+			     bare dark background until the tab arrives there (the grid
+			     is invisible for the first 250 ms and does not reach the
+			     edge). At rest the tab covers [0.94, 1.0], so the extra
+			     width stays hidden; the folder is a solid colour, so the
+			     6-12% stretch is invisible (only the corner radius grows
+			     by ~1.5 px). -->
+			<size ifSubset="tabsSide:right">1 1.0</size>
 			<size ifSubset="gamesSystemTab:off">1 1.0</size>
 			<size ifSubset="homeTabs:off">1 1.0</size>
 			<zIndex>2</zIndex>
