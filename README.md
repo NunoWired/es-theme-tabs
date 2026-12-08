@@ -1,6 +1,6 @@
 Tabs - A folder-style theme for Batocera and Knulli handhelds
 =============================================================
-Version 1.0.15
+Version 1.0.16
 
 Theme by NunoWired.
 
@@ -82,15 +82,21 @@ In Batocera / Knulli: Main menu > User interface settings > Theme configuration.
 - **Tab side:** the system tabs can now sit on the right side of the home
   screen instead of the left (left is the default). With the tabs on the
   right, the folder stays on the left, the top icons move to the left in
-  reverse order, the controller/console image moves to the left and the
-  system info to the right; the text itself does not move or mirror, only
-  its position changes. The tab count (0–3) still applies, with the extra
-  tabs now extending to the right of the selected tab; on entry the tab
-  slides right and out of the screen, mirroring the left-side movement.
-  The options to hide the tabs (home screen tabs, system tab on games
-  screen) keep working in the mirrored layout. One cosmetic detail: the
-  tab keeps its rounded corners on the left edge (its inner edge in the
-  mirror), because flipping it would mirror the system name written on it.
+  the same order as on the right (clock, network, battery, percentage)
+  with the same small margin from the edge, the controller/console image
+  moves to the left and the system info to the right; the text itself
+  does not move or mirror, only its position changes. The tab count
+  (0–3) still applies, with the extra tabs now extending to the right of
+  the selected tab; on entry the tab slides right and out of the screen,
+  mirroring the left-side movement. The options to hide the tabs (home
+  screen tabs, system tab on games screen) keep working in the mirrored
+  layout. The tabs themselves are mirrored copies (`aba-direita.svg`,
+  made by `tools/gerar-pastas.py`): their rounded corners sit on the
+  right (outer) edge and the system name reads top to bottom, facing
+  the folder — on the games screen the same look is done by rotating
+  the tab 180 degrees. A system without a mirrored tab falls back to
+  its normal tab. The RetroAchievements username also sits at the top
+  right in the mirrored layout, immediately left of the profile picture.
 - **Video delay on games screen:** how long to wait before the game video starts
   (15, 10, 5, 2 or 1 seconds, or off; 15 seconds is the default for new installs —
   users who already picked a value keep it). **Animations**,
@@ -116,7 +122,9 @@ In Batocera / Knulli: Main menu > User interface settings > Theme configuration.
   "no image" icon stays square. Logos and marquees are not rounded. 3D box
   art has empty corners, so the rounding does not change it visibly.
 - **Top right icons:** the order is now clock, network, battery icon,
-  battery percentage (left to right) on both screens.
+  battery percentage (left to right) on both screens. With the tabs on
+  the right, the same icons sit at the top left, in the same order and
+  with the same margin from the edge.
 - **Games screen layout:** the game name and the info lines now sit close to the
   bottom of the screen, and the covers are a bit smaller than in 1.0.2, so tall
   covers (for example Atari 2600) fit whole. The RetroAchievements and favorite

@@ -2,7 +2,7 @@
 
 <!--
 theme name:     Tabs
-version:        1.0.15
+version:        1.0.16
 author:         NunoWired
 based on:       Retrofix Mini, by 20goto10 (CC BY-NC-SA 4.0)
 System      	Batocera, Knulli 5.41+
@@ -300,9 +300,13 @@ Structure:
 	     Order on screen, left to right: clock, network, battery icon, battery
 	     percentage. The stackpanel is reversed, so the XML order is the
 	     opposite: batteryText, batteryIcon, networkIcon, clock.
-	     With the "Tab side" option on Right, the icons move to the top left
-	     corner in the reverse order (battery percentage, battery icon,
-	     network, clock): the stackpanel is no longer reversed then. -->
+	     With the "Tab side" option on Right, the same order is kept, but the
+	     icons move to the top left corner: a second stackpanel
+	     (system-indicators-right, not reversed, children in screen order)
+	     takes over, starting 0.03 from the left edge — the same margin as
+	     the right edge in the left layout. Each panel is hidden in the
+	     other layout (a <visible> on the panel itself works; ifSubset
+	     inside the children does not). -->
 	<view name="system">
 		<stackpanel name="system-indicators" extra="true">
 			<size>0.97 0.045</size>
@@ -311,7 +315,7 @@ Structure:
 			<pos>0 0.041666666666667</pos>
 			<orientation>horizontal</orientation>
 			<reverse>true</reverse>
-			<reverse ifSubset="tabsSide:right">false</reverse>
+			<visible ifSubset="tabsSide:right">false</visible>
 			<zIndex>50</zIndex>
 
 			<batteryText name="batterytext">
@@ -345,6 +349,48 @@ Structure:
 				<lineSpacing>1</lineSpacing>
 			</clock>
 		</stackpanel>
+		<stackpanel name="system-indicators-right" extra="true">
+			<size>0.97 0.045</size>
+			<separator>15</separator>
+			<fontSize>0.035</fontSize>
+			<pos>0.03 0.041666666666667</pos>
+			<orientation>horizontal</orientation>
+			<reverse>false</reverse>
+			<visible>false</visible>
+			<visible ifSubset="tabsSide:right">true</visible>
+			<zIndex>50</zIndex>
+
+			<clock name="system-clock">
+				<color>ffffff</color>
+				<fontPath>./_inc/fonts/RedHatDisplay-Bold.ttf</fontPath>
+				<fontSize>0.035</fontSize>
+				<lineSpacing>1</lineSpacing>
+			</clock>
+			<networkIcon name="system-network-icon">
+				<maxSize>1 1</maxSize>
+				<color>ffffff</color>
+				<linearSmooth>true</linearSmooth>
+				<networkIcon>./_inc/system/network-icon-on.svg</networkIcon>
+				<planemodeIcon>./_inc/system/network-icon-off.svg</planemodeIcon>
+			</networkIcon>
+			<batteryIcon name="batteryicon">
+				<maxSize>1 1</maxSize>
+				<color>ffffff</color>
+				<linearSmooth>true</linearSmooth>
+				<full>./_inc/system/battery-icon-100.svg</full>
+				<at75>./_inc/system/battery-icon-75.svg</at75>
+				<at50>./_inc/system/battery-icon-50.svg</at50>
+				<at25>./_inc/system/battery-icon-25.svg</at25>
+				<empty>./_inc/system/battery-icon-0.svg</empty>
+				<incharge>./_inc/system/battery-icon-charging.svg</incharge>
+			</batteryIcon>
+			<batteryText name="batterytext">
+				<color>ffffff</color>
+				<fontSize>0.035</fontSize>
+				<fontPath>./_inc/fonts/RedHatDisplay-Bold.ttf</fontPath>
+				<lineSpacing>1</lineSpacing>
+			</batteryText>
+		</stackpanel>
 	</view>
 
 	<view name="grid">
@@ -355,7 +401,7 @@ Structure:
 			<pos>0 0.041666666666667</pos>
 			<orientation>horizontal</orientation>
 			<reverse>true</reverse>
-			<reverse ifSubset="tabsSide:right">false</reverse>
+			<visible ifSubset="tabsSide:right">false</visible>
 			<zIndex>50</zIndex>
 
 			<batteryText name="batterytext">
@@ -388,6 +434,48 @@ Structure:
 				<fontSize>0.035</fontSize>
 				<lineSpacing>1</lineSpacing>
 			</clock>
+		</stackpanel>
+		<stackpanel name="system-indicators-right" extra="true">
+			<size>0.97 0.045</size>
+			<separator>15</separator>
+			<fontSize>0.035</fontSize>
+			<pos>0.03 0.041666666666667</pos>
+			<orientation>horizontal</orientation>
+			<reverse>false</reverse>
+			<visible>false</visible>
+			<visible ifSubset="tabsSide:right">true</visible>
+			<zIndex>50</zIndex>
+
+			<clock name="system-clock">
+				<color>ffffff</color>
+				<fontPath>./_inc/fonts/RedHatDisplay-Bold.ttf</fontPath>
+				<fontSize>0.035</fontSize>
+				<lineSpacing>1</lineSpacing>
+			</clock>
+			<networkIcon name="system-network-icon">
+				<maxSize>1 1</maxSize>
+				<color>ffffff</color>
+				<linearSmooth>true</linearSmooth>
+				<networkIcon>./_inc/system/network-icon-on.svg</networkIcon>
+				<planemodeIcon>./_inc/system/network-icon-off.svg</planemodeIcon>
+			</networkIcon>
+			<batteryIcon name="batteryicon">
+				<maxSize>1 1</maxSize>
+				<color>ffffff</color>
+				<linearSmooth>true</linearSmooth>
+				<full>./_inc/system/battery-icon-100.svg</full>
+				<at75>./_inc/system/battery-icon-75.svg</at75>
+				<at50>./_inc/system/battery-icon-50.svg</at50>
+				<at25>./_inc/system/battery-icon-25.svg</at25>
+				<empty>./_inc/system/battery-icon-0.svg</empty>
+				<incharge>./_inc/system/battery-icon-charging.svg</incharge>
+			</batteryIcon>
+			<batteryText name="batterytext">
+				<color>ffffff</color>
+				<fontSize>0.035</fontSize>
+				<fontPath>./_inc/fonts/RedHatDisplay-Bold.ttf</fontPath>
+				<lineSpacing>1</lineSpacing>
+			</batteryText>
 		</stackpanel>
 	</view>
 
@@ -415,11 +503,13 @@ Structure:
 	     same layout between them) stays centered in the folder.
 	     The "Tab side" option (tabsSide subset) mirrors the whole screen:
 	     tabs on the right, folder on the left, top icons on the left in
-	     reverse order, controller/console images on the left and system
-	     info on the right. Only positions change: text is never mirrored.
-	     The folder shape is flipped (flipX); the tab keeps its rounded
-	     corners on the left (inner) edge, because flipping it would mirror
-	     its text. -->
+	     the same order (clock, network, battery, percentage) with the same
+	     0.03 margin from the edge, controller/console images on the left
+	     and system info on the right. Only positions change: text is never
+	     mirrored. The folder shape is flipped (flipX); the tab uses a
+	     mirrored copy (aba-direita.svg) with its rounded corners on the
+	     right (outer) edge, so its name reads top to bottom, facing the
+	     folder. -->
 
 	<view name="system">
 
@@ -436,13 +526,23 @@ Structure:
 			<zIndex>0</zIndex>
 		</image>
 
-		<!-- Carousel item = the system tab -->
+		<!-- Carousel item = the system tab. With the "Tab side" option on
+		     Right, the mirrored tab (aba-direita.svg) wins: its name reads
+		     top to bottom, facing the folder. A <path> to a missing file is
+		     ignored, so a system without a mirrored tab falls back to its
+		     normal tab, and the plain default stays first, so a folder
+		     without any tab art still shows something. -->
 		<image name="logo">
 			<path>./_inc/pastas/aba-padrao.svg</path>
+			<path ifSubset="tabsSide:right">./_inc/pastas/aba-padrao-direita.svg</path>
 			<path>./systems/${system.theme}/_inc/aba.svg</path>
 			<path>./systems/${system.theme}/_inc/aba-${tema.idioma}.svg</path>
 			<path>./auto/${system.theme}/_inc/aba.svg</path>
 			<path>./auto/${system.theme}/_inc/aba-${tema.idioma}.svg</path>
+			<path ifSubset="tabsSide:right">./systems/${system.theme}/_inc/aba-direita.svg</path>
+			<path ifSubset="tabsSide:right">./systems/${system.theme}/_inc/aba-direita-${tema.idioma}.svg</path>
+			<path ifSubset="tabsSide:right">./auto/${system.theme}/_inc/aba-direita.svg</path>
+			<path ifSubset="tabsSide:right">./auto/${system.theme}/_inc/aba-direita-${tema.idioma}.svg</path>
 			<linearSmooth>true</linearSmooth>
 		</image>
 
@@ -1171,9 +1271,13 @@ Structure:
 			<pos ifSubset="tabsSide:right, homeTabs:off, aspect-ratio:1-1">0.867 0.0417</pos>
 			<origin>0 0</origin>
 			<origin ifSubset="tabsSide:right">1 0</origin>
-			<alignment ifSubset="tabsSide:right">right</alignment>
-			<size>0.4 0.045</size>
+			<!-- The plain alignment must come first: the last one wins, so
+			     in Right mode the conditional "right" below wins and the
+			     name ends at the avatar instead of starting in the middle
+			     of the screen. (It used to be the other way round.) -->
 			<alignment>left</alignment>
+			<size>0.4 0.045</size>
+			<alignment ifSubset="tabsSide:right">right</alignment>
 			<verticalAlignment>center</verticalAlignment>
 			<fontPath>./_inc/fonts/RedHatDisplay-Bold.ttf</fontPath>
 			<fontSize>0.035</fontSize>
@@ -1195,7 +1299,11 @@ Structure:
 		<!-- The system tab: on entry it slides left from the home screen
 		     position to the left corner (see _inc/system/animations.xml).
 		     With the "Tab side" option on Right, it slides right to the right
-		     corner instead (and out of the screen when hidden).
+		     corner instead (and out of the screen when hidden), and the tab
+		     is rotated 180 degrees (see rotation below) so its name reads
+		     top to bottom, facing the folder — the same mirrored look as
+		     the home screen tabs (which use aba-direita.svg files, because
+		     the carousel cannot rotate its logos).
 		     With the tab hidden (gamesSystemTab:off) it keeps sliding left
 		     and out of the screen: its base position is off screen, so it
 		     stays hidden after the animation, and it slides above the
@@ -1223,6 +1331,8 @@ Structure:
 			<pos ifSubset="tabsSide:right, gamesSystemTab:off">1 0</pos>
 			<pos ifSubset="tabsSide:right, homeTabs:off">1 0</pos>
 			<origin>0 0</origin>
+			<rotation ifSubset="tabsSide:right">180</rotation>
+			<rotationOrigin>0.5 0.5</rotationOrigin>
 			<size>0.06 1.0</size>
 			<size ifSubset="aspect-ratio:4-3">0.0802 1.0</size>
 			<size ifSubset="aspect-ratio:1-1">0.1069 1.0</size>
