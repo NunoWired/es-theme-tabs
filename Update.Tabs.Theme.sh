@@ -84,6 +84,12 @@
 #     itself (see below), so the new theme loads and CoverSwap shows
 #     up in Tools. It only restarts when something was actually
 #     installed or updated.
+#   - on every run it deletes the saved RetroAchievements profile
+#     picture (EmulationStation downloads it once and keeps it
+#     forever, so a picture changed on the site never shows up in
+#     the theme) and installs a small script that deletes it again
+#     every time EmulationStation exits, so the theme always
+#     downloads the current picture on the next start.
 #   - on every run it deletes any stray <folder>.bak left inside
 #     /userdata/themes/, so a leftover backup can never be loaded
 #     as a theme again
@@ -887,6 +893,74 @@ limpar_ports_coverswap() {
 }
 
 
+# RetroAchievements profile picture: the theme shows it with a
+# <webimage> from https://media.retroachievements.org/UserPic/<user>.png,
+# and EmulationStation downloads it once and keeps the saved copy
+# forever, so a picture changed on the site never shows up in the
+# theme. The saved copy lives under the ES tmp folder, one folder
+# per host:
+#   <ES>/tmp/media.retroachievements.org/UserPic/<user>.png
+# Deleting that folder makes the theme download the current picture
+# on the next start (ES recreates the folder when it downloads
+# again), and touches nothing else in tmp/.
+
+# Delete the saved RetroAchievements profile picture (if any).
+# Best-effort only: never fails the run.
+apagar_foto_ra() {
+    [ -n "$USERDATA" ] || return 0
+    _foto_ra_dir="$USERDATA/system/configs/emulationstation/tmp/media.retroachievements.org/UserPic"
+    if [ -e "$_foto_ra_dir" ]; then
+        if rm -rf "$_foto_ra_dir" 2>/dev/null; then
+            echo "RetroAchievements profile picture: saved copy deleted; the theme will download the current one on the next start."
+        else
+            echo "WARNING: could not delete the saved RetroAchievements profile picture ($_foto_ra_dir)."
+        fi
+    else
+        echo "RetroAchievements profile picture: no saved copy found."
+    fi
+}
+
+
+# Install the cleanup script that deletes the saved RetroAchievements
+# profile picture every time EmulationStation exits, so the theme
+# always downloads the current picture on the next start.
+# EmulationStation runs the scripts in .../scripts/<event>/ when it
+# exits: quit (a normal exit, including restarting from the menu),
+# reboot and shutdown. The same script is written to all three
+# (same content), made executable, and verified. Best-effort only:
+# a failure here only logs a warning and never fails the run.
+instalar_limpeza_foto_ra() {
+    [ -n "$USERDATA" ] || return 0
+    _foto_ra_dir="$USERDATA/system/configs/emulationstation/tmp/media.retroachievements.org/UserPic"
+    _scripts_dir="$USERDATA/system/configs/emulationstation/scripts"
+    _tmp_script="$TMPDIR_ROOT/tabs-foto-ra-script.$$"
+    cat > "$_tmp_script" <<EOF || return 0
+#!/bin/sh
+# Tabs theme: delete the saved RetroAchievements profile picture.
+# EmulationStation downloads the picture once and keeps the saved
+# copy forever, so a picture changed on the RetroAchievements site
+# never shows up in the theme. Deleting the saved copy makes the
+# theme download the current picture on the next start.
+# Installed by Update Tabs Theme; runs when EmulationStation exits.
+rm -rf "$_foto_ra_dir"
+EOF
+    [ -s "$_tmp_script" ] || { rm -f "$_tmp_script"; return 0; }
+    for _evento in quit reboot shutdown; do
+        _dest="$_scripts_dir/$_evento/apagar-foto-retroachievements.sh"
+        if mkdir -p "$_scripts_dir/$_evento" 2>/dev/null \
+           && cp "$_tmp_script" "$_dest" 2>/dev/null \
+           && chmod +x "$_dest" 2>/dev/null \
+           && cmp -s "$_tmp_script" "$_dest" \
+           && [ -x "$_dest" ]; then
+            echo "RetroAchievements cleanup script installed in $_evento (runs when EmulationStation exits)."
+        else
+            echo "WARNING: could not install the RetroAchievements cleanup script in $_evento."
+        fi
+    done
+    rm -f "$_tmp_script"
+}
+
+
 main() {
     echo "Update Tabs Theme"
     echo "================="
@@ -921,7 +995,16 @@ main() {
     CS_RESUMO=$(cat "$_CS_SUMMARY_FILE" 2>/dev/null)
     [ -n "$CS_RESUMO" ] || CS_RESUMO="did not run"
 
-    # 4. Did anything change? EmulationStation only needs a restart
+    # 4. RetroAchievements profile picture: install the cleanup
+    #    script (it deletes the saved picture every time
+    #    EmulationStation exits) and delete the saved copy now, so
+    #    the next start downloads the current picture. This never
+    #    forces a restart by itself (see step 5) and never fails
+    #    the run: it only deletes the one UserPic folder.
+    instalar_limpeza_foto_ra
+    apagar_foto_ra
+
+    # 5. Did anything change? EmulationStation only needs a restart
     #    when the theme or CoverSwap was installed, updated or moved.
     #    (Each step writes its marker file when it changes something.)
     _REINICIAR=0
@@ -929,7 +1012,7 @@ main() {
     [ -f "$_CS_MUDOU_FILE" ] && _REINICIAR=1
     printf '%s' "$_REINICIAR" > "$_REINICIAR_FILE" 2>/dev/null || true
 
-    # 5. Combined result (success only when both steps succeeded).
+    # 6. Combined result (success only when both steps succeeded).
     if [ "$TEMA_RC" -eq 0 ] && [ "$CS_RC" -eq 0 ]; then
         _RC=0
         _TITULO="Update finished."

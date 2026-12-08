@@ -191,6 +191,13 @@ def sem_imagem():
     # Dark folder with a big clear gamepad (plus D-pad, 4 buttons in a
     # diamond, shoulder buttons): unmistakably a controller, not glasses.
     # Same drawing as _inc/images/sem-imagem.svg; keep both in sync.
+    # The folder fills the canvas edge to edge on purpose: the tile code
+    # puts the RetroAchievements badge on the top-right corner of the
+    # drawn image and the Favorites star on the top-left, so a folder
+    # with big transparent margins would leave both badges floating in
+    # empty space. Here the visible top corners of the folder are the
+    # corners of the canvas (give or take the stroke), so both badges
+    # sit on the folder, exactly like on a real cover.
     return (
         '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="400" viewBox="0 0 300 400">\n'
         "  <!-- Games without artwork (and empty collections): a folder in the theme's\n"
@@ -199,35 +206,45 @@ def sem_imagem():
         '       a diamond on the right, shoulder buttons on top, all inside one body\n'
         '       outline. Made by hand (tools/gerar-pastas.py keeps the same drawing in\n'
         '       its sem_imagem(), so regenerating the folders does not bring back the\n'
-        '       old one). Same folder shape and viewBox as before. -->\n'
+        '       old one).\n'
+        '       The folder fills the canvas edge to edge on purpose: the tile code\n'
+        '       puts the RetroAchievements badge on the top-right corner of the drawn\n'
+        '       image and the Favorites star on the top-left, so a folder with big\n'
+        '       transparent margins would leave both badges floating in empty space.\n'
+        '       Here the visible top corners of the folder are the corners of the\n'
+        '       canvas (give or take the stroke), so both badges sit on the folder,\n'
+        '       exactly like on a real cover. Same viewBox as before (300x400). -->\n'
         '  <defs>\n'
         '    <linearGradient id="fundo" x1="0" y1="0" x2="0" y2="1">\n'
         '      <stop offset="0" stop-color="#3a3a3e"/>\n'
         '      <stop offset="1" stop-color="#2e2e31"/>\n'
         '    </linearGradient>\n'
         '  </defs>\n'
+        '  <!-- Folder body, edge to edge -->\n'
         '  <g fill="url(#fundo)" stroke="#ffffff" stroke-opacity="0.18" stroke-width="6" stroke-linejoin="round">\n'
-        '    <path d="M50 140 V122 Q50 112 60 112 H118 Q126 112 131 119 L141 132 H240 Q250 132 250 142 V278 Q250 288 240 288 H60 Q50 288 50 278 Z"/>\n'
+        '    <path d="M4 20 V14 Q4 8 10 8 H290 Q296 8 296 14 V384 Q296 394 286 394 H14 Q4 394 4 384 Z"/>\n'
         '  </g>\n'
-        '  <path d="M50 158 H250" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="4"/>\n'
+        '  <!-- Tab flap, top-left, slightly lighter, with the front-face line -->\n'
+        '  <path d="M16 8 H110 Q118 8 122 14 L132 38 H16 Z" fill="#454549" stroke="#ffffff" stroke-opacity="0.18" stroke-width="4" stroke-linejoin="round"/>\n'
+        '  <path d="M132 38 H296" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="4"/>\n'
         '  <!-- Gamepad: body, shoulders, D-pad (plus), 4 buttons (diamond), start/select -->\n'
         '  <g fill="#ffffff" fill-opacity="0.55">\n'
         '    <!-- shoulder buttons -->\n'
-        '    <rect x="112" y="172" width="24" height="7" rx="3.5"/>\n'
-        '    <rect x="164" y="172" width="24" height="7" rx="3.5"/>\n'
+        '    <rect x="104" y="166" width="36" height="10" rx="5"/>\n'
+        '    <rect x="172" y="166" width="36" height="10" rx="5"/>\n'
         '    <!-- D-pad: a plus, not a circle -->\n'
-        '    <rect x="123" y="190" width="10" height="28" rx="2"/>\n'
-        '    <rect x="114" y="199" width="28" height="10" rx="2"/>\n'
+        '    <rect x="98" y="200" width="14" height="42" rx="3"/>\n'
+        '    <rect x="84" y="214" width="42" height="14" rx="3"/>\n'
         '    <!-- 4 buttons in a diamond -->\n'
-        '    <circle cx="172" cy="192" r="5.5"/>\n'
-        '    <circle cx="184" cy="204" r="5.5"/>\n'
-        '    <circle cx="172" cy="216" r="5.5"/>\n'
-        '    <circle cx="160" cy="204" r="5.5"/>\n'
+        '    <circle cx="200" cy="203" r="8"/>\n'
+        '    <circle cx="218" cy="221" r="8"/>\n'
+        '    <circle cx="200" cy="239" r="8"/>\n'
+        '    <circle cx="182" cy="221" r="8"/>\n'
         '    <!-- start / select -->\n'
-        '    <circle cx="147" cy="192" r="2.2"/>\n'
-        '    <circle cx="159" cy="192" r="2.2"/>\n'
+        '    <circle cx="150" cy="206" r="3.5"/>\n'
+        '    <circle cx="168" cy="206" r="3.5"/>\n'
         '  </g>\n'
-        '  <rect x="98" y="178" width="104" height="52" rx="20" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="5"/>\n'
+        '  <rect x="58" y="178" width="184" height="84" rx="32" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="6"/>\n'
         '</svg>\n'
     )
 
