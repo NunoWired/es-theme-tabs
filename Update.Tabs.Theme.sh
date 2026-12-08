@@ -19,7 +19,12 @@
 #      is a newer version, or moves it to Tools when its launcher is
 #      still in Ports. At the end it shows the result for both, for a
 #      few seconds, and closes BY ITSELF — it never waits for a
-#      keypress, because a handheld has no keyboard.
+#      keypress, because a handheld has no keyboard. When something
+#      was installed or updated, it then restarts EmulationStation
+#      BY ITSELF a few seconds later, so the new theme loads and
+#      CoverSwap shows up in Tools — there is nothing else to do.
+#      When everything is already on the latest version, it does not
+#      restart.
 #      This tool lives in Tools: run it again any time a new version
 #      comes out.
 #
@@ -75,6 +80,10 @@
 #     here (the user adds it later inside the CoverSwap app). The two
 #     steps are independent: a failure in one never stops the other,
 #     and the result reports each one separately.
+#   - after installing or updating, it restarts EmulationStation by
+#     itself (see below), so the new theme loads and CoverSwap shows
+#     up in Tools. It only restarts when something was actually
+#     installed or updated.
 #   - on every run it deletes any stray <folder>.bak left inside
 #     /userdata/themes/, so a leftover backup can never be loaded
 #     as a theme again
@@ -85,8 +94,15 @@
 #     system it runs in (roms/tools/gamelist.xml when run from
 #     Tools), with a backup, so it shows up as "Update Tabs Theme"
 #   - logs everything to /userdata/system/tema-tabs-update.log
-# After an update or an install, restart EmulationStation from its menu
-# so the new theme loads. The updater never restarts it by itself.
+# After an update or an install, it restarts EmulationStation by
+# itself, a few seconds after the result screen — so the new theme
+# loads and CoverSwap shows up in Tools without the user having to
+# restart it by hand. It only restarts when something was actually
+# installed or updated: when everything is already on the latest
+# version, it does not restart. The restart is scheduled as the very
+# last thing the tool does (after the result screen and after updating
+# itself), because this tool runs from inside EmulationStation and
+# restarting it earlier would kill the tool itself.
 #
 # NOTE on the executable bit: files copied to the device over the
 # network share arrive without the executable bit (Batocera's Samba
@@ -100,8 +116,10 @@
 #
 # For testing only: TABS_USERDATA overrides /userdata,
 # TABS_RELEASE_URL overrides the release page, TABS_TARBALL_BASE
-# overrides the tarball download address, and TABS_NO_WAIT=1 skips
-# the result screen at the end (so automated tests do not wait).
+# overrides the tarball download address, TABS_NO_WAIT=1 skips
+# the result screen at the end (so automated tests do not wait),
+# and TABS_NO_RESTART=1 skips the EmulationStation restart at the
+# end (the decision is still written to the log).
 
 USERDATA="${TABS_USERDATA:-/userdata}"
 RELEASE_URL="${TABS_RELEASE_URL:-https://github.com/NunoWired/es-theme-tabs/releases/latest}"
@@ -150,6 +168,14 @@ CS_TOOLS_DIR="$USERDATA/roms/tools"
 # main() reads them and builds the combined final result.
 _TEMA_SUMMARY_FILE="$TMPDIR_ROOT/tabs-theme-summary.$$"
 _CS_SUMMARY_FILE="$TMPDIR_ROOT/tabs-coverswap-summary.$$"
+# Written by a step when it installed, updated or moved something, so
+# main() knows EmulationStation must restart (see agendar_reinicio_es).
+_TEMA_MUDOU_FILE="$TMPDIR_ROOT/tabs-theme-changed.$$"
+_CS_MUDOU_FILE="$TMPDIR_ROOT/tabs-coverswap-changed.$$"
+# Written by main() with 1 when something changed (restart wanted)
+# or 0 when nothing changed, so the part after the pipeline can
+# schedule the restart at the very end.
+_REINICIAR_FILE="$TMPDIR_ROOT/tabs-restart.$$"
 
 # dialog needs TERM; EmulationStation may launch tools without it.
 : "${TERM:=linux}"
@@ -488,7 +514,7 @@ game_block() {
 	<game>
 		<path>./Update.Tabs.Theme.sh</path>
 		<name>Update Tabs Theme</name>
-		<desc>Installs or updates the Tabs theme and CoverSwap (in Tools) to the latest releases on GitHub. After installing or updating, restart EmulationStation for the new theme to load.</desc>
+		<desc>Installs or updates the Tabs theme and CoverSwap (in Tools) to the latest releases on GitHub. EmulationStation restarts by itself after installing or updating, so the new theme loads and CoverSwap shows up in Tools.</desc>
 		<developer>NunoWired</developer>
 		<genre>Tool</genre>
 		<players>1</players>
@@ -677,6 +703,71 @@ self_update_port() {
 }
 
 
+# Restart EmulationStation after installing or updating, so the new
+# theme loads and CoverSwap shows up in Tools without the user having
+# to restart it by hand. $1 is 1 when something changed (restart
+# wanted), 0 when nothing changed.
+#
+# This MUST run as the very last thing the tool does — after the
+# result screen and after the port self-update. The tool runs from
+# inside EmulationStation, so restarting it while the tool is still
+# running would kill the tool itself. Instead it schedules the
+# restart a few seconds in the future with a detached job, then the
+# tool exits and EmulationStation returns to the menu — and a few
+# seconds later it restarts by itself.
+#
+# How it restarts:
+#   - when available, Batocera's own helper:
+#     batocera-es-swissknife --restart
+#   - fallback (the helper may not exist on Knulli): stop
+#     EmulationStation and let its launcher start it again — SIGTERM
+#     first, SIGKILL only if it is still there after a few seconds.
+# The detached job also writes one line to the log saying which way
+# it restarted, so a restart that never happens can be diagnosed.
+# For testing only: TABS_NO_RESTART=1 skips the restart (the
+# decision is still written to the log).
+agendar_reinicio_es() {
+    if [ "$1" != "1" ]; then
+        echo "No EmulationStation restart needed (nothing was installed or updated)."
+        echo "No EmulationStation restart needed (nothing was installed or updated)." >> "$LOG" 2>/dev/null || true
+        return 0
+    fi
+    if [ -n "$TABS_NO_RESTART" ]; then
+        echo "EmulationStation restart skipped (TABS_NO_RESTART is set)."
+        echo "EmulationStation restart skipped (TABS_NO_RESTART is set)." >> "$LOG" 2>/dev/null || true
+        return 0
+    fi
+    echo "Scheduling EmulationStation restart in a few seconds..."
+    echo "Scheduling EmulationStation restart in a few seconds..." >> "$LOG" 2>/dev/null || true
+    # The log path is baked into the job command (with '"$LOG"'): the
+    # detached job does not inherit this tool's shell variables.
+    _cmd_reinicio='sleep 3
+if command -v batocera-es-swissknife >/dev/null 2>&1; then
+    echo "EmulationStation restart: running batocera-es-swissknife --restart." >> '"$LOG"' 2>/dev/null || true
+    batocera-es-swissknife --restart
+else
+    _pids=$(pidof emulationstation 2>/dev/null)
+    if [ -n "$_pids" ]; then
+        echo "EmulationStation restart: swissknife not found; stopping emulationstation (PID $_pids)." >> '"$LOG"' 2>/dev/null || true
+        kill $_pids 2>/dev/null
+        sleep 5
+        _restantes=$(pidof emulationstation 2>/dev/null)
+        [ -n "$_restantes" ] && kill -9 $_restantes 2>/dev/null
+    else
+        echo "EmulationStation restart: swissknife not found and emulationstation is not running." >> '"$LOG"' 2>/dev/null || true
+    fi
+fi'
+    # Detached from this tool (a new session when setsid exists), so
+    # it survives the tool exiting and EmulationStation returning to
+    # the menu. Its output goes nowhere: there is nothing to show.
+    if command -v setsid >/dev/null 2>&1; then
+        setsid sh -c "$_cmd_reinicio" >/dev/null 2>&1 < /dev/null &
+    else
+        sh -c "$_cmd_reinicio" >/dev/null 2>&1 < /dev/null &
+    fi
+}
+
+
 # The <game> block for CoverSwap in Tools. The block is taken from
 # the CoverSwap release's own gamelist when there is one (see
 # passo_coverswap); this is only the fallback for a release without
@@ -830,7 +921,15 @@ main() {
     CS_RESUMO=$(cat "$_CS_SUMMARY_FILE" 2>/dev/null)
     [ -n "$CS_RESUMO" ] || CS_RESUMO="did not run"
 
-    # 4. Combined result (success only when both steps succeeded).
+    # 4. Did anything change? EmulationStation only needs a restart
+    #    when the theme or CoverSwap was installed, updated or moved.
+    #    (Each step writes its marker file when it changes something.)
+    _REINICIAR=0
+    [ -f "$_TEMA_MUDOU_FILE" ] && _REINICIAR=1
+    [ -f "$_CS_MUDOU_FILE" ] && _REINICIAR=1
+    printf '%s' "$_REINICIAR" > "$_REINICIAR_FILE" 2>/dev/null || true
+
+    # 5. Combined result (success only when both steps succeeded).
     if [ "$TEMA_RC" -eq 0 ] && [ "$CS_RC" -eq 0 ]; then
         _RC=0
         _TITULO="Update finished."
@@ -838,15 +937,20 @@ main() {
         _RC=1
         _TITULO="Update finished with errors."
     fi
+    if [ "$_REINICIAR" -eq 1 ]; then
+        _PARA_REINICIO="EmulationStation will restart by itself in a few seconds,
+so the new theme loads and CoverSwap shows up in Tools.
+
+"
+    else
+        _PARA_REINICIO=""
+    fi
     _RESUMO="$_TITULO
 
 Tabs theme: $TEMA_RESUMO
 CoverSwap: $CS_RESUMO
 
-Please restart EmulationStation from its menu
-so the new theme loads.
-
-No backup was kept on the device: the theme
+${_PARA_REINICIO}No backup was kept on the device: the theme
 can always be downloaded again from GitHub.
 
 This window closes by itself in a few seconds.
@@ -1063,6 +1167,8 @@ passo_tema() {
     fi
     echo "Installed version $NOVA_VERSAO in $THEME_DIR (no backup kept: the theme can always be downloaded again from GitHub)."
     printf '%s\n%s\n' "$NOVA_VERSAO" "$THEME_DIR/Update.Tabs.Theme.sh" > "$_UPDATE_FILE" 2>/dev/null || true
+    # Something changed: EmulationStation must restart (see main).
+    printf '1' > "$_TEMA_MUDOU_FILE" 2>/dev/null || true
     if [ "$INSTALAR" -eq 1 ]; then
         echo "Tabs theme installed (version $NOVA_VERSAO)!"
         printf '%s' "installed (version $NOVA_VERSAO)" > "$_TEMA_SUMMARY_FILE" 2>/dev/null
@@ -1297,6 +1403,8 @@ passo_coverswap() {
     # successful install in Tools).
     limpar_ports_coverswap
     rm -rf "$CS_TMP"
+    # Something changed: EmulationStation must restart (see main).
+    printf '1' > "$_CS_MUDOU_FILE" 2>/dev/null || true
     if [ "$CS_INSTALAR" -eq 1 ]; then
         echo "CoverSwap installed (version $CS_NOVA)!"
         printf '%s' "installed (version $CS_NOVA)" > "$_CS_SUMMARY_FILE" 2>/dev/null
@@ -1344,5 +1452,11 @@ mostrar_resumo "$_RESUMO"
 # updated (see self_update_port). This tool lives in Tools: run it
 # again any time a new version comes out.
 self_update_port
-rm -f "$_STATUS_FILE" "$_SUMMARY_FILE" "$_UPDATE_FILE" "$_TEMA_SUMMARY_FILE" "$_CS_SUMMARY_FILE"
+_REINICIAR=$(cat "$_REINICIAR_FILE" 2>/dev/null)
+rm -f "$_STATUS_FILE" "$_SUMMARY_FILE" "$_UPDATE_FILE" "$_TEMA_SUMMARY_FILE" "$_CS_SUMMARY_FILE" "$_TEMA_MUDOU_FILE" "$_CS_MUDOU_FILE" "$_REINICIAR_FILE"
+# Last action: restart EmulationStation when something was installed
+# or updated (see agendar_reinicio_es). It only schedules the restart
+# for a few seconds in the future — the tool exits first, so
+# EmulationStation returns to the menu and then restarts by itself.
+agendar_reinicio_es "$_REINICIAR"
 exit "$_RC"

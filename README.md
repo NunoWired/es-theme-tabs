@@ -1,6 +1,6 @@
 Tabs - A folder-style theme for Batocera and Knulli handhelds
 =============================================================
-Version 1.0.8
+Version 1.0.9
 
 Theme by NunoWired.
 
@@ -138,7 +138,16 @@ To install or update the theme on the device, use the **Update Tabs Theme** tool
    one never stops the other, and the result screen reports each one
    separately. The result screen closes by itself
    after a few seconds; the full log is at
-   `/userdata/system/tema-tabs-update.log`. The tool lives in Tools: run
+   `/userdata/system/tema-tabs-update.log`. When something was installed
+   or updated, the tool restarts EmulationStation by itself a few
+   seconds after the result screen, so the new theme loads and CoverSwap
+   shows up in Tools — there is nothing else to do. When everything is
+   already on the latest version, it does not restart. The restart is
+   scheduled as the very last thing the tool does (after the result
+   screen and after updating itself), because the tool runs from inside
+   EmulationStation. It uses Batocera's own `batocera-es-swissknife
+   --restart` when available, and otherwise stops EmulationStation and
+   lets its launcher start it again. The tool lives in Tools: run
    it again any time a new version comes out.
 
    From 1.0.3 on the tool updates itself, so updating to a newer version
@@ -147,8 +156,6 @@ To install or update the theme on the device, use the **Update Tabs Theme** tool
    because the older tool, in Ports, could not update itself or move itself
    to Tools; on its first run from Tools it removes the old Ports entry
    and the old Ports copy by itself.)
-4. After an update, restart EmulationStation from its menu so the new
-   theme loads.
 
 If an update fails, the tool says so on screen and in the log
 (`/userdata/system/tema-tabs-update.log`) — it never reports success
