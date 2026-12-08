@@ -1,6 +1,6 @@
 Tabs - A folder-style theme for Batocera and Knulli handhelds
 =============================================================
-Version 1.0.2
+Version 1.0.3
 
 Theme by NunoWired.
 
@@ -43,10 +43,13 @@ In Batocera / Knulli: Main menu > User interface settings > Theme configuration.
   3; 3 is the current look). Only odd numbers, so the selected game stays in the
   middle. With 1 only the selected game shows, large.
 - **System tab on games screen:** shows or hides the vertical system tab on the
-  left of the games screen (shown is the default).
+  left of the games screen (shown is the default). When hidden, the folder and
+  the grid stretch to the full width and everything is centered on the screen,
+  so no black void is left where the tab was; the covers keep the same size.
 - **Games screen layout:** the game name and the info lines now sit close to the
-  bottom of the screen, and the covers are a bit larger, so tall covers (for
-  example Atari 2600) no longer lose their bottom.
+  bottom of the screen, and the covers are a bit smaller than in 1.0.2, so tall
+  covers (for example Atari 2600) fit whole. The RetroAchievements and favorite
+  badges are also a bit smaller, both the same size.
 - **Theme language:** see below.
 
 Languages: English, Français, Español, Português (Brasil), Deutsch, Italiano, 日本語, 한국어
@@ -81,32 +84,37 @@ The theme version lives in the `VERSION` file at the root of the repository
 together with the changes, and the release itself is cut on GitHub with the
 tag `vX.Y.Z` (for example `v1.0.0`).
 
-To update the theme on the device, use the **Update Tabs Theme** port:
+To update the theme on the device, use the **Update Tabs Theme** tool:
 
 1. Copy `Update.Tabs.Theme.sh` (from the repository root) to the device's
-   shared folder, folder `roms/ports/` — on the device it is
-   `/userdata/roms/ports/`. If the entry does not start, set the executable
-   bit once over SSH: `chmod +x /userdata/roms/ports/Update.Tabs.Theme.sh`.
+   shared folder, folder `roms/tools/` — on the device it is
+   `/userdata/roms/tools/`. If the entry does not start, set the executable
+   bit once over SSH: `chmod +x /userdata/roms/tools/Update.Tabs.Theme.sh`.
 2. On the device: Start > Game Settings > Update Gamelists, so the
-   "Update Tabs Theme" entry shows up in Ports. (On its first run the port
-   also adds itself to `roms/ports/gamelist.xml`.)
-3. Open Ports > Update Tabs Theme. It finds the installed Tabs theme,
+   "Update Tabs Theme" entry shows up in Tools. (On its first run the tool
+   also adds itself to `roms/tools/gamelist.xml`.)
+3. Open Tools > Update Tabs Theme. It finds the installed Tabs theme,
    checks the latest release on GitHub and, when there is a newer version,
    downloads it, checks that it really is a Tabs theme of that version,
-   keeps a backup of the old theme in `/userdata/system/backup/` and swaps
-   the folders. The backup is never left inside `/userdata/themes/`: a
-   backup there becomes a second theme that EmulationStation may load
-   instead of the new one. On every run the port also moves any stray
-   `<folder>.bak` left inside `/userdata/themes/` to the backup folder.
-   After a successful update the port also updates itself with the new
-   `Update.Tabs.Theme.sh` from the release, so the next update needs no
-   manual copy. The result screen closes by itself after a few seconds;
-   the full log is at `/userdata/system/tema-tabs-update.log`. The port
-   stays in Ports: run it again any time a new version comes out.
+   and only then deletes the old theme folder and moves the new one in.
+   There is NO backup of the theme on the device: the theme can always
+   be downloaded again from GitHub. A backup inside `/userdata/themes/`
+   would become a second theme that EmulationStation may load instead
+   of the new one. On every run the tool also deletes any stray
+   `<folder>.bak` left inside `/userdata/themes/`, and removes its old
+   traces from Ports (the entry in `roms/ports/gamelist.xml` and any old
+   copy of the script in `roms/ports/`). After a successful update the
+   tool also updates itself with the new `Update.Tabs.Theme.sh` from the
+   release, so the next update needs no manual copy. The result screen
+   closes by itself after a few seconds; the full log is at
+   `/userdata/system/tema-tabs-update.log`. The tool lives in Tools: run
+   it again any time a new version comes out.
 
-   To update to version 1.0.2, copy the new `Update.Tabs.Theme.sh` once by
-   hand (the older port cannot update itself yet); from 1.0.2 on the port
-   updates itself.
+   To update to version 1.0.3, copy the new `Update.Tabs.Theme.sh` once by
+   hand to `roms/tools/` (the older tool, in Ports, cannot update itself
+   or move itself to Tools); from 1.0.3 on the tool updates itself. On its
+   first run from Tools it removes the old Ports entry and the old Ports
+   copy by itself.
 4. After an update, restart EmulationStation from its menu so the new
    theme loads.
 
