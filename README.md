@@ -1,6 +1,6 @@
 Tabs - A folder-style theme for Batocera and Knulli handhelds
 =============================================================
-Version 1.0.10
+Version 1.0.11
 
 Theme by NunoWired.
 
@@ -168,6 +168,23 @@ To install or update the theme on the device, use the **Update Tabs Theme** tool
    --restart` when available, and otherwise stops EmulationStation and
    lets its launcher start it again. The tool lives in Tools: run
    it again any time a new version comes out.
+
+   The tool also keeps the RetroAchievements profile picture fresh:
+   EmulationStation downloads the picture once and keeps the saved
+   copy forever, so a picture changed on the RetroAchievements site
+   never shows up in the theme. On every run the tool deletes the
+   saved copy (`.../tmp/media.retroachievements.org/UserPic/`) and
+   installs a small script that deletes it again every time
+   EmulationStation exits (quit, reboot and shutdown), so the theme
+   downloads the current picture on the next start. Only that one
+   folder is deleted; nothing else in the ES tmp folder is touched.
+   (The script is installed by the tool itself, so it appears after
+   the first run of the 1.0.11 tool; deleting the saved copy never
+   forces a restart by itself.)
+
+   The "no cover" image is a folder that fills its whole canvas, so the
+   RetroAchievements badge and the favorite star sit on the folder
+   instead of floating in empty space above it.
 
    From 1.0.3 on the tool updates itself, so updating to a newer version
    needs no manual copy: just run it from Tools. (To update to 1.0.3, the
