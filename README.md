@@ -1,6 +1,6 @@
 Tabs - A folder-style theme for Batocera and Knulli handhelds
 =============================================================
-Version 1.0.0
+Version 1.0.1
 
 Theme by NunoWired.
 
@@ -42,22 +42,6 @@ In Batocera / Knulli: Main menu > User interface settings > Theme configuration.
   5; 3 is the current look). Only odd numbers, so the selected game stays in the
   middle. With 1 only the selected game shows, large; with 5 five games show,
   smaller.
-- **Game counter:** the games screen shows the total number of games in the system
-  at the top center, on the same row as the RetroAchievements user name
-  ("Total: 50 games", "Total: 1 game"), in the theme language. Only the total:
-  the current game number does not exist in Batocera's theme variables.
-- **Game and system logos:** on the games screen, the system's colored logo shows
-  under the game on the left, and the selected game's logo under the game on the
-  right, in the strip between the covers and the game name. The game logo only
-  shows when the game has one; the system logo falls back to the white logo when
-  there is no colored one. With 1 column they sit where the side games
-  would be (the 3-column positions); with 5 columns there is only one of
-  each, both at the 3-column size: the system logo centered between columns
-  1 and 2, the game logo centered between columns 4 and 5.
-- **Selected cover:** the selected cover is a bit larger than before (zoom 1.55
-  instead of 1.45).
-- Games without artwork (and empty collections) show a dark grey folder with a
-  small controller, instead of the white folder outline.
 - **Theme language:** see below.
 
 Languages: English, Français, Español, Português (Brasil), Deutsch, Italiano, 日本語, 한국어

@@ -137,13 +137,6 @@ TELA = {
     'txt.total': ['{system:total} games', '{system:total} jeux', '{system:total} juegos',
                   '{system:total} jogos', '{system:total} Spiele', '{system:total} giochi',
                   '{system:total} タイトル', '게임 {system:total}개', '{system:total} 款游戏'],
-    # Games screen counter, top center ("Total: 50 games" / "Total: 1 game")
-    'txt.contadorA': ['Total: ', 'Total : ', 'Total: ', 'Total: ', 'Gesamt: ', 'Totale: ',
-                      '合計：', '전체 게임 ', '总计：'],
-    'txt.contadorJogo': [' game', ' jeu', ' juego', ' jogo', ' Spiel', ' gioco',
-                         ' タイトル', '개', ' 款游戏'],
-    'txt.contadorJogos': [' games', ' jeux', ' juegos', ' jogos', ' Spiele', ' giochi',
-                          ' タイトル', '개', ' 款游戏'],
     'txt.favorites': ['Favorites: {system:favorites}', 'Favoris : {system:favorites}',
                       'Favoritos: {system:favorites}', 'Favoritos: {system:favorites}',
                       'Favoriten: {system:favorites}', 'Preferiti: {system:favorites}',

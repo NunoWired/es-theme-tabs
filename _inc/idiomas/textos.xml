@@ -50,9 +50,6 @@
 		<info.lastplayed>Last played</info.lastplayed>
 		<info.none>None</info.none>
 		<txt.total>{system:total} games</txt.total>
-		<txt.contadorA>Total: </txt.contadorA>
-		<txt.contadorJogo> game</txt.contadorJogo>
-		<txt.contadorJogos> games</txt.contadorJogos>
 		<txt.favorites>Favorites: {system:favorites}</txt.favorites>
 		<txt.players>Players: </txt.players>
 		<txt.playedA>Played </txt.playedA>
@@ -112,9 +109,6 @@
 		<info.lastplayed>Dernière partie</info.lastplayed>
 		<info.none>Aucun</info.none>
 		<txt.total>{system:total} jeux</txt.total>
-		<txt.contadorA>Total : </txt.contadorA>
-		<txt.contadorJogo> jeu</txt.contadorJogo>
-		<txt.contadorJogos> jeux</txt.contadorJogos>
 		<txt.favorites>Favoris : {system:favorites}</txt.favorites>
 		<txt.players>Joueurs : </txt.players>
 		<txt.playedA>Joué </txt.playedA>
@@ -174,9 +168,6 @@
 		<info.lastplayed>Última vez jugado</info.lastplayed>
 		<info.none>Ninguno</info.none>
 		<txt.total>{system:total} juegos</txt.total>
-		<txt.contadorA>Total: </txt.contadorA>
-		<txt.contadorJogo> juego</txt.contadorJogo>
-		<txt.contadorJogos> juegos</txt.contadorJogos>
 		<txt.favorites>Favoritos: {system:favorites}</txt.favorites>
 		<txt.players>Jugadores: </txt.players>
 		<txt.playedA>Jugado </txt.playedA>
@@ -236,9 +227,6 @@
 		<info.lastplayed>Última vez jogado</info.lastplayed>
 		<info.none>Nenhum</info.none>
 		<txt.total>{system:total} jogos</txt.total>
-		<txt.contadorA>Total: </txt.contadorA>
-		<txt.contadorJogo> jogo</txt.contadorJogo>
-		<txt.contadorJogos> jogos</txt.contadorJogos>
 		<txt.favorites>Favoritos: {system:favorites}</txt.favorites>
 		<txt.players>Jogadores: </txt.players>
 		<txt.playedA>Jogado </txt.playedA>
@@ -298,9 +286,6 @@
 		<info.lastplayed>Zuletzt gespielt</info.lastplayed>
 		<info.none>Keine</info.none>
 		<txt.total>{system:total} Spiele</txt.total>
-		<txt.contadorA>Gesamt: </txt.contadorA>
-		<txt.contadorJogo> Spiel</txt.contadorJogo>
-		<txt.contadorJogos> Spiele</txt.contadorJogos>
 		<txt.favorites>Favoriten: {system:favorites}</txt.favorites>
 		<txt.players>Spieler: </txt.players>
 		<txt.playedA></txt.playedA>
@@ -360,9 +345,6 @@
 		<info.lastplayed>Ultima partita</info.lastplayed>
 		<info.none>Nessuno</info.none>
 		<txt.total>{system:total} giochi</txt.total>
-		<txt.contadorA>Totale: </txt.contadorA>
-		<txt.contadorJogo> gioco</txt.contadorJogo>
-		<txt.contadorJogos> giochi</txt.contadorJogos>
 		<txt.favorites>Preferiti: {system:favorites}</txt.favorites>
 		<txt.players>Giocatori: </txt.players>
 		<txt.playedA>Giocato </txt.playedA>
@@ -422,9 +404,6 @@
 		<info.lastplayed>最終プレイ</info.lastplayed>
 		<info.none>なし</info.none>
 		<txt.total>{system:total} タイトル</txt.total>
-		<txt.contadorA>合計：</txt.contadorA>
-		<txt.contadorJogo> タイトル</txt.contadorJogo>
-		<txt.contadorJogos> タイトル</txt.contadorJogos>
 		<txt.favorites>お気に入り：{system:favorites}</txt.favorites>
 		<txt.players>人数：</txt.players>
 		<txt.playedA>プレイ </txt.playedA>
@@ -484,9 +463,6 @@
 		<info.lastplayed>마지막 플레이</info.lastplayed>
 		<info.none>없음</info.none>
 		<txt.total>게임 {system:total}개</txt.total>
-		<txt.contadorA>전체 게임 </txt.contadorA>
-		<txt.contadorJogo>개</txt.contadorJogo>
-		<txt.contadorJogos>개</txt.contadorJogos>
 		<txt.favorites>즐겨찾기: {system:favorites}</txt.favorites>
 		<txt.players>인원: </txt.players>
 		<txt.playedA>플레이 </txt.playedA>
@@ -546,9 +522,6 @@
 		<info.lastplayed>最近游玩</info.lastplayed>
 		<info.none>无</info.none>
 		<txt.total>{system:total} 款游戏</txt.total>
-		<txt.contadorA>总计：</txt.contadorA>
-		<txt.contadorJogo> 款游戏</txt.contadorJogo>
-		<txt.contadorJogos> 款游戏</txt.contadorJogos>
 		<txt.favorites>收藏：{system:favorites}</txt.favorites>
 		<txt.players>人数：</txt.players>
 		<txt.playedA>游玩 </txt.playedA>
