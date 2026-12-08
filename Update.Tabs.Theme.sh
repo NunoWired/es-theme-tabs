@@ -44,8 +44,7 @@
 # entry does not start, set the bit once over SSH:
 #   chmod +x /userdata/roms/ports/Update.Tabs.Theme.sh
 #
-# NOTE on the download: it is done without any login, so this
-# repository must be public (it is).
+# NOTE on the download: it is done without any login, so this repository must be public — make it public in the repository settings before the first run.
 #
 # For testing only: TABS_USERDATA overrides /userdata,
 # TABS_RELEASE_URL overrides the release page, TABS_TARBALL_BASE
