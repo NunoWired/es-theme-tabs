@@ -1,6 +1,6 @@
 Tabs - A folder-style theme for Batocera and Knulli handhelds
 =============================================================
-Version 1.0.0
+Version 1.0.2
 
 Theme by NunoWired.
 
@@ -36,28 +36,17 @@ In Batocera / Knulli: Main menu > User interface settings > Theme configuration.
   for the folder; with 0 only the selected tab shows. The folder contents (system
   image and info) shift to stay centered in the folder as the tabs change.
 - **Video delay on games screen:** how long to wait before the game video starts
-  (1, 2, 5, 10 or 15 seconds, or off; 5 seconds is the default). **Animations**,
+  (15, 10, 5, 2 or 1 seconds, or off; 15 seconds is the default for new installs —
+  users who already picked a value keep it). **Animations**,
   **Theme screen ratio**.
-- **Grid columns:** how many game covers show per row on the games screen (1, 3 or
-  5; 3 is the current look). Only odd numbers, so the selected game stays in the
-  middle. With 1 only the selected game shows, large; with 5 five games show,
-  smaller.
-- **Game counter:** the games screen shows the total number of games in the system
-  at the top center, on the same row as the RetroAchievements user name
-  ("Total: 50 games", "Total: 1 game"), in the theme language. Only the total:
-  the current game number does not exist in Batocera's theme variables.
-- **Game and system logos:** on the games screen, the system's colored logo shows
-  under the game on the left, and the selected game's logo under the game on the
-  right, in the strip between the covers and the game name. The game logo only
-  shows when the game has one; the system logo falls back to the white logo when
-  there is no colored one. With 1 column they sit where the side games
-  would be (the 3-column positions); with 5 columns there is only one of
-  each, both at the 3-column size: the system logo centered between columns
-  1 and 2, the game logo centered between columns 4 and 5.
-- **Selected cover:** the selected cover is a bit larger than before (zoom 1.55
-  instead of 1.45).
-- Games without artwork (and empty collections) show a dark grey folder with a
-  small controller, instead of the white folder outline.
+- **Grid columns:** how many game covers show per row on the games screen (1 or
+  3; 3 is the current look). Only odd numbers, so the selected game stays in the
+  middle. With 1 only the selected game shows, large.
+- **System tab on games screen:** shows or hides the vertical system tab on the
+  left of the games screen (shown is the default).
+- **Games screen layout:** the game name and the info lines now sit close to the
+  bottom of the screen, and the covers are a bit larger, so tall covers (for
+  example Atari 2600) no longer lose their bottom.
 - **Theme language:** see below.
 
 Languages: English, Français, Español, Português (Brasil), Deutsch, Italiano, 日本語, 한국어
@@ -65,6 +54,24 @@ and 简体中文. The theme follows the system language (English when it is not 
 the "Theme language" option changes the on-screen texts. Translations live in
 `tools/textos.py` (corrections are welcome) and are turned into `_inc/idiomas/*.xml` by
 `tools/gerar-idiomas.py`.
+
+
+"Ferramentas" collection
+-----------------------
+The theme styles a fixed collection for the tools (Ports / PortMaster games and
+similar), called **Ferramentas** (Tools in English, and translated to the other
+languages: its tab, folder and wrench logo are in `auto/Ferramentas/_inc/`).
+The mechanism follows Retrofix Mini's per-folder collections (a folder named
+after the collection with its own logo art), adapted to Tabs' generated tabs
+and translated names.
+
+The theme does NOT create the collection by itself: create it in
+EmulationStation (Main menu > Game collection settings > Create new custom
+collection), name it exactly **Ferramentas**, and add the games to it. The
+theme then shows it as its own entry on the home screen, with the translated
+name. The `collections.info` file at the theme root lists the collection so
+EmulationStation gives it its own entry instead of grouping it under
+"Collections".
 
 
 Versioning and updates
@@ -86,10 +93,20 @@ To update the theme on the device, use the **Update Tabs Theme** port:
 3. Open Ports > Update Tabs Theme. It finds the installed Tabs theme,
    checks the latest release on GitHub and, when there is a newer version,
    downloads it, checks that it really is a Tabs theme of that version,
-   keeps a backup of the old theme (`<folder>.bak`) and swaps the folders.
-   The result screen closes by itself after a few seconds; the full log is
-   at `/userdata/system/tema-tabs-update.log`. The port stays in Ports:
-   run it again any time a new version comes out.
+   keeps a backup of the old theme in `/userdata/system/backup/` and swaps
+   the folders. The backup is never left inside `/userdata/themes/`: a
+   backup there becomes a second theme that EmulationStation may load
+   instead of the new one. On every run the port also moves any stray
+   `<folder>.bak` left inside `/userdata/themes/` to the backup folder.
+   After a successful update the port also updates itself with the new
+   `Update.Tabs.Theme.sh` from the release, so the next update needs no
+   manual copy. The result screen closes by itself after a few seconds;
+   the full log is at `/userdata/system/tema-tabs-update.log`. The port
+   stays in Ports: run it again any time a new version comes out.
+
+   To update to version 1.0.2, copy the new `Update.Tabs.Theme.sh` once by
+   hand (the older port cannot update itself yet); from 1.0.2 on the port
+   updates itself.
 4. After an update, restart EmulationStation from its menu so the new
    theme loads.
 
@@ -142,7 +159,9 @@ Credits:
   the fonts themselves are not included.
 - The trophy in the RetroAchievements badge, the RetroAchievements collection art
   (`auto/auto-retroachievements/_inc/arte.svg`) and its logos is the Material Design
-  "emoji_events" icon by Google, Apache License 2.0.
+  "emoji_events" icon by Google, Apache License 2.0. The wrench in the Ferramentas
+  collection logos (`auto/Ferramentas/_inc/logo-branco*.svg`) is the Material Design
+  "build" icon by Google, Apache License 2.0.
 - Tabs, folders and logo (`tools/gerar-pastas.py`) were made for this theme.
 - The camera line art of the Screenshots gallery (`systems/imageviewer/_inc/silhueta.svg`) was
   made for this theme, in the style of the Carbon drawings.

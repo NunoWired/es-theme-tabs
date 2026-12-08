@@ -2,7 +2,7 @@
 
 <!--
 theme name:     Tabs
-version:        1.0.0
+version:        1.0.2
 author:         NunoWired
 based on:       Retrofix Mini, by 20goto10 (CC BY-NC-SA 4.0)
 System      	Batocera, Knulli 5.41+
@@ -35,10 +35,13 @@ Structure:
 
 	<!-- ================= Theme options ================= -->
 
+	<!-- Video delay on the games screen, longest first: the first include is
+	     the default (15 seconds, by choice). Users who already picked a value
+	     keep it, it is saved in es_settings.cfg. -->
 	<subset name="systemVideoDelay" displayName="${subset.systemVideoDelay}">
-		<include name="5 Seconds" displayName="${video.5s}"/>
-		<include name="10 Seconds" displayName="${video.10s}"/>
 		<include name="15 Seconds" displayName="${video.15s}"/>
+		<include name="10 Seconds" displayName="${video.10s}"/>
+		<include name="5 Seconds" displayName="${video.5s}"/>
 		<include name="2 Seconds" displayName="${video.2s}"/>
 		<include name="1 Second" displayName="${video.1s}"/>
 		<include name="Video off" displayName="${video.off}"/>
@@ -75,11 +78,17 @@ Structure:
 	<!-- Games screen: how many game covers show per row. Odd numbers only, so
 	     the selected game stays in the middle. The first include is the
 	     default (3 = as before). The carousel geometry below follows this
-	     option; the game/system logos under the side games move with it. -->
+	     option. -->
 	<subset name="gridColumns" displayName="${subset.gridColumns}">
 		<include name="3" displayName="3"/>
 		<include name="1" displayName="1"/>
-		<include name="5" displayName="5"/>
+	</subset>
+
+	<!-- Games screen: show or hide the vertical system tab on the left.
+	     Shown is the default, as before. -->
+	<subset name="gamesSystemTab" displayName="${subset.gamesSystemTab}">
+		<include name="on" displayName="${stats.on}"/>
+		<include name="off" displayName="${stats.off}"/>
 	</subset>
 
 	<subset name="gameArtwork" displayName="${subset.gameArtwork}">
@@ -815,28 +824,6 @@ Structure:
 			<zIndex>50</zIndex>
 		</text>
 
-		<!-- Games in this system, top center, on the same row as the
-		     RetroAchievements user name ("Total: 50 games", "Total: 1 game").
-		     Translated by the theme's own table, like the home screen texts.
-		     Only the total: the current game number (19/50) does not exist in
-		     Batocera's theme variables. With zero games the total is written
-		     as "0" (Batocera writes "None" instead of the number in some
-		     bindings). Shown always, even with RetroAchievements off. -->
-		<text name="contador-jogos" extra="true">
-			<text>{system:total} == 0 ? "${txt.contadorA}" + "0" + "${txt.contadorJogos}" : "${txt.contadorA}" + {system:total} + ({system:total} == 1 ? "${txt.contadorJogo}" : "${txt.contadorJogos}")</text>
-			<pos>0.53 0.0417</pos>
-			<pos ifSubset="aspect-ratio:4-3">0.54 0.0417</pos>
-			<pos ifSubset="aspect-ratio:1-1">0.553 0.0417</pos>
-			<origin>0.5 0.5</origin>
-			<size>0.34 0.045</size>
-			<alignment>center</alignment>
-			<verticalAlignment>center</verticalAlignment>
-			<fontPath>./_inc/fonts/RedHatDisplay-Bold.ttf</fontPath>
-			<fontSize>0.035</fontSize>
-			<color>ffffffff</color>
-			<zIndex>50</zIndex>
-		</text>
-
 		<image name="gridbackground" extra="true">
 			<path>./_inc/assets/dark/fundo.png</path>
 			<path ifSubset="aspect-ratio:4-3|1-1">./_inc/assets/dark/4-3-ratio/fundo.png</path>
@@ -858,6 +845,7 @@ Structure:
 			<size ifSubset="aspect-ratio:4-3">0.0802 1.0</size>
 			<size ifSubset="aspect-ratio:1-1">0.1069 1.0</size>
 			<linearSmooth>true</linearSmooth>
+			<visible ifSubset="gamesSystemTab:off">false</visible>
 			<zIndex>1</zIndex>
 		</image>
 
@@ -928,17 +916,16 @@ Structure:
 			<pos>0.06 0</pos>
 			<pos ifSubset="aspect-ratio:4-3">0.0802 0</pos>
 			<pos ifSubset="aspect-ratio:1-1">0.1069 0</pos>
-			<size>0.94 0.80</size>
-			<size ifSubset="aspect-ratio:4-3">0.9198 0.80</size>
-			<size ifSubset="aspect-ratio:1-1">0.8931 0.80</size>
+			<size>0.94 0.85</size>
+			<size ifSubset="aspect-ratio:4-3">0.9198 0.82</size>
+			<size ifSubset="aspect-ratio:1-1">0.8931 0.81</size>
 			<padding>0 0.10 0 0</padding>
 			<margin>0 0</margin>
 			<!-- Grid columns option: odd numbers only (1, 3 or 5), so the
 			     selected game stays in the middle. Base is 3, as before. -->
 			<autoLayout>3 1</autoLayout>
 			<autoLayout ifSubset="gridColumns:1">1 1</autoLayout>
-			<autoLayout ifSubset="gridColumns:5">5 1</autoLayout>
-			<autoLayoutSelectedZoom>1.55</autoLayoutSelectedZoom>
+			<autoLayoutSelectedZoom>1.45</autoLayoutSelectedZoom>
 			<centerSelection>true</centerSelection>
 			<scrollLoop>true</scrollLoop>
 			<scrollDirection>horizontal</scrollDirection>
@@ -959,60 +946,13 @@ Structure:
 			<imageSource ifSubset="gameArtwork:Logo">marquee</imageSource>
 		</imagegrid>
 
-		<!-- Logos under the side games, in the strip between the bottom of the
-		     side covers (~0.65) and the top of the game name (~0.825): they
-		     never touch either. The left logo is the system's colored logo
-		     (white logo only as a fallback); the right logo is the selected
-		     game's logo (only when the game has one). Both keep the
-		     3-column size (maxSize 0.20 x 0.07) in every grid size. With
-		     1 column they sit where the side games would be (the 3-column
-		     positions); with 5 columns there is only one of each: the system
-		     logo centered between columns 1 and 2, the game logo centered
-		     between columns 4 and 5. -->
-		<image name="logo-jogo" extra="true">
-			<path>{game:marquee}</path>
-			<pos>0.843 0.74</pos>
-			<pos ifSubset="gridColumns:1">0.843 0.74</pos>
-			<pos ifSubset="gridColumns:5">0.812 0.74</pos>
-			<pos ifSubset="gridColumns:1, aspect-ratio:4-3">0.8467 0.74</pos>
-			<pos ifSubset="gridColumns:3, aspect-ratio:4-3">0.8467 0.74</pos>
-			<pos ifSubset="gridColumns:5, aspect-ratio:4-3">0.8160 0.74</pos>
-			<pos ifSubset="gridColumns:1, aspect-ratio:1-1">0.8511 0.74</pos>
-			<pos ifSubset="gridColumns:3, aspect-ratio:1-1">0.8511 0.74</pos>
-			<pos ifSubset="gridColumns:5, aspect-ratio:1-1">0.8214 0.74</pos>
-			<origin>0.5 0.5</origin>
-			<maxSize>0.20 0.07</maxSize>
-			<linearSmooth>true</linearSmooth>
-			<visible>exists({game:marquee})</visible>
-			<zIndex>30</zIndex>
-		</image>
-		<image name="logo-sistema" extra="true">
-			<path>./systems/${system.theme}/_inc/mainlogo.svg</path>
-			<path>./auto/${system.theme}/_inc/mainlogo.svg</path>
-			<path>./systems/${system.theme}/_inc/logo-branco.svg</path>
-			<path>./auto/${system.theme}/_inc/logo-branco.svg</path>
-			<pos>0.217 0.74</pos>
-			<pos ifSubset="gridColumns:1">0.217 0.74</pos>
-			<pos ifSubset="gridColumns:5">0.248 0.74</pos>
-			<pos ifSubset="gridColumns:1, aspect-ratio:4-3">0.2335 0.74</pos>
-			<pos ifSubset="gridColumns:3, aspect-ratio:4-3">0.2335 0.74</pos>
-			<pos ifSubset="gridColumns:5, aspect-ratio:4-3">0.2642 0.74</pos>
-			<pos ifSubset="gridColumns:1, aspect-ratio:1-1">0.2558 0.74</pos>
-			<pos ifSubset="gridColumns:3, aspect-ratio:1-1">0.2558 0.74</pos>
-			<pos ifSubset="gridColumns:5, aspect-ratio:1-1">0.2855 0.74</pos>
-			<origin>0.5 0.5</origin>
-			<maxSize>0.20 0.07</maxSize>
-			<linearSmooth>true</linearSmooth>
-			<zIndex>30</zIndex>
-		</image>
-
 		<!-- Side games: smaller (no zoom) and darkened -->
 		<gridtile name="default">
 			<!-- In pixels: Knulli's EmulationStation does not scale fractions here
 			     (they end up as almost no margin and the covers grow off screen).
 			     4:3 and 1:1 values are for 640 x 480 and 720 x 720 screens. -->
-			<padding>60 110</padding>
-			<padding ifSubset="aspect-ratio:4-3">29 62</padding>
+			<padding>60 95</padding>
+			<padding ifSubset="aspect-ratio:4-3">29 60</padding>
 			<padding ifSubset="aspect-ratio:1-1">32 94</padding>
 			<imageSizeMode>maxSize</imageSizeMode>
 			<backgroundColor>00000000</backgroundColor>
@@ -1025,8 +965,8 @@ Structure:
 			<!-- In pixels: Knulli's EmulationStation does not scale fractions here
 			     (they end up as almost no margin and the covers grow off screen).
 			     4:3 and 1:1 values are for 640 x 480 and 720 x 720 screens. -->
-			<padding>60 110</padding>
-			<padding ifSubset="aspect-ratio:4-3">29 62</padding>
+			<padding>60 95</padding>
+			<padding ifSubset="aspect-ratio:4-3">29 60</padding>
 			<padding ifSubset="aspect-ratio:1-1">32 94</padding>
 			<imageSizeMode>maxSize</imageSizeMode>
 			<backgroundColor>00000000</backgroundColor>
@@ -1040,9 +980,9 @@ Structure:
 
 		<!-- Name of the selected game, below the center image -->
 		<text name="md_name">
-			<pos>0.53 0.865</pos>
-			<pos ifSubset="aspect-ratio:4-3">0.54 0.865</pos>
-			<pos ifSubset="aspect-ratio:1-1">0.553 0.865</pos>
+			<pos>0.53 0.90</pos>
+			<pos ifSubset="aspect-ratio:4-3">0.54 0.90</pos>
+			<pos ifSubset="aspect-ratio:1-1">0.553 0.90</pos>
 			<size>0.85 0.08</size>
 			<!-- Long names scroll sideways instead of being cut -->
 			<autoScroll>horizontal</autoScroll>
@@ -1065,9 +1005,9 @@ Structure:
 		     an empty result. -->
 		<text name="info-line" extra="true">
 			<text>(${info.item1.vazio} + ${info.item2.vazio} * 2 + ${info.item3.vazio} * 4) == 0 ? ${info.item1.valor} + " • " + ${info.item2.valor} + " • " + ${info.item3.valor} : (${info.item1.vazio} + ${info.item2.vazio} * 2 + ${info.item3.vazio} * 4) == 1 ? ${info.item2.valor} + " • " + ${info.item3.valor} : (${info.item1.vazio} + ${info.item2.vazio} * 2 + ${info.item3.vazio} * 4) == 2 ? ${info.item1.valor} + " • " + ${info.item3.valor} : (${info.item1.vazio} + ${info.item2.vazio} * 2 + ${info.item3.vazio} * 4) == 3 ? ${info.item3.valor} : (${info.item1.vazio} + ${info.item2.vazio} * 2 + ${info.item3.vazio} * 4) == 4 ? ${info.item1.valor} + " • " + ${info.item2.valor} : (${info.item1.vazio} + ${info.item2.vazio} * 2 + ${info.item3.vazio} * 4) == 5 ? ${info.item2.valor} : (${info.item1.vazio} + ${info.item2.vazio} * 2 + ${info.item3.vazio} * 4) == 6 ? ${info.item1.valor} : ""</text>
-			<pos>0.53 0.935</pos>
-			<pos ifSubset="aspect-ratio:4-3">0.54 0.935</pos>
-			<pos ifSubset="aspect-ratio:1-1">0.553 0.935</pos>
+			<pos>0.53 0.97</pos>
+			<pos ifSubset="aspect-ratio:4-3">0.54 0.97</pos>
+			<pos ifSubset="aspect-ratio:1-1">0.553 0.97</pos>
 			<size>0.85 0.05</size>
 			<autoScroll>horizontal</autoScroll>
 			<autoScrollDelay>1500</autoScrollDelay>

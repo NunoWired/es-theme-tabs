@@ -10,8 +10,9 @@ For each system in the SISTEMAS table it creates, in the system's _inc folder:
 It also creates _inc/pastas/aba-padrao.svg and pasta-padrao.svg, used by
 systems that are not in the table, and _inc/assets/logo-tabs.svg.
 Collections (tools/textos.py, ABAS): aba-<lang>.svg with the translated name, and
-logo-branco-<lang>.svg (star + "Favorites") for auto-favorites; logo-branco.svg
-is the English one.
+logo-branco-<lang>.svg (star + "Favorites") for auto-favorites, (trophy +
+"RetroAchievements") for auto-retroachievements, (wrench + "Ferramentas") for
+auto/Ferramentas; logo-branco.svg is the English one.
 Japanese, Korean and Chinese use Noto Sans JP/KR/SC Bold (OFL license), only to
 generate the outlines: put the static .ttf files in the folder named by the
 FONTES_CJK environment variable (NotoSans-jp-Bold.ttf, NotoSans-kr-Bold.ttf,
@@ -58,6 +59,10 @@ SISTEMAS = {
     'auto/auto-allgames':   ('Todos os Jogos',       '#455a64', BRANCO),
     'auto/auto-favorites':  ('Favoritos',            '#b8901e', BRANCO),
     'auto/auto-retroachievements': ('Conquistas Retrô', '#1d3f73', BRANCO),
+    # Fixed collection for the tools (Ports / PortMaster games and similar):
+    # a custom collection the user creates in EmulationStation with this name
+    # (see collections.info at the theme root).
+    'auto/Ferramentas':     ('Ferramentas',          '#00796b', BRANCO),
 }
 PADRAO = ('', '#5a5f66', BRANCO)
 
@@ -183,14 +188,48 @@ for pasta_sis, (nome, _, _) in TODOS.items():
 # a plain empty folder drawn in translucent white lines, cover-shaped, so it
 # sits quietly on any folder color.
 def sem_imagem():
-    w, h = 300, 400
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">\n'
-            f'  <!-- Games without artwork: empty folder outline, made by tools/gerar-pastas.py -->\n'
-            f'  <g fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="8" stroke-linejoin="round">\n'
-            f'    <path d="M50 140 V122 Q50 112 60 112 H118 Q126 112 131 119 L141 132 H240 Q250 132 250 142 '
-            f'V278 Q250 288 240 288 H60 Q50 288 50 278 Z"/>\n'
-            f'    <path d="M50 158 H250"/>\n'
-            f'  </g>\n</svg>\n')
+    # Dark folder with a big clear gamepad (plus D-pad, 4 buttons in a
+    # diamond, shoulder buttons): unmistakably a controller, not glasses.
+    # Same drawing as _inc/images/sem-imagem.svg; keep both in sync.
+    return (
+        '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="400" viewBox="0 0 300 400">\n'
+        "  <!-- Games without artwork (and empty collections): a folder in the theme's\n"
+        '       dark greys, with a big clear gamepad in the middle.\n'
+        '       The pad is unmistakable: a plus-shaped D-pad on the left, four buttons in\n'
+        '       a diamond on the right, shoulder buttons on top, all inside one body\n'
+        '       outline. Made by hand (tools/gerar-pastas.py keeps the same drawing in\n'
+        '       its sem_imagem(), so regenerating the folders does not bring back the\n'
+        '       old one). Same folder shape and viewBox as before. -->\n'
+        '  <defs>\n'
+        '    <linearGradient id="fundo" x1="0" y1="0" x2="0" y2="1">\n'
+        '      <stop offset="0" stop-color="#3a3a3e"/>\n'
+        '      <stop offset="1" stop-color="#2e2e31"/>\n'
+        '    </linearGradient>\n'
+        '  </defs>\n'
+        '  <g fill="url(#fundo)" stroke="#ffffff" stroke-opacity="0.18" stroke-width="6" stroke-linejoin="round">\n'
+        '    <path d="M50 140 V122 Q50 112 60 112 H118 Q126 112 131 119 L141 132 H240 Q250 132 250 142 V278 Q250 288 240 288 H60 Q50 288 50 278 Z"/>\n'
+        '  </g>\n'
+        '  <path d="M50 158 H250" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="4"/>\n'
+        '  <!-- Gamepad: body, shoulders, D-pad (plus), 4 buttons (diamond), start/select -->\n'
+        '  <g fill="#ffffff" fill-opacity="0.55">\n'
+        '    <!-- shoulder buttons -->\n'
+        '    <rect x="112" y="172" width="24" height="7" rx="3.5"/>\n'
+        '    <rect x="164" y="172" width="24" height="7" rx="3.5"/>\n'
+        '    <!-- D-pad: a plus, not a circle -->\n'
+        '    <rect x="123" y="190" width="10" height="28" rx="2"/>\n'
+        '    <rect x="114" y="199" width="28" height="10" rx="2"/>\n'
+        '    <!-- 4 buttons in a diamond -->\n'
+        '    <circle cx="172" cy="192" r="5.5"/>\n'
+        '    <circle cx="184" cy="204" r="5.5"/>\n'
+        '    <circle cx="172" cy="216" r="5.5"/>\n'
+        '    <circle cx="160" cy="204" r="5.5"/>\n'
+        '    <!-- start / select -->\n'
+        '    <circle cx="147" cy="192" r="2.2"/>\n'
+        '    <circle cx="159" cy="192" r="2.2"/>\n'
+        '  </g>\n'
+        '  <rect x="98" y="178" width="104" height="52" rx="20" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="5"/>\n'
+        '</svg>\n'
+    )
 
 grava(os.path.join(RAIZ, '_inc', 'images', 'sem-imagem.svg'), sem_imagem())
 print(f'{len(TODOS)} folders ({len(SISTEMAS)} with their own color) + default + logo')
@@ -206,6 +245,11 @@ ESTRELA = ('<g transform="translate(7 7.5) scale(0.26)"><path d="M50.00 2.00 L61
 
 # Trophy (Material Design "emoji_events" icon, Apache 2.0), 24 x 24, for RetroAchievements
 TROFEU = ('<g transform="translate(6 6) scale(1.17)"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94.63 1.5 1.98 2.63 3.61 2.96V19H7v2h10v-2h-4v-3.1c1.63-.33 2.98-1.46 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z" fill="#ffffff"/></g>')
+
+# Wrench (Material Design "build" icon, Apache 2.0), 24 x 24, for Ferramentas
+CHAVE = ('<g transform="translate(6 6) scale(1.17)"><path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 '
+         '6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z" '
+         'fill="#ffffff"/></g>')
 
 def logo_icone(nome, f, icone=None, comentario='Favorites collection'):
     """Icon (star by default) + name, white, in italics."""
@@ -247,9 +291,13 @@ for pasta_sis, nomes in ABAS.items():
             pulados.add(codigo)
             continue
         grava(os.path.join(base, f'aba-{codigo}.svg'), aba(nome, cor, cor_texto, f))
-        if pasta_sis in ('auto/auto-favorites', 'auto/auto-retroachievements'):
-            logo = (logo_favoritos(nome, f) if pasta_sis == 'auto/auto-favorites' else
-                    logo_icone(nome, f, TROFEU, 'RetroAchievements collection'))
+        if pasta_sis in ('auto/auto-favorites', 'auto/auto-retroachievements', 'auto/Ferramentas'):
+            if pasta_sis == 'auto/auto-favorites':
+                logo = logo_favoritos(nome, f)
+            elif pasta_sis == 'auto/auto-retroachievements':
+                logo = logo_icone(nome, f, TROFEU, 'RetroAchievements collection')
+            else:
+                logo = logo_icone(nome, f, CHAVE, 'Ferramentas collection')
             grava(os.path.join(base, f'logo-branco-{codigo}.svg'), logo)
             if codigo == 'en':
                 grava(os.path.join(base, 'logo-branco.svg'), logo)

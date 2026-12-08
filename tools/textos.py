@@ -95,6 +95,11 @@ MENU = {
     'subset.gridColumns': ['Grid columns', 'Colonnes de la grille', 'Columnas de la cuadrícula',
                            'Colunas da grade', 'Raster-Spalten', 'Colonne della griglia',
                            'グリッドの列数', '그리드 열 수', '网格列数'],
+    # Games screen: show or hide the vertical system tab on the left
+    'subset.gamesSystemTab': ['System tab on games screen', "Onglet du système (écran des jeux)",
+                              'Pestaña del sistema (pantalla de juegos)', 'Aba do sistema na tela de jogos',
+                              'System-Tab (Spieleliste)', 'Scheda del sistema (schermata giochi)',
+                              'ゲーム画面のシステムタブ', '게임 화면 시스템 탭', '游戏界面系统选项卡'],
     'subset.aspectRatio': ['Theme screen ratio', "Format d'écran du thème",
                            'Proporción de pantalla del tema', 'Proporção da tela do tema',
                            'Bildformat des Themes', 'Proporzioni dello schermo del tema',
@@ -137,13 +142,6 @@ TELA = {
     'txt.total': ['{system:total} games', '{system:total} jeux', '{system:total} juegos',
                   '{system:total} jogos', '{system:total} Spiele', '{system:total} giochi',
                   '{system:total} タイトル', '게임 {system:total}개', '{system:total} 款游戏'],
-    # Games screen counter, top center ("Total: 50 games" / "Total: 1 game")
-    'txt.contadorA': ['Total: ', 'Total : ', 'Total: ', 'Total: ', 'Gesamt: ', 'Totale: ',
-                      '合計：', '전체 게임 ', '总计：'],
-    'txt.contadorJogo': [' game', ' jeu', ' juego', ' jogo', ' Spiel', ' gioco',
-                         ' タイトル', '개', ' 款游戏'],
-    'txt.contadorJogos': [' games', ' jeux', ' juegos', ' jogos', ' Spiele', ' giochi',
-                          ' タイトル', '개', ' 款游戏'],
     'txt.favorites': ['Favorites: {system:favorites}', 'Favoris : {system:favorites}',
                       'Favoritos: {system:favorites}', 'Favoritos: {system:favorites}',
                       'Favoriten: {system:favorites}', 'Preferiti: {system:favorites}',
@@ -190,6 +188,10 @@ ABAS = {
     'auto/auto-sports': ['Sports', 'Sport', 'Deportes', 'Esportes', 'Sport', 'Sport', 'スポーツ', '스포츠', '体育'],
     'auto/custom-collections': ['Collections', 'Collections', 'Colecciones', 'Coleções', 'Sammlungen',
                                 'Collezioni', 'コレクション', '컬렉션', '合集'],
+    # Fixed collection for the tools (Ports / PortMaster games and similar):
+    # a custom collection the user creates in EmulationStation with this name.
+    'auto/Ferramentas': ['Tools', 'Outils', 'Herramientas', 'Ferramentas', 'Werkzeuge',
+                         'Strumenti', 'ツール', '도구', '工具'],
     'auto/auto-retroachievements': ['RetroAchievements', 'RetroAchievements', 'RetroAchievements',
                                     'Conquistas Retrô', 'RetroAchievements', 'RetroAchievements',
                                     'レトロアチーブメント', '레트로 업적', '复古成就'],

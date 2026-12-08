@@ -34,6 +34,7 @@
 		<stats.off>Hidden</stats.off>
 		<subset.systemTabs>System tabs</subset.systemTabs>
 		<subset.gridColumns>Grid columns</subset.gridColumns>
+		<subset.gamesSystemTab>System tab on games screen</subset.gamesSystemTab>
 		<subset.aspectRatio>Theme screen ratio</subset.aspectRatio>
 		<subset.infoItem1>Info line: item 1</subset.infoItem1>
 		<subset.infoItem2>Info line: item 2</subset.infoItem2>
@@ -50,9 +51,6 @@
 		<info.lastplayed>Last played</info.lastplayed>
 		<info.none>None</info.none>
 		<txt.total>{system:total} games</txt.total>
-		<txt.contadorA>Total: </txt.contadorA>
-		<txt.contadorJogo> game</txt.contadorJogo>
-		<txt.contadorJogos> games</txt.contadorJogos>
 		<txt.favorites>Favorites: {system:favorites}</txt.favorites>
 		<txt.players>Players: </txt.players>
 		<txt.playedA>Played </txt.playedA>
@@ -96,6 +94,7 @@
 		<stats.off>Masquées</stats.off>
 		<subset.systemTabs>Onglets des systèmes</subset.systemTabs>
 		<subset.gridColumns>Colonnes de la grille</subset.gridColumns>
+		<subset.gamesSystemTab>Onglet du système (écran des jeux)</subset.gamesSystemTab>
 		<subset.aspectRatio>Format d'écran du thème</subset.aspectRatio>
 		<subset.infoItem1>Ligne d'infos : élément 1</subset.infoItem1>
 		<subset.infoItem2>Ligne d'infos : élément 2</subset.infoItem2>
@@ -112,9 +111,6 @@
 		<info.lastplayed>Dernière partie</info.lastplayed>
 		<info.none>Aucun</info.none>
 		<txt.total>{system:total} jeux</txt.total>
-		<txt.contadorA>Total : </txt.contadorA>
-		<txt.contadorJogo> jeu</txt.contadorJogo>
-		<txt.contadorJogos> jeux</txt.contadorJogos>
 		<txt.favorites>Favoris : {system:favorites}</txt.favorites>
 		<txt.players>Joueurs : </txt.players>
 		<txt.playedA>Joué </txt.playedA>
@@ -158,6 +154,7 @@
 		<stats.off>Ocultas</stats.off>
 		<subset.systemTabs>Pestañas de sistemas</subset.systemTabs>
 		<subset.gridColumns>Columnas de la cuadrícula</subset.gridColumns>
+		<subset.gamesSystemTab>Pestaña del sistema (pantalla de juegos)</subset.gamesSystemTab>
 		<subset.aspectRatio>Proporción de pantalla del tema</subset.aspectRatio>
 		<subset.infoItem1>Línea de información: elemento 1</subset.infoItem1>
 		<subset.infoItem2>Línea de información: elemento 2</subset.infoItem2>
@@ -174,9 +171,6 @@
 		<info.lastplayed>Última vez jugado</info.lastplayed>
 		<info.none>Ninguno</info.none>
 		<txt.total>{system:total} juegos</txt.total>
-		<txt.contadorA>Total: </txt.contadorA>
-		<txt.contadorJogo> juego</txt.contadorJogo>
-		<txt.contadorJogos> juegos</txt.contadorJogos>
 		<txt.favorites>Favoritos: {system:favorites}</txt.favorites>
 		<txt.players>Jugadores: </txt.players>
 		<txt.playedA>Jugado </txt.playedA>
@@ -220,6 +214,7 @@
 		<stats.off>Escondidas</stats.off>
 		<subset.systemTabs>Abas dos sistemas</subset.systemTabs>
 		<subset.gridColumns>Colunas da grade</subset.gridColumns>
+		<subset.gamesSystemTab>Aba do sistema na tela de jogos</subset.gamesSystemTab>
 		<subset.aspectRatio>Proporção da tela do tema</subset.aspectRatio>
 		<subset.infoItem1>Linha de informações: item 1</subset.infoItem1>
 		<subset.infoItem2>Linha de informações: item 2</subset.infoItem2>
@@ -236,9 +231,6 @@
 		<info.lastplayed>Última vez jogado</info.lastplayed>
 		<info.none>Nenhum</info.none>
 		<txt.total>{system:total} jogos</txt.total>
-		<txt.contadorA>Total: </txt.contadorA>
-		<txt.contadorJogo> jogo</txt.contadorJogo>
-		<txt.contadorJogos> jogos</txt.contadorJogos>
 		<txt.favorites>Favoritos: {system:favorites}</txt.favorites>
 		<txt.players>Jogadores: </txt.players>
 		<txt.playedA>Jogado </txt.playedA>
@@ -282,6 +274,7 @@
 		<stats.off>Ausgeblendet</stats.off>
 		<subset.systemTabs>System-Tabs</subset.systemTabs>
 		<subset.gridColumns>Raster-Spalten</subset.gridColumns>
+		<subset.gamesSystemTab>System-Tab (Spieleliste)</subset.gamesSystemTab>
 		<subset.aspectRatio>Bildformat des Themes</subset.aspectRatio>
 		<subset.infoItem1>Infozeile: Eintrag 1</subset.infoItem1>
 		<subset.infoItem2>Infozeile: Eintrag 2</subset.infoItem2>
@@ -298,9 +291,6 @@
 		<info.lastplayed>Zuletzt gespielt</info.lastplayed>
 		<info.none>Keine</info.none>
 		<txt.total>{system:total} Spiele</txt.total>
-		<txt.contadorA>Gesamt: </txt.contadorA>
-		<txt.contadorJogo> Spiel</txt.contadorJogo>
-		<txt.contadorJogos> Spiele</txt.contadorJogos>
 		<txt.favorites>Favoriten: {system:favorites}</txt.favorites>
 		<txt.players>Spieler: </txt.players>
 		<txt.playedA></txt.playedA>
@@ -344,6 +334,7 @@
 		<stats.off>Nascoste</stats.off>
 		<subset.systemTabs>Schede dei sistemi</subset.systemTabs>
 		<subset.gridColumns>Colonne della griglia</subset.gridColumns>
+		<subset.gamesSystemTab>Scheda del sistema (schermata giochi)</subset.gamesSystemTab>
 		<subset.aspectRatio>Proporzioni dello schermo del tema</subset.aspectRatio>
 		<subset.infoItem1>Riga info: elemento 1</subset.infoItem1>
 		<subset.infoItem2>Riga info: elemento 2</subset.infoItem2>
@@ -360,9 +351,6 @@
 		<info.lastplayed>Ultima partita</info.lastplayed>
 		<info.none>Nessuno</info.none>
 		<txt.total>{system:total} giochi</txt.total>
-		<txt.contadorA>Totale: </txt.contadorA>
-		<txt.contadorJogo> gioco</txt.contadorJogo>
-		<txt.contadorJogos> giochi</txt.contadorJogos>
 		<txt.favorites>Preferiti: {system:favorites}</txt.favorites>
 		<txt.players>Giocatori: </txt.players>
 		<txt.playedA>Giocato </txt.playedA>
@@ -406,6 +394,7 @@
 		<stats.off>非表示</stats.off>
 		<subset.systemTabs>システムのタブ</subset.systemTabs>
 		<subset.gridColumns>グリッドの列数</subset.gridColumns>
+		<subset.gamesSystemTab>ゲーム画面のシステムタブ</subset.gamesSystemTab>
 		<subset.aspectRatio>テーマの画面比率</subset.aspectRatio>
 		<subset.infoItem1>情報ライン：項目1</subset.infoItem1>
 		<subset.infoItem2>情報ライン：項目2</subset.infoItem2>
@@ -422,9 +411,6 @@
 		<info.lastplayed>最終プレイ</info.lastplayed>
 		<info.none>なし</info.none>
 		<txt.total>{system:total} タイトル</txt.total>
-		<txt.contadorA>合計：</txt.contadorA>
-		<txt.contadorJogo> タイトル</txt.contadorJogo>
-		<txt.contadorJogos> タイトル</txt.contadorJogos>
 		<txt.favorites>お気に入り：{system:favorites}</txt.favorites>
 		<txt.players>人数：</txt.players>
 		<txt.playedA>プレイ </txt.playedA>
@@ -468,6 +454,7 @@
 		<stats.off>숨김</stats.off>
 		<subset.systemTabs>시스템 탭</subset.systemTabs>
 		<subset.gridColumns>그리드 열 수</subset.gridColumns>
+		<subset.gamesSystemTab>게임 화면 시스템 탭</subset.gamesSystemTab>
 		<subset.aspectRatio>테마 화면 비율</subset.aspectRatio>
 		<subset.infoItem1>정보 줄: 항목 1</subset.infoItem1>
 		<subset.infoItem2>정보 줄: 항목 2</subset.infoItem2>
@@ -484,9 +471,6 @@
 		<info.lastplayed>마지막 플레이</info.lastplayed>
 		<info.none>없음</info.none>
 		<txt.total>게임 {system:total}개</txt.total>
-		<txt.contadorA>전체 게임 </txt.contadorA>
-		<txt.contadorJogo>개</txt.contadorJogo>
-		<txt.contadorJogos>개</txt.contadorJogos>
 		<txt.favorites>즐겨찾기: {system:favorites}</txt.favorites>
 		<txt.players>인원: </txt.players>
 		<txt.playedA>플레이 </txt.playedA>
@@ -530,6 +514,7 @@
 		<stats.off>隐藏</stats.off>
 		<subset.systemTabs>系统选项卡</subset.systemTabs>
 		<subset.gridColumns>网格列数</subset.gridColumns>
+		<subset.gamesSystemTab>游戏界面系统选项卡</subset.gamesSystemTab>
 		<subset.aspectRatio>主题屏幕比例</subset.aspectRatio>
 		<subset.infoItem1>信息栏：项目1</subset.infoItem1>
 		<subset.infoItem2>信息栏：项目2</subset.infoItem2>
@@ -546,9 +531,6 @@
 		<info.lastplayed>最近游玩</info.lastplayed>
 		<info.none>无</info.none>
 		<txt.total>{system:total} 款游戏</txt.total>
-		<txt.contadorA>总计：</txt.contadorA>
-		<txt.contadorJogo> 款游戏</txt.contadorJogo>
-		<txt.contadorJogos> 款游戏</txt.contadorJogos>
 		<txt.favorites>收藏：{system:favorites}</txt.favorites>
 		<txt.players>人数：</txt.players>
 		<txt.playedA>游玩 </txt.playedA>
