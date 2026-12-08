@@ -1,6 +1,6 @@
 Tabs - A folder-style theme for Batocera and Knulli handhelds
 =============================================================
-Version 1.0.4
+Version 1.0.5
 
 Theme by NunoWired.
 
@@ -96,20 +96,29 @@ To update the theme on the device, use the **Update Tabs Theme** tool:
 3. Open Tools > Update Tabs Theme. It finds the installed Tabs theme,
    checks the latest release on GitHub and, when there is a newer version,
    downloads it, checks that it really is a Tabs theme of that version,
-   and only then deletes the old theme folder and moves the new one in.
-   Both steps are checked: if the old folder cannot be removed the
-   update stops before the move, and after the move the tool checks
-   that the new `theme.xml` and `VERSION` are in place before reporting
-   success. There is NO backup of the theme on the device: the theme can always
+   and only then swaps the folders by rename: the old folder is moved
+   aside to a staging folder in `/userdata/system/` and the new one is
+   moved in. A rename never deletes contents, so it works even while
+   EmulationStation keeps theme files open — deleting the live theme
+   does not work on this device (EmulationStation keeps one
+   `controle.webp` open per `_inc` folder, and `/userdata` is a FUSE
+   filesystem where open files cannot be deleted). After the move the
+   tool checks that the new `theme.xml` and `VERSION` are in place
+   before reporting success, and puts the old theme back if they are
+   not, so a failed update leaves the old theme intact. The old theme
+   in staging is deleted on the next run, after EmulationStation
+   restarts with the new theme.
+   There is NO backup of the theme on the device: the theme can always
    be downloaded again from GitHub. A backup inside `/userdata/themes/`
    would become a second theme that EmulationStation may load instead
-   of the new one. On every run the tool also deletes any stray
-   `<folder>.bak` left inside `/userdata/themes/`, and removes its old
-   traces from Ports (the entry in `roms/ports/gamelist.xml` and any old
-   copy of the script in `roms/ports/`). After a successful update the
-   tool also updates itself with the new `Update.Tabs.Theme.sh` from the
-   release, so the next update needs no manual copy. The result screen
-   closes by itself after a few seconds; the full log is at
+   of the new one. On every run the
+   tool also deletes any stray `<folder>.bak` left inside
+   `/userdata/themes/`, and removes its old traces from Ports (the
+   entry in `roms/ports/gamelist.xml` and any old copy of the script in
+   `roms/ports/`). After a successful update the tool also updates
+   itself with the new `Update.Tabs.Theme.sh` from the release, so the
+   next update needs no manual copy. The result screen closes by itself
+   after a few seconds; the full log is at
    `/userdata/system/tema-tabs-update.log`. The tool lives in Tools: run
    it again any time a new version comes out.
 

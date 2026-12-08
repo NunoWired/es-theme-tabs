@@ -29,13 +29,23 @@
 #     is spent
 #   - when there is a newer version, downloads the release tarball,
 #     checks that it really is a Tabs theme of that version, and only
-#     then deletes the old theme folder and moves the new one in.
-#     Both steps of the swap are checked: if the old folder cannot
-#     be removed, the update stops before the move; after the move,
-#     theme.xml and the new VERSION must be in place, or the update
-#     is reported as failed — "updated" is never printed without
-#     that check. There is NO backup of the theme on the device: the
-#     theme can always be downloaded again from GitHub. (A backup
+#     then swaps the folders by RENAME only: the old folder is moved
+#     aside to a staging folder outside /userdata/themes/, and the
+#     new one is moved in. A rename never deletes contents, so it
+#     works even while EmulationStation keeps files open — and it
+#     has to: EmulationStation keeps one controle.webp open per _inc
+#     folder while the Tabs theme is loaded, and /userdata is a FUSE
+#     filesystem (fuseblk) where open files cannot be deleted, so
+#     rm -rf of the live theme ALWAYS fails on every _inc folder
+#     (the 1.0.3 and 1.0.4 updates both broke this way: the new theme
+#     ended up nested inside the old one). After the move, theme.xml
+#     and the new VERSION must be in place, or the update is reported
+#     as failed and the old theme is put back — "updated" is never
+#     printed without that check. The staging folder is deleted
+#     best-effort at the start of the next run, after EmulationStation
+#     restarts with the new theme and releases the old files; it is
+#     NOT a backup. There is NO backup of the theme on the device:
+#     the theme can always be downloaded again from GitHub. (A backup
 #     inside the themes folder would become a second theme that
 #     EmulationStation could load instead of the new one.)
 #   - after a successful update it also updates itself: the new
@@ -350,6 +360,27 @@ limpar_backups_perdidos() {
 }
 
 
+# Delete staging folders left by previous runs (see step 10): after a
+# swap, the old theme sits in /userdata/system/.tabs-old.<pid> until
+# EmulationStation restarts with the new theme and releases its files,
+# so the delete at the end of that run usually fails — the next run
+# retries it. A failed install also leaves a .tabs-bad.<pid> folder
+# (the new theme moved aside). Best-effort only: failing here is
+# never fatal, the update goes on, and a leftover staging folder is
+# never loaded as a theme (it lives outside the themes folder). Runs
+# on every run, even when there is no update.
+limpar_staging_antigo() {
+    for _s in "$USERDATA"/system/.tabs-old.* "$USERDATA"/system/.tabs-bad.*; do
+        [ -d "$_s" ] || continue
+        if rm -rf "$_s"; then
+            echo "Deleted old theme staging folder $_s (leftover from a previous update)."
+        else
+            echo "NOTE: could not delete staging folder $_s yet (EmulationStation may still have its files open); it will be retried on the next run."
+        fi
+    done
+}
+
+
 # The tool used to live in roms/ports/. When it now runs from
 # somewhere else (roms/tools/), remove its old traces from Ports on
 # every run: the <game> entry in roms/ports/gamelist.xml and any old
@@ -469,8 +500,9 @@ guardar_resultado() {
 
 # Build the final summary text (success or failure) and save it.
 # $3 (failure only) replaces the default note that the installed
-# theme was not changed: it is used when the old theme may already
-# be partly removed, so that note would not be true.
+# theme was not changed: it is used when the theme on the device may
+# no longer be the old one (a swap that failed halfway, or an old
+# theme that was put back), so that note would not be true.
 resumo_final() {
     if [ "$1" -eq 0 ]; then
         _resumo="$2
@@ -500,7 +532,8 @@ Full log: $LOG"
 # Print an error, save the final summary, and stop the update.
 # The result screen is shown by the part after the pipeline.
 # $2 (optional) replaces the default note in the summary, for
-# failures where the old theme may already be partly removed.
+# failures where the theme on the device may no longer be the old
+# one (a swap that failed halfway, or an old theme put back).
 erro_sair() {
     echo ""
     echo "ERROR: $1"
@@ -603,6 +636,9 @@ main() {
     # 3b. Delete any stray backup from the themes folder (see above).
     limpar_backups_perdidos
 
+    # 3c. Delete staging folders left by previous runs (see above).
+    limpar_staging_antigo
+
     # 4. Remove the old Ports traces when this tool runs from Tools.
     migrar_de_ports
 
@@ -690,33 +726,60 @@ main() {
         erro_sair "the downloaded theme says version '$_versao_pacote', but the release is '$NOVA_VERSAO'. Try again."
     fi
 
-    # 10. Replace the installed theme with the new one. There is NO
-    #     backup: the old folder is deleted only after the download
-    #     was validated above, and the theme can always be downloaded
-    #     again from GitHub. Both steps of the swap are checked: if
-    #     the old folder cannot be removed, the update stops before
-    #     the move (a move into a folder that is still there would put
-    #     the new theme INSIDE the old one and leave EmulationStation
-    #     with a broken theme); after the move, theme.xml and the new
-    #     VERSION must be in place, or the update is reported as
-    #     failed — "updated" is never printed without that check.
+    # 10. Replace the installed theme with the new one, by renames
+    #     only. There is NO backup and NO rm -rf of the live theme:
+    #     the old folder is moved aside to a staging folder outside
+    #     /userdata/themes/ (same filesystem, so both moves below are
+    #     atomic renames), and the new folder is moved in. A rename
+    #     never deletes contents, so it works even while
+    #     EmulationStation keeps files open — rm -rf does not: on
+    #     this device EmulationStation keeps one controle.webp open
+    #     per _inc folder while the Tabs theme is loaded, and
+    #     /userdata is a FUSE filesystem (fuseblk) where open files
+    #     cannot be deleted, so rm -rf of the live theme ALWAYS fails
+    #     on every _inc folder (the 1.0.3 and 1.0.4 updates both broke
+    #     this way: the new theme ended up nested inside the old one).
+    #     If either rename fails, the old theme is put back when
+    #     possible and the update stops with an error. After the move,
+    #     theme.xml and the new VERSION must be in place, or the
+    #     update is reported as failed — "updated" is never printed
+    #     without that check. The old theme in staging is deleted
+    #     best-effort at the end: that delete is EXPECTED to fail
+    #     while EmulationStation still has the old files open, so it
+    #     never fails the update — the next run deletes it, after
+    #     EmulationStation restarts with the new theme (see
+    #     limpar_staging_antigo).
     echo "Installing version $NOVA_VERSAO..."
-    if ! rm -rf "$THEME_DIR" || [ -e "$THEME_DIR" ]; then
+    STAGING="$USERDATA/system/.tabs-old.$$"
+    if ! mv "$THEME_DIR" "$STAGING"; then
         rm -rf "$TMP"
-        erro_sair "could not remove the old theme folder ($THEME_DIR) completely. The update was stopped before installing the new theme, so the new theme was NOT installed. Please restart EmulationStation, check the device and run Update Tabs Theme again." "The old theme folder may be incomplete now; if EmulationStation shows a broken theme, download the theme from GitHub and install it by hand."
+        erro_sair "could not move the old theme folder aside ($THEME_DIR). The update was stopped and the installed theme was NOT changed. Please restart EmulationStation, check the device and run Update Tabs Theme again."
     fi
     if ! mv "$SRC" "$THEME_DIR"; then
-        # The move failed after the old theme was deleted: try to copy
-        # the new theme instead, so the device is not left without one.
-        if ! cp -r "$SRC" "$THEME_DIR"; then
-            rm -rf "$TMP"
-            erro_sair "could not install the new theme (the old theme was already deleted). Download the theme from GitHub and install it by hand." "The old theme was already deleted, so the theme on the device may look broken until it is reinstalled."
-        fi
+        # The new theme could not be moved in: put the old one back,
+        # so the device is not left without a theme.
+        mv "$STAGING" "$THEME_DIR" 2>/dev/null
+        rm -rf "$TMP"
+        erro_sair "could not install the new theme. The update was stopped and the old theme was put back when possible. Please restart EmulationStation, check the device and run Update Tabs Theme again." "The old theme was put back when possible; if EmulationStation shows a broken theme, download the theme from GitHub and install it by hand."
     fi
     rm -rf "$TMP"
     _versao_instalada=$(head -n 1 "$THEME_DIR/VERSION" 2>/dev/null | tr -d '[:space:]')
     if [ ! -f "$THEME_DIR/theme.xml" ] || [ "$(ver_cmp "$_versao_instalada" "$NOVA_VERSAO")" -ne 0 ]; then
-        erro_sair "the new theme was not installed correctly (theme.xml is missing or the version in $THEME_DIR is not $NOVA_VERSAO). The theme was NOT updated. Please restart EmulationStation, check the device and run Update Tabs Theme again." "The old theme was already deleted, so the theme on the device may look broken until it is reinstalled."
+        # The new theme is not in place: move it aside (renames only
+        # — never rm -rf a theme folder) and put the old one back.
+        _mau="$USERDATA/system/.tabs-bad.$$"
+        mv "$THEME_DIR" "$_mau" 2>/dev/null
+        mv "$STAGING" "$THEME_DIR" 2>/dev/null
+        erro_sair "the new theme was not installed correctly (theme.xml is missing or the version in $THEME_DIR is not $NOVA_VERSAO). The theme was NOT updated. Please restart EmulationStation, check the device and run Update Tabs Theme again." "The old theme was put back when possible; if EmulationStation shows a broken theme, download the theme from GitHub and install it by hand."
+    fi
+    # The old theme is now in staging: try to delete it, but do not
+    # fail the update if it is still locked — EmulationStation still
+    # has its controle.webp files open until it restarts with the new
+    # theme. The next run deletes it (see limpar_staging_antigo).
+    if rm -rf "$STAGING" 2>/dev/null; then
+        echo "Removed the old theme from $STAGING."
+    else
+        echo "NOTE: the old theme is still in $STAGING (EmulationStation still has its files open); it will be deleted on the next run, after EmulationStation restarts with the new theme."
     fi
     echo "Installed version $NOVA_VERSAO in $THEME_DIR (no backup kept: the theme can always be downloaded again from GitHub)."
     printf '%s\n%s\n' "$NOVA_VERSAO" "$THEME_DIR/Update.Tabs.Theme.sh" > "$_UPDATE_FILE" 2>/dev/null || true
