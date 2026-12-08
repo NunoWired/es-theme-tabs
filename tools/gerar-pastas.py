@@ -12,7 +12,9 @@ systems that are not in the table, and _inc/assets/logo-tabs.svg.
 Collections (tools/textos.py, ABAS): aba-<lang>.svg with the translated name, and
 logo-branco-<lang>.svg (star + "Favorites") for auto-favorites, (trophy +
 "RetroAchievements") for auto-retroachievements, (wrench + "Ferramentas") for
-auto/Ferramentas; logo-branco.svg is the English one.
+auto/Ferramentas; logo-branco.svg is the English one. The native Tools system
+(systems/tools) gets the same teal and translated wrench art as the Ferramentas
+collection, so it does not keep the default grey folder.
 Japanese, Korean and Chinese use Noto Sans JP/KR/SC Bold (OFL license), only to
 generate the outlines: put the static .ttf files in the folder named by the
 FONTES_CJK environment variable (NotoSans-jp-Bold.ttf, NotoSans-kr-Bold.ttf,
@@ -133,6 +135,12 @@ NOMES = {**NOMES, **NOVOS}
 for i, p in enumerate(q for q in outros if q not in SISTEMAS):
     nome = NOMES.get(p.split('/', 1)[1]) or (_ABAS[p][0] if p in _ABAS else p.split('/', 1)[1])
     TODOS[p] = (nome, cor_gerada(i), BRANCO)
+
+# Native Tools system: same teal as the Ferramentas collection (#00796b),
+# instead of a generated color — so the system does not keep a green folder
+# while the collection is teal. Overridden here, after the enumeration, so
+# no other folder's generated color changes.
+TODOS['systems/tools'] = ('Tools', '#00796b', BRANCO)
 
 for pasta_sis, (nome, cor, cor_texto) in TODOS.items():
     base = os.path.join(RAIZ, pasta_sis, '_inc')
@@ -320,3 +328,22 @@ for pasta_sis, nomes in ABAS.items():
                 grava(os.path.join(base, 'logo-branco.svg'), logo)
 print('translated collections: ' + ', '.join(c for c in CODIGOS if c not in pulados)
       + (f' (no FONTES_CJK, skipped: {", ".join(sorted(pulados))})' if pulados else ''))
+
+# Native Tools system: same translated art as the Ferramentas collection
+# (teal tab, white wrench + translated name), so the system does not keep
+# the default art while the collection is teal. Uses the Ferramentas
+# translations from textos.py (ABAS['auto/Ferramentas']).
+_, cor_tools, cor_texto_tools = TODOS['systems/tools']
+base_tools = os.path.join(RAIZ, 'systems', 'tools', '_inc')
+feitos_tools = []
+for codigo, nome in zip(CODIGOS, ABAS['auto/Ferramentas']):
+    f = fonte_do_idioma(codigo)
+    if f is None:
+        continue
+    grava(os.path.join(base_tools, f'aba-{codigo}.svg'), aba(nome, cor_tools, cor_texto_tools, f))
+    logo = logo_icone(nome, f, CHAVE, 'Ferramentas collection')
+    grava(os.path.join(base_tools, f'logo-branco-{codigo}.svg'), logo)
+    if codigo == 'en':
+        grava(os.path.join(base_tools, 'logo-branco.svg'), logo)
+    feitos_tools.append(codigo)
+print('native Tools system: ' + ', '.join(feitos_tools))

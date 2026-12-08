@@ -84,6 +84,10 @@ MENU = {
     'subset.stats': ['Folder statistics', 'Statistiques du dossier', 'Estadísticas de la carpeta',
                      'Estatísticas da pasta', 'Ordnerstatistik', 'Statistiche della cartella',
                      'フォルダの統計', '폴더 통계', '文件夹统计'],
+    # Home screen: show or hide the game count of each system ("Total: N games")
+    'subset.gameCount': ['Game count', 'Nombre de jeux', 'Cantidad de juegos',
+                         'Quantidade de jogos', 'Spieleanzahl', 'Numero di giochi',
+                         'ゲーム数', '게임 수', '游戏数量'],
     'stats.on': ['Shown', 'Affichées', 'Visibles', 'Visíveis', 'Angezeigt', 'Visibili', '表示', '표시', '显示'],
     'stats.off': ['Hidden', 'Masquées', 'Ocultas', 'Escondidas', 'Ausgeblendet', 'Nascoste', '非表示', '숨김', '隐藏'],
     # Home screen: how many system tabs show before the selected one (3 = as before)
@@ -94,6 +98,14 @@ MENU = {
     'subset.homeTabs': ['Home screen tabs', "Onglets de l'écran d'accueil", 'Pestañas de la pantalla inicial',
                         'Abas na tela inicial', 'Tabs auf dem Startbildschirm', 'Schede della schermata iniziale',
                         'ホーム画面のタブ', '홈 화면 탭', '主屏幕选项卡'],
+    # Home and games screens: which side the system tabs are on (Left = as before)
+    'subset.tabsSide': ['Tab side', 'Côté des onglets', 'Lado de las pestañas',
+                        'Lado das abas', 'Tab-Seite', 'Lato delle schede',
+                        'タブの位置', '탭 위치', '选项卡位置'],
+    'tabside.left': ['Left', 'Gauche', 'Izquierda', 'Esquerda', 'Links',
+                     'Sinistra', '左', '왼쪽', '左侧'],
+    'tabside.right': ['Right', 'Droite', 'Derecha', 'Direita', 'Rechts',
+                      'Destra', '右', '오른쪽', '右侧'],
     # Games screen: how many game covers show per row (odd numbers only, so the
     # selected game stays in the middle)
     'subset.gridColumns': ['Grid columns', 'Colonnes de la grille', 'Columnas de la cuadrícula',

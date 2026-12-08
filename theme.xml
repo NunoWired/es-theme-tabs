@@ -2,7 +2,7 @@
 
 <!--
 theme name:     Tabs
-version:        1.0.11
+version:        1.0.12
 author:         NunoWired
 based on:       Retrofix Mini, by 20goto10 (CC BY-NC-SA 4.0)
 System      	Batocera, Knulli 5.41+
@@ -14,7 +14,7 @@ Structure:
     (which also makes _inc/assets/logo-tabs.svg, the loading screen logo)
     controle.webp      system controller (iconic-es), in the home screen folder
     logo-branco.svg    monochrome logo (art-book-next)
-    aba-<lang>.svg, logo-branco-<lang>.svg  (collections) translated versions
+    aba-<lang>.svg, logo-branco-<lang>.svg  (collections and systems) translated versions
     mainlogo.svg       colored logo (used when there is no logo-branco.svg)
     system.xml         system-specific adjustments (optional)
   There is no <system>/theme.xml at the root: Batocera uses this theme.xml for
@@ -64,10 +64,21 @@ Structure:
 		<include name="off" displayName="${stats.off}"/>
 	</subset>
 
+	<!-- Home screen: show or hide the game count ("Total: N games") of each
+	     system. Shown is the default, as before. Some people have only a few
+	     games and prefer that small number not to be shown. Hiding it also
+	     hides the "played of total" line, which would give the total away.
+	     The favorites count is not hidden: it is not the system game count. -->
+	<subset name="gameCount" displayName="${subset.gameCount}">
+		<include name="on" displayName="${stats.on}"/>
+		<include name="off" displayName="${stats.off}"/>
+	</subset>
+
 	<!-- Home screen: how many extra system tabs show to the left of the
 	     selected one (3 = as before). 0 shows only the selected tab; 1 or 2
-	     add that many tabs to its left. The first include is the default.
-	     The carousel and folder geometry below follow this option. -->
+	     add that many tabs to its left. With the "Tab side" option on Right,
+	     the extra tabs show to its right instead. The first include is the
+	     default. The carousel and folder geometry below follow this option. -->
 	<subset name="systemTabs" displayName="${subset.systemTabs}">
 		<include name="3" displayName="3"/>
 		<include name="2" displayName="2"/>
@@ -84,6 +95,18 @@ Structure:
 		<include name="off" displayName="${stats.off}"/>
 	</subset>
 
+	<!-- Home and games screens: which side the system tabs are on.
+	     Left is the default, as before. Right mirrors the whole theme:
+	     tabs on the right, folder on the left, top icons on the left in
+	     reverse order, controller/console images on the left and system
+	     info on the right. Only positions change: text is never mirrored,
+	     it stays left to right. The include names are saved on the device:
+	     do not rename them. -->
+	<subset name="tabsSide" displayName="${subset.tabsSide}">
+		<include name="left" displayName="${tabside.left}"/>
+		<include name="right" displayName="${tabside.right}"/>
+	</subset>
+
 	<!-- Games screen: how many game covers show per row. Odd numbers only, so
 	     the selected game stays in the middle. The first include is the
 	     default (3 = as before). The carousel geometry below follows this
@@ -93,7 +116,8 @@ Structure:
 		<include name="1" displayName="1"/>
 	</subset>
 
-	<!-- Games screen: show or hide the vertical system tab on the left.
+	<!-- Games screen: show or hide the vertical system tab on the left
+	     (on the right with the "Tab side" option on Right).
 	     Shown is the default, as before. -->
 	<subset name="gamesSystemTab" displayName="${subset.gamesSystemTab}">
 		<include name="on" displayName="${stats.on}"/>
@@ -275,7 +299,10 @@ Structure:
 	     children (an extra, stretched battery showed up).
 	     Order on screen, left to right: clock, network, battery icon, battery
 	     percentage. The stackpanel is reversed, so the XML order is the
-	     opposite: batteryText, batteryIcon, networkIcon, clock. -->
+	     opposite: batteryText, batteryIcon, networkIcon, clock.
+	     With the "Tab side" option on Right, the icons move to the top left
+	     corner in the reverse order (battery percentage, battery icon,
+	     network, clock): the stackpanel is no longer reversed then. -->
 	<view name="system">
 		<stackpanel name="system-indicators" extra="true">
 			<size>0.97 0.045</size>
@@ -284,6 +311,7 @@ Structure:
 			<pos>0 0.041666666666667</pos>
 			<orientation>horizontal</orientation>
 			<reverse>true</reverse>
+			<reverse ifSubset="tabsSide:right">false</reverse>
 			<zIndex>50</zIndex>
 
 			<batteryText name="batterytext">
@@ -327,6 +355,7 @@ Structure:
 			<pos>0 0.041666666666667</pos>
 			<orientation>horizontal</orientation>
 			<reverse>true</reverse>
+			<reverse ifSubset="tabsSide:right">false</reverse>
 			<zIndex>50</zIndex>
 
 			<batteryText name="batterytext">
@@ -383,7 +412,14 @@ Structure:
 	     tab; with 0 only the selected tab shows and the folder starts right after
 	     it. The folder contents move with it: every content element shifts
 	     left by half the folder's move, so the block (image and texts,
-	     same layout between them) stays centered in the folder. -->
+	     same layout between them) stays centered in the folder.
+	     The "Tab side" option (tabsSide subset) mirrors the whole screen:
+	     tabs on the right, folder on the left, top icons on the left in
+	     reverse order, controller/console images on the left and system
+	     info on the right. Only positions change: text is never mirrored.
+	     The folder shape is flipped (flipX); the tab keeps its rounded
+	     corners on the left (inner) edge, because flipping it would mirror
+	     its text. -->
 
 	<view name="system">
 
@@ -404,6 +440,7 @@ Structure:
 		<image name="logo">
 			<path>./_inc/pastas/aba-padrao.svg</path>
 			<path>./systems/${system.theme}/_inc/aba.svg</path>
+			<path>./systems/${system.theme}/_inc/aba-${tema.idioma}.svg</path>
 			<path>./auto/${system.theme}/_inc/aba.svg</path>
 			<path>./auto/${system.theme}/_inc/aba-${tema.idioma}.svg</path>
 			<linearSmooth>true</linearSmooth>
@@ -413,6 +450,18 @@ Structure:
 			<scrollSound>./_inc/sound/slide.wav</scrollSound>
 			<type>horizontal</type>
 			<pos>0 0</pos>
+			<pos ifSubset="tabsSide:right">0.58 0</pos>
+			<pos ifSubset="tabsSide:right, aspect-ratio:4-3">0.4386 0</pos>
+			<pos ifSubset="tabsSide:right, aspect-ratio:1-1">0.4655 0</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:2">0.7 0</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:2, aspect-ratio:4-3">0.599 0</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:2, aspect-ratio:1-1">0.4655 0</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:1">0.82 0</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:1, aspect-ratio:4-3">0.7594 0</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:1, aspect-ratio:1-1">0.6793 0</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:0">0.94 0</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:0, aspect-ratio:4-3">0.9198 0</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:0, aspect-ratio:1-1">0.8931 0</pos>
 			<size>0.42 1.0</size>
 			<size ifSubset="aspect-ratio:4-3">0.5614 1.0</size>
 			<size ifSubset="aspect-ratio:1-1">0.5345 1.0</size>
@@ -483,7 +532,9 @@ Structure:
 			<pos ifSubset="homeTabs:off">0 0</pos>
 			<pos ifSubset="homeTabs:off, aspect-ratio:4-3">0 0</pos>
 			<pos ifSubset="homeTabs:off, aspect-ratio:1-1">0 0</pos>
+			<pos ifSubset="tabsSide:right">0 0</pos>
 			<origin>0 0</origin>
+			<flipX ifSubset="tabsSide:right">true</flipX>
 			<size>0.76 1.0</size>
 			<size ifSubset="aspect-ratio:4-3">0.6792 1.0</size>
 			<size ifSubset="aspect-ratio:1-1">0.6793 1.0</size>
@@ -540,6 +591,21 @@ Structure:
 			<pos ifSubset="homeTabs:off">0.65 0.53</pos>
 			<pos ifSubset="homeTabs:off, aspect-ratio:4-3">0.6396 0.53</pos>
 			<pos ifSubset="homeTabs:off, aspect-ratio:1-1">0.4996 0.39</pos>
+			<pos ifSubset="tabsSide:right">0.23 0.53</pos>
+			<pos ifSubset="tabsSide:right, aspect-ratio:4-3">0.2 0.53</pos>
+			<pos ifSubset="tabsSide:right, aspect-ratio:1-1">0.34 0.39</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:2">0.26 0.53</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:2, aspect-ratio:4-3">0.2401 0.53</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:2, aspect-ratio:1-1">0.34 0.39</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:1">0.29 0.53</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:1, aspect-ratio:4-3">0.2802 0.53</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:1, aspect-ratio:1-1">0.3934 0.39</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:0">0.32 0.53</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:0, aspect-ratio:4-3">0.3203 0.53</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:0, aspect-ratio:1-1">0.4469 0.39</pos>
+			<pos ifSubset="tabsSide:right, homeTabs:off">0.35 0.53</pos>
+			<pos ifSubset="tabsSide:right, homeTabs:off, aspect-ratio:4-3">0.3604 0.53</pos>
+			<pos ifSubset="tabsSide:right, homeTabs:off, aspect-ratio:1-1">0.5004 0.39</pos>
 			<maxSize>0.42 0.62</maxSize>
 			<maxSize ifSubset="aspect-ratio:4-3">0.33 0.48</maxSize>
 			<maxSize ifSubset="aspect-ratio:1-1">0.56 0.30</maxSize>
@@ -557,6 +623,7 @@ Structure:
 			<path>./systems/${system.theme}/_inc/mainlogo.svg</path>
 			<path>./auto/${system.theme}/_inc/mainlogo.svg</path>
 			<path>./systems/${system.theme}/_inc/logo-branco.svg</path>
+			<path>./systems/${system.theme}/_inc/logo-branco-${tema.idioma}.svg</path>
 			<path>./auto/${system.theme}/_inc/logo-branco.svg</path>
 			<path>./auto/${system.theme}/_inc/logo-branco-${tema.idioma}.svg</path>
 			<!-- "...colored logo" options: the colored logo (a collection without one
@@ -566,6 +633,7 @@ Structure:
 			<path ifSubset="folderArt:controles-colorido">./auto/${system.theme}/_inc/mainlogo.svg</path>
 			<path ifSubset="folderArt:consoles-colorido">./auto/${system.theme}/_inc/mainlogo.svg</path>
 			<origin>0 0.5</origin>
+			<origin ifSubset="tabsSide:right">1 0.5</origin>
 			<pos>0.275 0.22</pos>
 			<pos ifSubset="aspect-ratio:4-3">0.36 0.22</pos>
 			<pos ifSubset="aspect-ratio:1-1">0.36 0.13</pos>
@@ -582,6 +650,21 @@ Structure:
 			<pos ifSubset="homeTabs:off">0.155 0.22</pos>
 			<pos ifSubset="homeTabs:off, aspect-ratio:4-3">0.1996 0.22</pos>
 			<pos ifSubset="homeTabs:off, aspect-ratio:1-1">0.1996 0.13</pos>
+			<pos ifSubset="tabsSide:right">0.725 0.22</pos>
+			<pos ifSubset="tabsSide:right, aspect-ratio:4-3">0.64 0.22</pos>
+			<pos ifSubset="tabsSide:right, aspect-ratio:1-1">0.64 0.13</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:2">0.755 0.22</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:2, aspect-ratio:4-3">0.6801 0.22</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:2, aspect-ratio:1-1">0.64 0.13</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:1">0.785 0.22</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:1, aspect-ratio:4-3">0.7202 0.22</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:1, aspect-ratio:1-1">0.6934 0.13</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:0">0.815 0.22</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:0, aspect-ratio:4-3">0.7603 0.22</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:0, aspect-ratio:1-1">0.7469 0.13</pos>
+			<pos ifSubset="tabsSide:right, homeTabs:off">0.845 0.22</pos>
+			<pos ifSubset="tabsSide:right, homeTabs:off, aspect-ratio:4-3">0.8004 0.22</pos>
+			<pos ifSubset="tabsSide:right, homeTabs:off, aspect-ratio:1-1">0.8004 0.13</pos>
 			<maxSize>0.25 0.13</maxSize>
 			<maxSize ifSubset="aspect-ratio:4-3">0.30 0.12</maxSize>
 			<maxSize ifSubset="aspect-ratio:1-1">0.50 0.11</maxSize>
@@ -608,13 +691,31 @@ Structure:
 			<pos ifSubset="homeTabs:off">0.155 0.47</pos>
 			<pos ifSubset="homeTabs:off, aspect-ratio:4-3">0.1996 0.47</pos>
 			<pos ifSubset="homeTabs:off, aspect-ratio:1-1">0.1996 0.61</pos>
+			<pos ifSubset="tabsSide:right">0.725 0.47</pos>
+			<pos ifSubset="tabsSide:right, aspect-ratio:4-3">0.64 0.47</pos>
+			<pos ifSubset="tabsSide:right, aspect-ratio:1-1">0.64 0.61</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:2">0.755 0.47</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:2, aspect-ratio:4-3">0.6801 0.47</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:2, aspect-ratio:1-1">0.64 0.61</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:1">0.785 0.47</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:1, aspect-ratio:4-3">0.7202 0.47</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:1, aspect-ratio:1-1">0.6934 0.61</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:0">0.815 0.47</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:0, aspect-ratio:4-3">0.7603 0.47</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:0, aspect-ratio:1-1">0.7469 0.61</pos>
+			<pos ifSubset="tabsSide:right, homeTabs:off">0.845 0.47</pos>
+			<pos ifSubset="tabsSide:right, homeTabs:off, aspect-ratio:4-3">0.8004 0.47</pos>
+			<pos ifSubset="tabsSide:right, homeTabs:off, aspect-ratio:1-1">0.8004 0.61</pos>
 			<origin>0 0.5</origin>
+			<origin ifSubset="tabsSide:right">1 0.5</origin>
+			<alignment ifSubset="tabsSide:right">right</alignment>
 			<size>0.26 0.07</size>
 			<size ifSubset="aspect-ratio:4-3">0.27 0.07</size>
 			<size ifSubset="aspect-ratio:1-1">0.58 0.07</size>
 			<fontPath>./_inc/fonts/RedHatDisplay-Bold.ttf</fontPath>
 			<fontSize>0.05</fontSize>
 			<color>ffffffff</color>
+			<visible ifSubset="gameCount:off">false</visible>
 			<zIndex>12</zIndex>
 		</text>
 		<text name="pasta-masterizados" extra="true">
@@ -636,7 +737,24 @@ Structure:
 			<pos ifSubset="homeTabs:off">0.155 0.535</pos>
 			<pos ifSubset="homeTabs:off, aspect-ratio:4-3">0.1996 0.535</pos>
 			<pos ifSubset="homeTabs:off, aspect-ratio:1-1">0.1996 0.665</pos>
+			<pos ifSubset="tabsSide:right">0.725 0.535</pos>
+			<pos ifSubset="tabsSide:right, aspect-ratio:4-3">0.64 0.535</pos>
+			<pos ifSubset="tabsSide:right, aspect-ratio:1-1">0.64 0.665</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:2">0.755 0.535</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:2, aspect-ratio:4-3">0.6801 0.535</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:2, aspect-ratio:1-1">0.64 0.665</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:1">0.785 0.535</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:1, aspect-ratio:4-3">0.7202 0.535</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:1, aspect-ratio:1-1">0.6934 0.665</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:0">0.815 0.535</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:0, aspect-ratio:4-3">0.7603 0.535</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:0, aspect-ratio:1-1">0.7469 0.665</pos>
+			<pos ifSubset="tabsSide:right, homeTabs:off">0.845 0.535</pos>
+			<pos ifSubset="tabsSide:right, homeTabs:off, aspect-ratio:4-3">0.8004 0.535</pos>
+			<pos ifSubset="tabsSide:right, homeTabs:off, aspect-ratio:1-1">0.8004 0.665</pos>
 			<origin>0 0.5</origin>
+			<origin ifSubset="tabsSide:right">1 0.5</origin>
+			<alignment ifSubset="tabsSide:right">right</alignment>
 			<size>0.26 0.05</size>
 			<size ifSubset="aspect-ratio:4-3">0.27 0.05</size>
 			<size ifSubset="aspect-ratio:1-1">0.58 0.05</size>
@@ -663,7 +781,24 @@ Structure:
 			<pos ifSubset="homeTabs:off">0.155 0.585</pos>
 			<pos ifSubset="homeTabs:off, aspect-ratio:4-3">0.1996 0.585</pos>
 			<pos ifSubset="homeTabs:off, aspect-ratio:1-1">0.1996 0.705</pos>
+			<pos ifSubset="tabsSide:right">0.725 0.585</pos>
+			<pos ifSubset="tabsSide:right, aspect-ratio:4-3">0.64 0.585</pos>
+			<pos ifSubset="tabsSide:right, aspect-ratio:1-1">0.64 0.705</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:2">0.755 0.585</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:2, aspect-ratio:4-3">0.6801 0.585</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:2, aspect-ratio:1-1">0.64 0.705</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:1">0.785 0.585</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:1, aspect-ratio:4-3">0.7202 0.585</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:1, aspect-ratio:1-1">0.6934 0.705</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:0">0.815 0.585</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:0, aspect-ratio:4-3">0.7603 0.585</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:0, aspect-ratio:1-1">0.7469 0.705</pos>
+			<pos ifSubset="tabsSide:right, homeTabs:off">0.845 0.585</pos>
+			<pos ifSubset="tabsSide:right, homeTabs:off, aspect-ratio:4-3">0.8004 0.585</pos>
+			<pos ifSubset="tabsSide:right, homeTabs:off, aspect-ratio:1-1">0.8004 0.705</pos>
 			<origin>0 0.5</origin>
+			<origin ifSubset="tabsSide:right">1 0.5</origin>
+			<alignment ifSubset="tabsSide:right">right</alignment>
 			<size>0.26 0.05</size>
 			<size ifSubset="aspect-ratio:4-3">0.27 0.05</size>
 			<size ifSubset="aspect-ratio:1-1">0.58 0.05</size>
@@ -671,6 +806,7 @@ Structure:
 			<fontSize>0.035</fontSize>
 			<color>ffffffd9</color>
 			<visible ifSubset="homeStats:off">false</visible>
+			<visible ifSubset="gameCount:off">false</visible>
 			<zIndex>12</zIndex>
 		</text>
 		<text name="pasta-fabricante" extra="true">
@@ -690,7 +826,24 @@ Structure:
 			<pos ifSubset="homeTabs:off">0.155 0.65</pos>
 			<pos ifSubset="homeTabs:off, aspect-ratio:4-3">0.1996 0.65</pos>
 			<pos ifSubset="homeTabs:off, aspect-ratio:1-1">0.1996 0.755</pos>
+			<pos ifSubset="tabsSide:right">0.725 0.65</pos>
+			<pos ifSubset="tabsSide:right, aspect-ratio:4-3">0.64 0.65</pos>
+			<pos ifSubset="tabsSide:right, aspect-ratio:1-1">0.64 0.755</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:2">0.755 0.65</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:2, aspect-ratio:4-3">0.6801 0.65</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:2, aspect-ratio:1-1">0.64 0.755</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:1">0.785 0.65</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:1, aspect-ratio:4-3">0.7202 0.65</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:1, aspect-ratio:1-1">0.6934 0.755</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:0">0.815 0.65</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:0, aspect-ratio:4-3">0.7603 0.65</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:0, aspect-ratio:1-1">0.7469 0.755</pos>
+			<pos ifSubset="tabsSide:right, homeTabs:off">0.845 0.65</pos>
+			<pos ifSubset="tabsSide:right, homeTabs:off, aspect-ratio:4-3">0.8004 0.65</pos>
+			<pos ifSubset="tabsSide:right, homeTabs:off, aspect-ratio:1-1">0.8004 0.755</pos>
 			<origin>0 0.5</origin>
+			<origin ifSubset="tabsSide:right">1 0.5</origin>
+			<alignment ifSubset="tabsSide:right">right</alignment>
 			<size>0.26 0.05</size>
 			<size ifSubset="aspect-ratio:4-3">0.27 0.05</size>
 			<size ifSubset="aspect-ratio:1-1">0.58 0.05</size>
@@ -716,7 +869,24 @@ Structure:
 			<pos ifSubset="homeTabs:off">0.155 0.7</pos>
 			<pos ifSubset="homeTabs:off, aspect-ratio:4-3">0.1996 0.7</pos>
 			<pos ifSubset="homeTabs:off, aspect-ratio:1-1">0.1996 0.795</pos>
+			<pos ifSubset="tabsSide:right">0.725 0.7</pos>
+			<pos ifSubset="tabsSide:right, aspect-ratio:4-3">0.64 0.7</pos>
+			<pos ifSubset="tabsSide:right, aspect-ratio:1-1">0.64 0.795</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:2">0.755 0.7</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:2, aspect-ratio:4-3">0.6801 0.7</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:2, aspect-ratio:1-1">0.64 0.795</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:1">0.785 0.7</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:1, aspect-ratio:4-3">0.7202 0.7</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:1, aspect-ratio:1-1">0.6934 0.795</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:0">0.815 0.7</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:0, aspect-ratio:4-3">0.7603 0.7</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:0, aspect-ratio:1-1">0.7469 0.795</pos>
+			<pos ifSubset="tabsSide:right, homeTabs:off">0.845 0.7</pos>
+			<pos ifSubset="tabsSide:right, homeTabs:off, aspect-ratio:4-3">0.8004 0.7</pos>
+			<pos ifSubset="tabsSide:right, homeTabs:off, aspect-ratio:1-1">0.8004 0.795</pos>
 			<origin>0 0.5</origin>
+			<origin ifSubset="tabsSide:right">1 0.5</origin>
+			<alignment ifSubset="tabsSide:right">right</alignment>
 			<size>0.26 0.05</size>
 			<size ifSubset="aspect-ratio:4-3">0.27 0.05</size>
 			<size ifSubset="aspect-ratio:1-1">0.58 0.05</size>
@@ -744,7 +914,24 @@ Structure:
 			<pos ifSubset="homeTabs:off">0.155 0.77</pos>
 			<pos ifSubset="homeTabs:off, aspect-ratio:4-3">0.1996 0.77</pos>
 			<pos ifSubset="homeTabs:off, aspect-ratio:1-1">0.1996 0.845</pos>
+			<pos ifSubset="tabsSide:right">0.725 0.77</pos>
+			<pos ifSubset="tabsSide:right, aspect-ratio:4-3">0.64 0.77</pos>
+			<pos ifSubset="tabsSide:right, aspect-ratio:1-1">0.64 0.845</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:2">0.755 0.77</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:2, aspect-ratio:4-3">0.6801 0.77</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:2, aspect-ratio:1-1">0.64 0.845</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:1">0.785 0.77</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:1, aspect-ratio:4-3">0.7202 0.77</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:1, aspect-ratio:1-1">0.6934 0.845</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:0">0.815 0.77</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:0, aspect-ratio:4-3">0.7603 0.77</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:0, aspect-ratio:1-1">0.7469 0.845</pos>
+			<pos ifSubset="tabsSide:right, homeTabs:off">0.845 0.77</pos>
+			<pos ifSubset="tabsSide:right, homeTabs:off, aspect-ratio:4-3">0.8004 0.77</pos>
+			<pos ifSubset="tabsSide:right, homeTabs:off, aspect-ratio:1-1">0.8004 0.845</pos>
 			<origin>0 0.5</origin>
+			<origin ifSubset="tabsSide:right">1 0.5</origin>
+			<alignment ifSubset="tabsSide:right">right</alignment>
 			<size>0.26 0.05</size>
 			<size ifSubset="aspect-ratio:4-3">0.27 0.05</size>
 			<size ifSubset="aspect-ratio:1-1">0.58 0.05</size>
@@ -775,7 +962,24 @@ Structure:
 			<pos ifSubset="homeTabs:off">0.155 0.82</pos>
 			<pos ifSubset="homeTabs:off, aspect-ratio:4-3">0.1996 0.82</pos>
 			<pos ifSubset="homeTabs:off, aspect-ratio:1-1">0.1996 0.885</pos>
+			<pos ifSubset="tabsSide:right">0.725 0.82</pos>
+			<pos ifSubset="tabsSide:right, aspect-ratio:4-3">0.64 0.82</pos>
+			<pos ifSubset="tabsSide:right, aspect-ratio:1-1">0.64 0.885</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:2">0.755 0.82</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:2, aspect-ratio:4-3">0.6801 0.82</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:2, aspect-ratio:1-1">0.64 0.885</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:1">0.785 0.82</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:1, aspect-ratio:4-3">0.7202 0.82</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:1, aspect-ratio:1-1">0.6934 0.885</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:0">0.815 0.82</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:0, aspect-ratio:4-3">0.7603 0.82</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:0, aspect-ratio:1-1">0.7469 0.885</pos>
+			<pos ifSubset="tabsSide:right, homeTabs:off">0.845 0.82</pos>
+			<pos ifSubset="tabsSide:right, homeTabs:off, aspect-ratio:4-3">0.8004 0.82</pos>
+			<pos ifSubset="tabsSide:right, homeTabs:off, aspect-ratio:1-1">0.8004 0.885</pos>
 			<origin>0 0.5</origin>
+			<origin ifSubset="tabsSide:right">1 0.5</origin>
+			<alignment ifSubset="tabsSide:right">right</alignment>
 			<size>0.26 0.05</size>
 			<size ifSubset="aspect-ratio:4-3">0.27 0.05</size>
 			<size ifSubset="aspect-ratio:1-1">0.58 0.05</size>
@@ -803,7 +1007,24 @@ Structure:
 			<pos ifSubset="homeTabs:off">0.155 0.87</pos>
 			<pos ifSubset="homeTabs:off, aspect-ratio:4-3">0.1996 0.87</pos>
 			<pos ifSubset="homeTabs:off, aspect-ratio:1-1">0.1996 0.925</pos>
+			<pos ifSubset="tabsSide:right">0.725 0.87</pos>
+			<pos ifSubset="tabsSide:right, aspect-ratio:4-3">0.64 0.87</pos>
+			<pos ifSubset="tabsSide:right, aspect-ratio:1-1">0.64 0.925</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:2">0.755 0.87</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:2, aspect-ratio:4-3">0.6801 0.87</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:2, aspect-ratio:1-1">0.64 0.925</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:1">0.785 0.87</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:1, aspect-ratio:4-3">0.7202 0.87</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:1, aspect-ratio:1-1">0.6934 0.925</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:0">0.815 0.87</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:0, aspect-ratio:4-3">0.7603 0.87</pos>
+			<pos ifSubset="tabsSide:right, systemTabs:0, aspect-ratio:1-1">0.7469 0.925</pos>
+			<pos ifSubset="tabsSide:right, homeTabs:off">0.845 0.87</pos>
+			<pos ifSubset="tabsSide:right, homeTabs:off, aspect-ratio:4-3">0.8004 0.87</pos>
+			<pos ifSubset="tabsSide:right, homeTabs:off, aspect-ratio:1-1">0.8004 0.925</pos>
 			<origin>0 0.5</origin>
+			<origin ifSubset="tabsSide:right">1 0.5</origin>
+			<alignment ifSubset="tabsSide:right">right</alignment>
 			<size>0.26 0.05</size>
 			<size ifSubset="aspect-ratio:4-3">0.27 0.05</size>
 			<size ifSubset="aspect-ratio:1-1">0.58 0.05</size>
@@ -836,7 +1057,12 @@ Structure:
 	     does not slide at all (there is no tab on the home screen to slide
 	     from) and simply stays hidden (see _inc/system/animations.xml).
 	     Game carousel: 3 games on screen, the selected one in the middle, large; the
-	     previous and next ones on the sides, smaller and darkened. -->
+	     previous and next ones on the sides, smaller and darkened.
+	     The "Tab side" option (tabsSide subset) mirrors this screen too:
+	     tab on the right, folder and grid on the left, top icons on the
+	     left in reverse order, RetroAchievements row on the right. The tab
+	     slides right on entry (and out of the screen when hidden); the
+	     folder shape is flipped (flipX), the tab is not (its text). -->
 
 	<view name="grid">
 
@@ -846,7 +1072,8 @@ Structure:
 			<visible>false</visible>
 		</image>
 
-		<!-- RetroAchievements user, top left, on the same row as the clock: the
+		<!-- RetroAchievements user, top left (top right with the "Tab side"
+		     option on Right), on the same row as the clock: the
 		     user's RetroAchievements picture (downloaded from the site, needs
 		     internet) over a default round picture, and the user name next to it.
 		     Nothing shows when RetroAchievements is off; without internet the
@@ -865,7 +1092,17 @@ Structure:
 			<pos ifSubset="homeTabs:off, aspect-ratio:4-3">0.02 0.018</pos>
 			<pos ifSubset="gamesSystemTab:off, aspect-ratio:1-1">0.028 0.018</pos>
 			<pos ifSubset="homeTabs:off, aspect-ratio:1-1">0.028 0.018</pos>
+			<pos ifSubset="tabsSide:right">0.925 0.018</pos>
+			<pos ifSubset="tabsSide:right, aspect-ratio:4-3">0.9 0.018</pos>
+			<pos ifSubset="tabsSide:right, aspect-ratio:1-1">0.865 0.018</pos>
+			<pos ifSubset="tabsSide:right, gamesSystemTab:off">0.985 0.018</pos>
+			<pos ifSubset="tabsSide:right, homeTabs:off">0.985 0.018</pos>
+			<pos ifSubset="tabsSide:right, gamesSystemTab:off, aspect-ratio:4-3">0.98 0.018</pos>
+			<pos ifSubset="tabsSide:right, homeTabs:off, aspect-ratio:4-3">0.98 0.018</pos>
+			<pos ifSubset="tabsSide:right, gamesSystemTab:off, aspect-ratio:1-1">0.972 0.018</pos>
+			<pos ifSubset="tabsSide:right, homeTabs:off, aspect-ratio:1-1">0.972 0.018</pos>
 			<origin>0 0</origin>
+			<origin ifSubset="tabsSide:right">1 0</origin>
 			<size>0.0516 0.0917</size>
 			<size ifSubset="aspect-ratio:4-3">0.0688 0.0917</size>
 			<size ifSubset="aspect-ratio:1-1">0.0917 0.0917</size>
@@ -885,7 +1122,17 @@ Structure:
 			<pos ifSubset="homeTabs:off, aspect-ratio:4-3">0.02 0.018</pos>
 			<pos ifSubset="gamesSystemTab:off, aspect-ratio:1-1">0.028 0.018</pos>
 			<pos ifSubset="homeTabs:off, aspect-ratio:1-1">0.028 0.018</pos>
+			<pos ifSubset="tabsSide:right">0.925 0.018</pos>
+			<pos ifSubset="tabsSide:right, aspect-ratio:4-3">0.9 0.018</pos>
+			<pos ifSubset="tabsSide:right, aspect-ratio:1-1">0.865 0.018</pos>
+			<pos ifSubset="tabsSide:right, gamesSystemTab:off">0.985 0.018</pos>
+			<pos ifSubset="tabsSide:right, homeTabs:off">0.985 0.018</pos>
+			<pos ifSubset="tabsSide:right, gamesSystemTab:off, aspect-ratio:4-3">0.98 0.018</pos>
+			<pos ifSubset="tabsSide:right, homeTabs:off, aspect-ratio:4-3">0.98 0.018</pos>
+			<pos ifSubset="tabsSide:right, gamesSystemTab:off, aspect-ratio:1-1">0.972 0.018</pos>
+			<pos ifSubset="tabsSide:right, homeTabs:off, aspect-ratio:1-1">0.972 0.018</pos>
 			<origin>0 0</origin>
+			<origin ifSubset="tabsSide:right">1 0</origin>
 			<size>0.0516 0.0917</size>
 			<size ifSubset="aspect-ratio:4-3">0.0688 0.0917</size>
 			<size ifSubset="aspect-ratio:1-1">0.0917 0.0917</size>
@@ -906,7 +1153,18 @@ Structure:
 			<pos ifSubset="homeTabs:off, aspect-ratio:4-3">0.10 0.0417</pos>
 			<pos ifSubset="gamesSystemTab:off, aspect-ratio:1-1">0.133 0.0417</pos>
 			<pos ifSubset="homeTabs:off, aspect-ratio:1-1">0.133 0.0417</pos>
+			<pos ifSubset="tabsSide:right">0.863 0.0417</pos>
+			<pos ifSubset="tabsSide:right, aspect-ratio:4-3">0.82 0.0417</pos>
+			<pos ifSubset="tabsSide:right, aspect-ratio:1-1">0.76 0.0417</pos>
+			<pos ifSubset="tabsSide:right, gamesSystemTab:off">0.923 0.0417</pos>
+			<pos ifSubset="tabsSide:right, homeTabs:off">0.923 0.0417</pos>
+			<pos ifSubset="tabsSide:right, gamesSystemTab:off, aspect-ratio:4-3">0.9 0.0417</pos>
+			<pos ifSubset="tabsSide:right, homeTabs:off, aspect-ratio:4-3">0.9 0.0417</pos>
+			<pos ifSubset="tabsSide:right, gamesSystemTab:off, aspect-ratio:1-1">0.867 0.0417</pos>
+			<pos ifSubset="tabsSide:right, homeTabs:off, aspect-ratio:1-1">0.867 0.0417</pos>
 			<origin>0 0</origin>
+			<origin ifSubset="tabsSide:right">1 0</origin>
+			<alignment ifSubset="tabsSide:right">right</alignment>
 			<size>0.4 0.045</size>
 			<alignment>left</alignment>
 			<verticalAlignment>center</verticalAlignment>
@@ -929,6 +1187,8 @@ Structure:
 
 		<!-- The system tab: on entry it slides left from the home screen
 		     position to the left corner (see _inc/system/animations.xml).
+		     With the "Tab side" option on Right, it slides right to the right
+		     corner instead (and out of the screen when hidden).
 		     With the tab hidden (gamesSystemTab:off) it keeps sliding left
 		     and out of the screen: its base position is off screen, so it
 		     stays hidden after the animation, and it slides above the
@@ -940,6 +1200,7 @@ Structure:
 		<image name="pasta-aba" extra="true">
 			<path>./_inc/pastas/aba-padrao.svg</path>
 			<path>./systems/${system.theme}/_inc/aba.svg</path>
+			<path>./systems/${system.theme}/_inc/aba-${tema.idioma}.svg</path>
 			<path>./auto/${system.theme}/_inc/aba.svg</path>
 			<path>./auto/${system.theme}/_inc/aba-${tema.idioma}.svg</path>
 			<pos>0 0</pos>
@@ -949,6 +1210,11 @@ Structure:
 			<pos ifSubset="homeTabs:off, aspect-ratio:4-3">-0.0802 0</pos>
 			<pos ifSubset="gamesSystemTab:off, aspect-ratio:1-1">-0.1069 0</pos>
 			<pos ifSubset="homeTabs:off, aspect-ratio:1-1">-0.1069 0</pos>
+			<pos ifSubset="tabsSide:right">0.94 0</pos>
+			<pos ifSubset="tabsSide:right, aspect-ratio:4-3">0.9198 0</pos>
+			<pos ifSubset="tabsSide:right, aspect-ratio:1-1">0.8931 0</pos>
+			<pos ifSubset="tabsSide:right, gamesSystemTab:off">1 0</pos>
+			<pos ifSubset="tabsSide:right, homeTabs:off">1 0</pos>
 			<origin>0 0</origin>
 			<size>0.06 1.0</size>
 			<size ifSubset="aspect-ratio:4-3">0.0802 1.0</size>
@@ -969,7 +1235,9 @@ Structure:
 			<!-- Tab hidden: the folder fills the whole screen (no black void). -->
 			<pos ifSubset="gamesSystemTab:off">0 0</pos>
 			<pos ifSubset="homeTabs:off">0 0</pos>
+			<pos ifSubset="tabsSide:right">0 0</pos>
 			<origin>0 0</origin>
+			<flipX ifSubset="tabsSide:right">true</flipX>
 			<size>0.94 1.0</size>
 			<size ifSubset="aspect-ratio:4-3">0.9198 1.0</size>
 			<size ifSubset="aspect-ratio:1-1">0.8931 1.0</size>
@@ -1055,6 +1323,7 @@ Structure:
 			<!-- Tab hidden: the grid fills the whole screen (no black void). -->
 			<pos ifSubset="gamesSystemTab:off">0 0</pos>
 			<pos ifSubset="homeTabs:off">0 0</pos>
+			<pos ifSubset="tabsSide:right">0 0</pos>
 			<size>0.94 0.85</size>
 			<size ifSubset="aspect-ratio:4-3">0.9198 0.82</size>
 			<size ifSubset="aspect-ratio:1-1">0.8931 0.81</size>
@@ -1161,6 +1430,11 @@ Structure:
 			<!-- Tab hidden: centered on the full screen. -->
 			<pos ifSubset="gamesSystemTab:off">0.5 0.90</pos>
 			<pos ifSubset="homeTabs:off">0.5 0.90</pos>
+			<pos ifSubset="tabsSide:right">0.47 0.9</pos>
+			<pos ifSubset="tabsSide:right, aspect-ratio:4-3">0.46 0.9</pos>
+			<pos ifSubset="tabsSide:right, aspect-ratio:1-1">0.447 0.9</pos>
+			<pos ifSubset="tabsSide:right, gamesSystemTab:off">0.5 0.9</pos>
+			<pos ifSubset="tabsSide:right, homeTabs:off">0.5 0.9</pos>
 			<size>0.85 0.08</size>
 			<!-- Long names scroll sideways instead of being cut -->
 			<autoScroll>horizontal</autoScroll>
@@ -1189,6 +1463,11 @@ Structure:
 			<!-- Tab hidden: centered on the full screen. -->
 			<pos ifSubset="gamesSystemTab:off">0.5 0.97</pos>
 			<pos ifSubset="homeTabs:off">0.5 0.97</pos>
+			<pos ifSubset="tabsSide:right">0.47 0.97</pos>
+			<pos ifSubset="tabsSide:right, aspect-ratio:4-3">0.46 0.97</pos>
+			<pos ifSubset="tabsSide:right, aspect-ratio:1-1">0.447 0.97</pos>
+			<pos ifSubset="tabsSide:right, gamesSystemTab:off">0.5 0.97</pos>
+			<pos ifSubset="tabsSide:right, homeTabs:off">0.5 0.97</pos>
 			<size>0.85 0.05</size>
 			<autoScroll>horizontal</autoScroll>
 			<autoScrollDelay>1500</autoScrollDelay>
@@ -1248,6 +1527,11 @@ Structure:
 			<!-- Tab hidden: centered on the full screen. -->
 			<pos ifSubset="gamesSystemTab:off">0.5 0.5</pos>
 			<pos ifSubset="homeTabs:off">0.5 0.5</pos>
+			<pos ifSubset="tabsSide:right">0.47 0.5</pos>
+			<pos ifSubset="tabsSide:right, aspect-ratio:4-3">0.46 0.5</pos>
+			<pos ifSubset="tabsSide:right, aspect-ratio:1-1">0.447 0.5</pos>
+			<pos ifSubset="tabsSide:right, gamesSystemTab:off">0.5 0.5</pos>
+			<pos ifSubset="tabsSide:right, homeTabs:off">0.5 0.5</pos>
 			<maxSize>0.78 0.78</maxSize>
 			<roundCorners>0.015</roundCorners>
 			<showSnapshotNoVideo>false</showSnapshotNoVideo>
