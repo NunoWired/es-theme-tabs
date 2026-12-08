@@ -196,14 +196,16 @@ To install or update the theme on the device, use the **Update Tabs Theme** tool
    tool checks that the new `theme.xml` and `VERSION` are in place
    before reporting success, and puts the old theme back if they are
    not, so a failed update leaves the old theme intact. The old theme
-   in staging is deleted on the next run, after EmulationStation
-   restarts with the new theme.
+   in staging is moved aside to a holding folder
+   (`/userdata/.tabs-archive/`) instead of being deleted — deleting a
+   whole theme at once can freeze the device — and can be deleted
+   later by hand.
    There is NO backup of the theme on the device: the theme can always
    be downloaded again from GitHub. A backup inside `/userdata/themes/`
    would become a second theme that EmulationStation may load instead
    of the new one. On every run the
-   tool also deletes any stray `<folder>.bak` left inside
-   `/userdata/themes/`, and removes its old traces from Ports (the
+   tool also moves any stray `<folder>.bak` left inside
+   `/userdata/themes/` aside to the same holding folder, and removes its old traces from Ports (the
    entry in `roms/ports/gamelist.xml` and any old copy of the script in
    `roms/ports/`). After a successful update the tool also updates
    itself with the new `Update.Tabs.Theme.sh` from the release, so the
