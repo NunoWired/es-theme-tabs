@@ -30,17 +30,19 @@
 #   - when there is a newer version, downloads the release tarball,
 #     checks that it really is a Tabs theme of that version, and only
 #     then deletes the old theme folder and moves the new one in.
-#     There is NO backup of the theme on the device: the theme can
-#     always be downloaded again from GitHub. (A backup inside the
-#     themes folder would become a second theme that EmulationStation
-#     could load instead of the new one.)
+#     Both steps of the swap are checked: if the old folder cannot
+#     be removed, the update stops before the move; after the move,
+#     theme.xml and the new VERSION must be in place, or the update
+#     is reported as failed — "updated" is never printed without
+#     that check. There is NO backup of the theme on the device: the
+#     theme can always be downloaded again from GitHub. (A backup
+#     inside the themes folder would become a second theme that
+#     EmulationStation could load instead of the new one.)
 #   - after a successful update it also updates itself: the new
 #     Update.Tabs.Theme.sh from the release replaces this tool, in
 #     the folder it runs from (via a temp file and an atomic rename,
-#     never copied over the running script). To update to version
-#     1.0.3, copy the new Update.Tabs.Theme.sh once by hand to
-#     roms/tools/, because the older tool (in Ports) cannot update
-#     itself or move itself; from 1.0.3 on it updates itself.
+#     never copied over the running script). From 1.0.3 on it updates
+#     itself, so no manual copy is needed for newer versions.
 #   - on every run it deletes any stray <folder>.bak left inside
 #     /userdata/themes/, so a leftover backup can never be loaded
 #     as a theme again
@@ -466,6 +468,9 @@ guardar_resultado() {
 
 
 # Build the final summary text (success or failure) and save it.
+# $3 (failure only) replaces the default note that the installed
+# theme was not changed: it is used when the old theme may already
+# be partly removed, so that note would not be true.
 resumo_final() {
     if [ "$1" -eq 0 ]; then
         _resumo="$2
@@ -473,12 +478,17 @@ resumo_final() {
 This window closes by itself in a few seconds.
 Full log: $LOG"
     else
+        if [ -n "$3" ]; then
+            _nota="$3"
+        else
+            _nota="The installed theme was NOT changed, so you can run
+Update Tabs Theme again."
+        fi
         _resumo="Tabs theme update FAILED.
 
 $2
 
-The installed theme was NOT changed, so you can run
-Update Tabs Theme again.
+$_nota
 
 This window closes by itself in a few seconds.
 Full log: $LOG"
@@ -489,10 +499,12 @@ Full log: $LOG"
 
 # Print an error, save the final summary, and stop the update.
 # The result screen is shown by the part after the pipeline.
+# $2 (optional) replaces the default note in the summary, for
+# failures where the old theme may already be partly removed.
 erro_sair() {
     echo ""
     echo "ERROR: $1"
-    resumo_final 1 "$1"
+    resumo_final 1 "$1" "$2"
     exit 1
 }
 
@@ -681,18 +693,31 @@ main() {
     # 10. Replace the installed theme with the new one. There is NO
     #     backup: the old folder is deleted only after the download
     #     was validated above, and the theme can always be downloaded
-    #     again from GitHub.
+    #     again from GitHub. Both steps of the swap are checked: if
+    #     the old folder cannot be removed, the update stops before
+    #     the move (a move into a folder that is still there would put
+    #     the new theme INSIDE the old one and leave EmulationStation
+    #     with a broken theme); after the move, theme.xml and the new
+    #     VERSION must be in place, or the update is reported as
+    #     failed — "updated" is never printed without that check.
     echo "Installing version $NOVA_VERSAO..."
-    rm -rf "$THEME_DIR"
+    if ! rm -rf "$THEME_DIR" || [ -e "$THEME_DIR" ]; then
+        rm -rf "$TMP"
+        erro_sair "could not remove the old theme folder ($THEME_DIR) completely. The update was stopped before installing the new theme, so the new theme was NOT installed. Please restart EmulationStation, check the device and run Update Tabs Theme again." "The old theme folder may be incomplete now; if EmulationStation shows a broken theme, download the theme from GitHub and install it by hand."
+    fi
     if ! mv "$SRC" "$THEME_DIR"; then
         # The move failed after the old theme was deleted: try to copy
         # the new theme instead, so the device is not left without one.
         if ! cp -r "$SRC" "$THEME_DIR"; then
             rm -rf "$TMP"
-            erro_sair "could not install the new theme (the old theme was already deleted). Download the theme from GitHub and install it by hand."
+            erro_sair "could not install the new theme (the old theme was already deleted). Download the theme from GitHub and install it by hand." "The old theme was already deleted, so the theme on the device may look broken until it is reinstalled."
         fi
     fi
     rm -rf "$TMP"
+    _versao_instalada=$(head -n 1 "$THEME_DIR/VERSION" 2>/dev/null | tr -d '[:space:]')
+    if [ ! -f "$THEME_DIR/theme.xml" ] || [ "$(ver_cmp "$_versao_instalada" "$NOVA_VERSAO")" -ne 0 ]; then
+        erro_sair "the new theme was not installed correctly (theme.xml is missing or the version in $THEME_DIR is not $NOVA_VERSAO). The theme was NOT updated. Please restart EmulationStation, check the device and run Update Tabs Theme again." "The old theme was already deleted, so the theme on the device may look broken until it is reinstalled."
+    fi
     echo "Installed version $NOVA_VERSAO in $THEME_DIR (no backup kept: the theme can always be downloaded again from GitHub)."
     printf '%s\n%s\n' "$NOVA_VERSAO" "$THEME_DIR/Update.Tabs.Theme.sh" > "$_UPDATE_FILE" 2>/dev/null || true
     resumo_final 0 "Tabs theme updated to $NOVA_VERSAO!
