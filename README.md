@@ -1,6 +1,6 @@
 Tabs - A folder-style theme for Batocera and Knulli handhelds
 =============================================================
-Version 1.0.6
+Version 1.0.7
 
 Theme by NunoWired.
 
@@ -87,7 +87,7 @@ The theme version lives in the `VERSION` file at the root of the repository
 together with the changes, and the release itself is cut on GitHub with the
 tag `vX.Y.Z` (for example `v1.0.0`).
 
-To update the theme on the device, use the **Update Tabs Theme** tool:
+To install or update the theme on the device, use the **Update Tabs Theme** tool:
 
 1. Copy `Update.Tabs.Theme.sh` (from the repository root) to the device's
    shared folder, folder `roms/tools/` — on the device it is
@@ -96,15 +96,19 @@ To update the theme on the device, use the **Update Tabs Theme** tool:
 2. On the device: Start > Game Settings > Update Gamelists, so the
    "Update Tabs Theme" entry shows up in Tools. (On its first run the tool
    also adds itself to `roms/tools/gamelist.xml`.)
-3. Open Tools > Update Tabs Theme. It finds the installed Tabs theme,
+3. Open Tools > Update Tabs Theme. It finds the installed Tabs theme
+   — or installs it from scratch into `/userdata/themes/es-theme-tabs`
+   when there is none (or when the folder is broken), so deleting the
+   theme and running the tool installs the latest version again. It
    checks the latest release on GitHub and, when there is a newer version,
    downloads it, checks that it really is a Tabs theme of that version,
    and only then swaps the folders by rename: the old folder is moved
    aside to a staging folder in `/userdata/system/` and the new one is
-   moved in. A rename never deletes contents, so it works even while
-   EmulationStation keeps theme files open — deleting the live theme
-   does not work on this device (EmulationStation keeps one
-   `controle.webp` open per `_inc` folder, and `/userdata` is a FUSE
+   moved in (on a fresh install there is no old folder to move aside:
+   the new one just goes in). A rename never deletes contents, so it
+   works even while EmulationStation keeps theme files open — deleting
+   the live theme does not work on this device (EmulationStation keeps
+   one `controle.webp` open per `_inc` folder, and `/userdata` is a FUSE
    filesystem where open files cannot be deleted). After the move the
    tool checks that the new `theme.xml` and `VERSION` are in place
    before reporting success, and puts the old theme back if they are
@@ -138,7 +142,9 @@ If an update fails, the tool says so on screen and in the log
 (`/userdata/system/tema-tabs-update.log`) — it never reports success
 without checking that the new `theme.xml` and `VERSION` are in place.
 If EmulationStation shows a broken or empty theme after a failed
-update, download the theme from GitHub and copy the folder to
+update, run the tool again: it moves a broken theme folder aside
+and installs the latest version from scratch. As a last resort,
+download the theme from GitHub and copy the folder to
 `/userdata/themes/` by hand, then restart EmulationStation.
 
 The port needs no login, so the repository must stay public.
