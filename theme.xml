@@ -2,7 +2,7 @@
 
 <!--
 theme name:     Tabs
-version:        1.0.16
+version:        1.0.17
 author:         NunoWired
 based on:       Retrofix Mini, by 20goto10 (CC BY-NC-SA 4.0)
 System      	Batocera, Knulli 5.41+
@@ -1306,9 +1306,10 @@ Structure:
 		     the carousel cannot rotate its logos).
 		     With the tab hidden (gamesSystemTab:off) it keeps sliding left
 		     and out of the screen: its base position is off screen, so it
-		     stays hidden after the animation, and it slides above the
-		     folder (zIndex 30, below the RetroAchievements row) so it
-		     sweeps over the left game's cover while it slides.
+		     stays hidden after the animation. The tab is always above the
+		     game grid (zIndex 30, below the RetroAchievements row), so it
+		     sweeps over the game's cover while it slides — in both modes
+		     and in both states, shown and hidden.
 		     With the home tabs hidden (homeTabs:off) there is no tab on the
 		     home screen to slide from, so the tab does not slide at all: its
 		     base position is off screen and the animation keeps it there. -->
@@ -1337,9 +1338,13 @@ Structure:
 			<size ifSubset="aspect-ratio:4-3">0.0802 1.0</size>
 			<size ifSubset="aspect-ratio:1-1">0.1069 1.0</size>
 			<linearSmooth>true</linearSmooth>
-			<zIndex>1</zIndex>
-			<zIndex ifSubset="gamesSystemTab:off">30</zIndex>
-			<zIndex ifSubset="homeTabs:off">30</zIndex>
+			<!-- Always above the game grid (zIndex 30, below the
+			     RetroAchievements row): the tab sweeps over the game
+			     covers while it slides on entry, in both modes (Left
+			     and Right) and in both states (shown and hidden). At
+			     rest it does not overlap the grid or the folder, so
+			     the higher zIndex is invisible there. -->
+			<zIndex>30</zIndex>
 		</image>
 
 		<image name="pasta-aberta" extra="true">

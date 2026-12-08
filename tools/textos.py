@@ -237,6 +237,20 @@ ABAS = {
                              '思考', '두뇌 게임', '思考'],
     'auto/auto-strategy': ['Strategy', 'Stratégie', 'Estrategia', 'Estratégia', 'Strategie', 'Strategia',
                            '戦略', '전략', '策略'],
+    # New genre collections (1.0.17): the ES genre key is the folder name
+    # (auto-<key>); the faixa color for each is in tools/gerar-pastas.py SISTEMAS.
+    'auto/auto-casual': ['Casual', 'Occasionnel', 'Casual', 'Casual', 'Casual', 'Casuale',
+                         'カジュアル', '캐주얼', '休闲'],
+    'auto/auto-playingcards': ['Card Game', 'Jeux de cartes', 'Juegos de cartas', 'Jogos de Cartas',
+                               'Kartenspiele', 'Giochi di carte', 'カードゲーム', '카드 게임', '纸牌游戏'],
+    'auto/auto-quiz': ['Quiz', 'Quiz', 'Quiz', 'Quiz', 'Quiz', 'Quiz',
+                       'クイズ', '퀴즈', '问答'],
+    'auto/auto-simulation': ['Simulation', 'Simulation', 'Simulación', 'Simulação', 'Simulation',
+                             'Simulazione', 'シミュレーション', '시뮬레이션', '模拟'],
+    'auto/auto-various': ['Various', 'Divers', 'Varios', 'Variados', 'Verschiedenes', 'Vari',
+                          'その他', '기타', '其他'],
+    'auto/auto-board': ['Board Games', 'Jeux de société', 'Juegos de mesa', 'Jogos de Tabuleiro',
+                        'Brettspiele', 'Giochi da tavolo', 'ボードゲーム', '보드 게임', '棋盘游戏'],
     'auto/auto-favorites': ['Favorites', 'Favoris', 'Favoritos', 'Favoritos', 'Favoriten',
                             'Preferiti', 'お気に入り', '즐겨찾기', '收藏'],
 }
