@@ -29,7 +29,18 @@
 #     is spent
 #   - when there is a newer version, downloads the release tarball,
 #     checks that it really is a Tabs theme of that version, keeps a
-#     backup of the old theme (<folder>.bak) and swaps the folders
+#     backup of the old theme in /userdata/system/backup/ (never
+#     inside the themes folder, where EmulationStation could load it
+#     as a second theme) and swaps the folders
+#   - after a successful update it also updates itself: the new
+#     Update.Tabs.Theme.sh from the release replaces this port (via a
+#     temp file and an atomic rename, never copied over the running
+#     script). To update to version 1.0.2, copy the new
+#     Update.Tabs.Theme.sh once by hand, because the older port cannot
+#     update itself yet; from 1.0.2 on it updates itself.
+#   - on every run it moves any stray <folder>.bak left inside
+#     /userdata/themes/ to the backup folder, so a leftover backup
+#     can never be loaded as a theme again
 #   - on its first run it also adds itself to roms/ports/gamelist.xml
 #     (with a backup), so it shows up as "Update Tabs Theme"
 #   - logs everything to /userdata/system/tema-tabs-update.log
@@ -58,6 +69,10 @@ TARBALL_BASE="${TABS_TARBALL_BASE:-https://codeload.github.com/NunoWired/es-them
 TMPDIR_ROOT="${TMPDIR:-/tmp}"
 PORTS_DIR="$USERDATA/roms/ports"
 THEMES_DIR="$USERDATA/themes"
+# Old themes are kept here, never inside the themes folder (a backup
+# there becomes a second theme that EmulationStation may load instead
+# of the new one).
+BACKUP_DIR="$USERDATA/system/backup"
 
 # Full log of this run (everything the updater prints).
 LOG="$USERDATA/system/tema-tabs-update.log"
@@ -67,6 +82,10 @@ LOG="$USERDATA/system/tema-tabs-update.log"
 # part that shows the final screen.
 _STATUS_FILE="$TMPDIR_ROOT/tabs-update-status.$$"
 _SUMMARY_FILE="$TMPDIR_ROOT/tabs-update-summary.$$"
+# Written by main() when a new theme version was installed (new version
+# on the first line, path of the new port script on the second), so the
+# part after the pipeline can update this port itself.
+_UPDATE_FILE="$TMPDIR_ROOT/tabs-update-port.$$"
 
 # dialog needs TERM; EmulationStation may launch ports without it.
 : "${TERM:=linux}"
@@ -268,6 +287,9 @@ PYEOF
 # (without a trailing slash) or nothing.
 find_theme_dir() {
     for _d in "$THEMES_DIR"/*/; do
+        # A leftover backup is not a theme (and EmulationStation must
+        # never load it as one).
+        case "$_d" in *.bak/) continue ;; esac
         if [ -f "${_d}theme.xml" ] && grep -q "theme name: *Tabs" "${_d}theme.xml" 2>/dev/null; then
             printf '%s' "${_d%/}"
             return 0
@@ -289,6 +311,28 @@ read_installed_version() {
         echo "WARNING: $1/VERSION has an unreadable version ('$_v'); treating it as 0.0.0."
     fi
     printf '0.0.0'
+}
+
+
+# Move any stray <folder>.bak left inside the themes folder to the
+# backup folder. A backup inside /userdata/themes/ is a second theme
+# for EmulationStation, which may load it instead of the new one (that
+# is why the 1.0.0 updates did not show up until the .bak was moved
+# out by hand). The folder that was just found as the installed theme
+# is never moved. Runs on every run, even when there is no update.
+migrar_backups_perdidos() {
+    mkdir -p "$BACKUP_DIR" 2>/dev/null || return 0
+    for _b in "$THEMES_DIR"/*.bak; do
+        [ -d "$_b" ] || continue
+        case "$_b" in "$THEME_DIR") continue ;; esac
+        _nome=$(basename "$_b")
+        rm -rf "$BACKUP_DIR/$_nome"
+        if mv "$_b" "$BACKUP_DIR/$_nome"; then
+            echo "Moved stray backup $_b to $BACKUP_DIR/$_nome."
+        else
+            echo "WARNING: could not move stray backup $_b out of $THEMES_DIR."
+        fi
+    done
 }
 
 
@@ -426,6 +470,39 @@ mostrar_resumo() {
 }
 
 
+# After a successful theme update, replace this port with the new
+# Update.Tabs.Theme.sh that came in the release tarball. This runs
+# AFTER the result screen, at the very end: the shell reads this file
+# as it runs, so the new file is first written to a temp file and then
+# moved over the old one (an atomic rename). It is NEVER copied over
+# the running script, because that would corrupt the execution.
+# main() records the update in $_UPDATE_FILE (new version on the first
+# line, path of the new script on the second). Only the result is
+# written to the log; the result screen has already closed.
+self_update_port() {
+    [ -f "$_UPDATE_FILE" ] || return 0
+    _versao_port=$(sed -n '1p' "$_UPDATE_FILE" 2>/dev/null)
+    _origem_port=$(sed -n '2p' "$_UPDATE_FILE" 2>/dev/null)
+    [ -n "$_versao_port" ] && [ -n "$_origem_port" ] || return 0
+    _destino_port="$PORTS_DIR/Update.Tabs.Theme.sh"
+    if [ ! -f "$_origem_port" ]; then
+        echo "Port self-update: the new theme has no Update.Tabs.Theme.sh; the port was left unchanged." >> "$LOG" 2>/dev/null || true
+        return 0
+    fi
+    if command -v cmp >/dev/null 2>&1 && cmp -s "$_origem_port" "$_destino_port"; then
+        echo "Port self-update: already the latest version; nothing to do." >> "$LOG" 2>/dev/null || true
+        return 0
+    fi
+    _tmp_port="$_destino_port.tmp.$$"
+    if cp "$_origem_port" "$_tmp_port" && mv "$_tmp_port" "$_destino_port" && chmod +x "$_destino_port"; then
+        echo "Port self-update: Update.Tabs.Theme.sh replaced with the version from the $_versao_port release." >> "$LOG" 2>/dev/null || true
+    else
+        rm -f "$_tmp_port"
+        echo "WARNING: Port self-update failed; the old port is still in place." >> "$LOG" 2>/dev/null || true
+    fi
+}
+
+
 main() {
     echo "Update Tabs Theme"
     echo "================="
@@ -451,6 +528,9 @@ main() {
         erro_sair "the Tabs theme was not found under $THEMES_DIR. Install the theme first (see the README)."
     fi
     echo "Theme found: $THEME_DIR"
+
+    # 3b. Move any stray backup out of the themes folder (see above).
+    migrar_backups_perdidos
 
     # 4. Add this port to the Ports gamelist on the first run.
     merge_gamelist
@@ -536,27 +616,34 @@ main() {
         erro_sair "the downloaded theme says version '$_versao_pacote', but the release is '$NOVA_VERSAO'. Try again."
     fi
 
-    # 9. Swap the folders, keeping a backup of the old theme.
+    # 9. Swap the folders, keeping a backup of the old theme in the
+    #    backup folder (never inside the themes folder).
     echo "Installing version $NOVA_VERSAO..."
-    rm -rf "$THEME_DIR.bak"
-    if ! mv "$THEME_DIR" "$THEME_DIR.bak"; then
+    mkdir -p "$BACKUP_DIR" || {
+        rm -rf "$TMP"
+        erro_sair "could not create the backup folder ($BACKUP_DIR). Nothing was changed."
+    }
+    _backup="$BACKUP_DIR/$(basename "$THEME_DIR").bak"
+    rm -rf "$_backup"
+    if ! mv "$THEME_DIR" "$_backup"; then
         rm -rf "$TMP"
         erro_sair "could not move the old theme aside. Nothing was changed."
     fi
     if ! mv "$SRC" "$THEME_DIR"; then
-        mv "$THEME_DIR.bak" "$THEME_DIR" 2>/dev/null || true
+        mv "$_backup" "$THEME_DIR" 2>/dev/null || true
         rm -rf "$TMP"
         erro_sair "could not install the new theme. The old theme was put back."
     fi
     rm -rf "$TMP"
-    echo "Installed version $NOVA_VERSAO in $THEME_DIR (old theme kept as $THEME_DIR.bak)."
+    echo "Installed version $NOVA_VERSAO in $THEME_DIR (old theme kept as $_backup)."
+    printf '%s\n%s\n' "$NOVA_VERSAO" "$THEME_DIR/Update.Tabs.Theme.sh" > "$_UPDATE_FILE" 2>/dev/null || true
     resumo_final 0 "Tabs theme updated to $NOVA_VERSAO!
 
 Please restart EmulationStation from its menu
 so the new theme loads.
 
 The old theme was kept as:
-$THEME_DIR.bak"
+$_backup"
     exit 0
 }
 
@@ -590,7 +677,9 @@ fi
 printf '%s\n' "$_RESUMO" >> "$LOG" 2>/dev/null || true
 mostrar_resumo "$_RESUMO"
 
-# This port stays in Ports: run it again any time a new version
-# comes out.
-rm -f "$_STATUS_FILE" "$_SUMMARY_FILE"
+# After the result screen, update this port itself when the theme was
+# updated (see self_update_port). This port stays in Ports: run it
+# again any time a new version comes out.
+self_update_port
+rm -f "$_STATUS_FILE" "$_SUMMARY_FILE" "$_UPDATE_FILE"
 exit "$_RC"

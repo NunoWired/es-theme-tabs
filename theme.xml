@@ -2,7 +2,7 @@
 
 <!--
 theme name:     Tabs
-version:        1.0.1
+version:        1.0.2
 author:         NunoWired
 based on:       Retrofix Mini, by 20goto10 (CC BY-NC-SA 4.0)
 System      	Batocera, Knulli 5.41+
@@ -35,10 +35,13 @@ Structure:
 
 	<!-- ================= Theme options ================= -->
 
+	<!-- Video delay on the games screen, longest first: the first include is
+	     the default (15 seconds, by choice). Users who already picked a value
+	     keep it, it is saved in es_settings.cfg. -->
 	<subset name="systemVideoDelay" displayName="${subset.systemVideoDelay}">
-		<include name="5 Seconds" displayName="${video.5s}"/>
-		<include name="10 Seconds" displayName="${video.10s}"/>
 		<include name="15 Seconds" displayName="${video.15s}"/>
+		<include name="10 Seconds" displayName="${video.10s}"/>
+		<include name="5 Seconds" displayName="${video.5s}"/>
 		<include name="2 Seconds" displayName="${video.2s}"/>
 		<include name="1 Second" displayName="${video.1s}"/>
 		<include name="Video off" displayName="${video.off}"/>
@@ -75,11 +78,17 @@ Structure:
 	<!-- Games screen: how many game covers show per row. Odd numbers only, so
 	     the selected game stays in the middle. The first include is the
 	     default (3 = as before). The carousel geometry below follows this
-	     option; the game/system logos under the side games move with it. -->
+	     option. -->
 	<subset name="gridColumns" displayName="${subset.gridColumns}">
 		<include name="3" displayName="3"/>
 		<include name="1" displayName="1"/>
-		<include name="5" displayName="5"/>
+	</subset>
+
+	<!-- Games screen: show or hide the vertical system tab on the left.
+	     Shown is the default, as before. -->
+	<subset name="gamesSystemTab" displayName="${subset.gamesSystemTab}">
+		<include name="on" displayName="${stats.on}"/>
+		<include name="off" displayName="${stats.off}"/>
 	</subset>
 
 	<subset name="gameArtwork" displayName="${subset.gameArtwork}">
@@ -836,6 +845,7 @@ Structure:
 			<size ifSubset="aspect-ratio:4-3">0.0802 1.0</size>
 			<size ifSubset="aspect-ratio:1-1">0.1069 1.0</size>
 			<linearSmooth>true</linearSmooth>
+			<visible ifSubset="gamesSystemTab:off">false</visible>
 			<zIndex>1</zIndex>
 		</image>
 
@@ -906,16 +916,15 @@ Structure:
 			<pos>0.06 0</pos>
 			<pos ifSubset="aspect-ratio:4-3">0.0802 0</pos>
 			<pos ifSubset="aspect-ratio:1-1">0.1069 0</pos>
-			<size>0.94 0.80</size>
-			<size ifSubset="aspect-ratio:4-3">0.9198 0.80</size>
-			<size ifSubset="aspect-ratio:1-1">0.8931 0.80</size>
+			<size>0.94 0.85</size>
+			<size ifSubset="aspect-ratio:4-3">0.9198 0.82</size>
+			<size ifSubset="aspect-ratio:1-1">0.8931 0.81</size>
 			<padding>0 0.10 0 0</padding>
 			<margin>0 0</margin>
 			<!-- Grid columns option: odd numbers only (1, 3 or 5), so the
 			     selected game stays in the middle. Base is 3, as before. -->
 			<autoLayout>3 1</autoLayout>
 			<autoLayout ifSubset="gridColumns:1">1 1</autoLayout>
-			<autoLayout ifSubset="gridColumns:5">5 1</autoLayout>
 			<autoLayoutSelectedZoom>1.45</autoLayoutSelectedZoom>
 			<centerSelection>true</centerSelection>
 			<scrollLoop>true</scrollLoop>
@@ -942,8 +951,8 @@ Structure:
 			<!-- In pixels: Knulli's EmulationStation does not scale fractions here
 			     (they end up as almost no margin and the covers grow off screen).
 			     4:3 and 1:1 values are for 640 x 480 and 720 x 720 screens. -->
-			<padding>60 110</padding>
-			<padding ifSubset="aspect-ratio:4-3">29 62</padding>
+			<padding>60 95</padding>
+			<padding ifSubset="aspect-ratio:4-3">29 60</padding>
 			<padding ifSubset="aspect-ratio:1-1">32 94</padding>
 			<imageSizeMode>maxSize</imageSizeMode>
 			<backgroundColor>00000000</backgroundColor>
@@ -956,8 +965,8 @@ Structure:
 			<!-- In pixels: Knulli's EmulationStation does not scale fractions here
 			     (they end up as almost no margin and the covers grow off screen).
 			     4:3 and 1:1 values are for 640 x 480 and 720 x 720 screens. -->
-			<padding>60 110</padding>
-			<padding ifSubset="aspect-ratio:4-3">29 62</padding>
+			<padding>60 95</padding>
+			<padding ifSubset="aspect-ratio:4-3">29 60</padding>
 			<padding ifSubset="aspect-ratio:1-1">32 94</padding>
 			<imageSizeMode>maxSize</imageSizeMode>
 			<backgroundColor>00000000</backgroundColor>
@@ -971,9 +980,9 @@ Structure:
 
 		<!-- Name of the selected game, below the center image -->
 		<text name="md_name">
-			<pos>0.53 0.865</pos>
-			<pos ifSubset="aspect-ratio:4-3">0.54 0.865</pos>
-			<pos ifSubset="aspect-ratio:1-1">0.553 0.865</pos>
+			<pos>0.53 0.90</pos>
+			<pos ifSubset="aspect-ratio:4-3">0.54 0.90</pos>
+			<pos ifSubset="aspect-ratio:1-1">0.553 0.90</pos>
 			<size>0.85 0.08</size>
 			<!-- Long names scroll sideways instead of being cut -->
 			<autoScroll>horizontal</autoScroll>
@@ -996,9 +1005,9 @@ Structure:
 		     an empty result. -->
 		<text name="info-line" extra="true">
 			<text>(${info.item1.vazio} + ${info.item2.vazio} * 2 + ${info.item3.vazio} * 4) == 0 ? ${info.item1.valor} + " • " + ${info.item2.valor} + " • " + ${info.item3.valor} : (${info.item1.vazio} + ${info.item2.vazio} * 2 + ${info.item3.vazio} * 4) == 1 ? ${info.item2.valor} + " • " + ${info.item3.valor} : (${info.item1.vazio} + ${info.item2.vazio} * 2 + ${info.item3.vazio} * 4) == 2 ? ${info.item1.valor} + " • " + ${info.item3.valor} : (${info.item1.vazio} + ${info.item2.vazio} * 2 + ${info.item3.vazio} * 4) == 3 ? ${info.item3.valor} : (${info.item1.vazio} + ${info.item2.vazio} * 2 + ${info.item3.vazio} * 4) == 4 ? ${info.item1.valor} + " • " + ${info.item2.valor} : (${info.item1.vazio} + ${info.item2.vazio} * 2 + ${info.item3.vazio} * 4) == 5 ? ${info.item2.valor} : (${info.item1.vazio} + ${info.item2.vazio} * 2 + ${info.item3.vazio} * 4) == 6 ? ${info.item1.valor} : ""</text>
-			<pos>0.53 0.935</pos>
-			<pos ifSubset="aspect-ratio:4-3">0.54 0.935</pos>
-			<pos ifSubset="aspect-ratio:1-1">0.553 0.935</pos>
+			<pos>0.53 0.97</pos>
+			<pos ifSubset="aspect-ratio:4-3">0.54 0.97</pos>
+			<pos ifSubset="aspect-ratio:1-1">0.553 0.97</pos>
 			<size>0.85 0.05</size>
 			<autoScroll>horizontal</autoScroll>
 			<autoScrollDelay>1500</autoScrollDelay>

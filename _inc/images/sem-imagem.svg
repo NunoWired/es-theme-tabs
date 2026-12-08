@@ -1,7 +1,37 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="300" height="400" viewBox="0 0 300 400">
-  <!-- Games without artwork: empty folder outline, made by tools/gerar-pastas.py -->
-  <g fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="8" stroke-linejoin="round">
+  <!-- Games without artwork (and empty collections): a folder in the theme's
+       dark greys, with a big clear gamepad in the middle.
+       The pad is unmistakable: a plus-shaped D-pad on the left, four buttons in
+       a diamond on the right, shoulder buttons on top, all inside one body
+       outline. Made by hand (tools/gerar-pastas.py keeps the same drawing in
+       its sem_imagem(), so regenerating the folders does not bring back the
+       old one). Same folder shape and viewBox as before. -->
+  <defs>
+    <linearGradient id="fundo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a3a3e"/>
+      <stop offset="1" stop-color="#2e2e31"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#fundo)" stroke="#ffffff" stroke-opacity="0.18" stroke-width="6" stroke-linejoin="round">
     <path d="M50 140 V122 Q50 112 60 112 H118 Q126 112 131 119 L141 132 H240 Q250 132 250 142 V278 Q250 288 240 288 H60 Q50 288 50 278 Z"/>
-    <path d="M50 158 H250"/>
   </g>
+  <path d="M50 158 H250" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="4"/>
+  <!-- Gamepad: body, shoulders, D-pad (plus), 4 buttons (diamond), start/select -->
+  <g fill="#ffffff" fill-opacity="0.55">
+    <!-- shoulder buttons -->
+    <rect x="112" y="172" width="24" height="7" rx="3.5"/>
+    <rect x="164" y="172" width="24" height="7" rx="3.5"/>
+    <!-- D-pad: a plus, not a circle -->
+    <rect x="123" y="190" width="10" height="28" rx="2"/>
+    <rect x="114" y="199" width="28" height="10" rx="2"/>
+    <!-- 4 buttons in a diamond -->
+    <circle cx="172" cy="192" r="5.5"/>
+    <circle cx="184" cy="204" r="5.5"/>
+    <circle cx="172" cy="216" r="5.5"/>
+    <circle cx="160" cy="204" r="5.5"/>
+    <!-- start / select -->
+    <circle cx="147" cy="192" r="2.2"/>
+    <circle cx="159" cy="192" r="2.2"/>
+  </g>
+  <rect x="98" y="178" width="104" height="52" rx="20" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="5"/>
 </svg>

@@ -34,6 +34,7 @@
 		<stats.off>Hidden</stats.off>
 		<subset.systemTabs>System tabs</subset.systemTabs>
 		<subset.gridColumns>Grid columns</subset.gridColumns>
+		<subset.gamesSystemTab>System tab on games screen</subset.gamesSystemTab>
 		<subset.aspectRatio>Theme screen ratio</subset.aspectRatio>
 		<subset.infoItem1>Info line: item 1</subset.infoItem1>
 		<subset.infoItem2>Info line: item 2</subset.infoItem2>
@@ -93,6 +94,7 @@
 		<stats.off>Masquées</stats.off>
 		<subset.systemTabs>Onglets des systèmes</subset.systemTabs>
 		<subset.gridColumns>Colonnes de la grille</subset.gridColumns>
+		<subset.gamesSystemTab>Onglet du système (écran des jeux)</subset.gamesSystemTab>
 		<subset.aspectRatio>Format d'écran du thème</subset.aspectRatio>
 		<subset.infoItem1>Ligne d'infos : élément 1</subset.infoItem1>
 		<subset.infoItem2>Ligne d'infos : élément 2</subset.infoItem2>
@@ -152,6 +154,7 @@
 		<stats.off>Ocultas</stats.off>
 		<subset.systemTabs>Pestañas de sistemas</subset.systemTabs>
 		<subset.gridColumns>Columnas de la cuadrícula</subset.gridColumns>
+		<subset.gamesSystemTab>Pestaña del sistema (pantalla de juegos)</subset.gamesSystemTab>
 		<subset.aspectRatio>Proporción de pantalla del tema</subset.aspectRatio>
 		<subset.infoItem1>Línea de información: elemento 1</subset.infoItem1>
 		<subset.infoItem2>Línea de información: elemento 2</subset.infoItem2>
@@ -211,6 +214,7 @@
 		<stats.off>Escondidas</stats.off>
 		<subset.systemTabs>Abas dos sistemas</subset.systemTabs>
 		<subset.gridColumns>Colunas da grade</subset.gridColumns>
+		<subset.gamesSystemTab>Aba do sistema na tela de jogos</subset.gamesSystemTab>
 		<subset.aspectRatio>Proporção da tela do tema</subset.aspectRatio>
 		<subset.infoItem1>Linha de informações: item 1</subset.infoItem1>
 		<subset.infoItem2>Linha de informações: item 2</subset.infoItem2>
@@ -270,6 +274,7 @@
 		<stats.off>Ausgeblendet</stats.off>
 		<subset.systemTabs>System-Tabs</subset.systemTabs>
 		<subset.gridColumns>Raster-Spalten</subset.gridColumns>
+		<subset.gamesSystemTab>System-Tab (Spieleliste)</subset.gamesSystemTab>
 		<subset.aspectRatio>Bildformat des Themes</subset.aspectRatio>
 		<subset.infoItem1>Infozeile: Eintrag 1</subset.infoItem1>
 		<subset.infoItem2>Infozeile: Eintrag 2</subset.infoItem2>
@@ -329,6 +334,7 @@
 		<stats.off>Nascoste</stats.off>
 		<subset.systemTabs>Schede dei sistemi</subset.systemTabs>
 		<subset.gridColumns>Colonne della griglia</subset.gridColumns>
+		<subset.gamesSystemTab>Scheda del sistema (schermata giochi)</subset.gamesSystemTab>
 		<subset.aspectRatio>Proporzioni dello schermo del tema</subset.aspectRatio>
 		<subset.infoItem1>Riga info: elemento 1</subset.infoItem1>
 		<subset.infoItem2>Riga info: elemento 2</subset.infoItem2>
@@ -388,6 +394,7 @@
 		<stats.off>非表示</stats.off>
 		<subset.systemTabs>システムのタブ</subset.systemTabs>
 		<subset.gridColumns>グリッドの列数</subset.gridColumns>
+		<subset.gamesSystemTab>ゲーム画面のシステムタブ</subset.gamesSystemTab>
 		<subset.aspectRatio>テーマの画面比率</subset.aspectRatio>
 		<subset.infoItem1>情報ライン：項目1</subset.infoItem1>
 		<subset.infoItem2>情報ライン：項目2</subset.infoItem2>
@@ -447,6 +454,7 @@
 		<stats.off>숨김</stats.off>
 		<subset.systemTabs>시스템 탭</subset.systemTabs>
 		<subset.gridColumns>그리드 열 수</subset.gridColumns>
+		<subset.gamesSystemTab>게임 화면 시스템 탭</subset.gamesSystemTab>
 		<subset.aspectRatio>테마 화면 비율</subset.aspectRatio>
 		<subset.infoItem1>정보 줄: 항목 1</subset.infoItem1>
 		<subset.infoItem2>정보 줄: 항목 2</subset.infoItem2>
@@ -506,6 +514,7 @@
 		<stats.off>隐藏</stats.off>
 		<subset.systemTabs>系统选项卡</subset.systemTabs>
 		<subset.gridColumns>网格列数</subset.gridColumns>
+		<subset.gamesSystemTab>游戏界面系统选项卡</subset.gamesSystemTab>
 		<subset.aspectRatio>主题屏幕比例</subset.aspectRatio>
 		<subset.infoItem1>信息栏：项目1</subset.infoItem1>
 		<subset.infoItem2>信息栏：项目2</subset.infoItem2>
