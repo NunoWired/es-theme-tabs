@@ -71,6 +71,15 @@ SISTEMAS = {
     # a custom collection the user creates in EmulationStation with this name
     # (see collections.info at the theme root).
     'auto/Ferramentas':     ('Ferramentas',          '#00796b', BRANCO),
+    # New genre collections (1.0.17): colors chosen for this version, distinct
+    # from every faixa already in the theme. The ES genre key is the folder
+    # name (auto-<key>); see tools/textos.py ABAS for the translated names.
+    'auto/auto-casual':       ('Casual',               '#c75b1e', BRANCO),
+    'auto/auto-playingcards': ('Card Game',            '#c2185b', BRANCO),
+    'auto/auto-quiz':         ('Quiz',                 '#1e88d6', BRANCO),
+    'auto/auto-simulation':   ('Simulation',           '#7cb342', BRANCO),
+    'auto/auto-various':      ('Various',              '#e53935', BRANCO),
+    'auto/auto-board':        ('Board Games',          '#795548', BRANCO),
 }
 PADRAO = ('', '#5a5f66', BRANCO)
 
