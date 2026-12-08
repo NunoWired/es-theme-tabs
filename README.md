@@ -1,5 +1,6 @@
 Tabs - A folder-style theme for Batocera and Knulli handhelds
 =============================================================
+Version 1.0.0
 
 Theme by NunoWired.
 
@@ -64,6 +65,35 @@ and 简体中文. The theme follows the system language (English when it is not 
 the "Theme language" option changes the on-screen texts. Translations live in
 `tools/textos.py` (corrections are welcome) and are turned into `_inc/idiomas/*.xml` by
 `tools/gerar-idiomas.py`.
+
+
+Versioning and updates
+----------------------
+The theme version lives in the `VERSION` file at the root of the repository
+(and in the `theme.xml` header comment). Each release updates `VERSION`
+together with the changes, and the release itself is cut on GitHub with the
+tag `vX.Y.Z` (for example `v1.0.0`).
+
+To update the theme on the device, use the **Update Tabs Theme** port:
+
+1. Copy `Update.Tabs.Theme.sh` (from the repository root) to the device's
+   shared folder, folder `roms/ports/` — on the device it is
+   `/userdata/roms/ports/`. If the entry does not start, set the executable
+   bit once over SSH: `chmod +x /userdata/roms/ports/Update.Tabs.Theme.sh`.
+2. On the device: Start > Game Settings > Update Gamelists, so the
+   "Update Tabs Theme" entry shows up in Ports. (On its first run the port
+   also adds itself to `roms/ports/gamelist.xml`.)
+3. Open Ports > Update Tabs Theme. It finds the installed Tabs theme,
+   checks the latest release on GitHub and, when there is a newer version,
+   downloads it, checks that it really is a Tabs theme of that version,
+   keeps a backup of the old theme (`<folder>.bak`) and swaps the folders.
+   The result screen closes by itself after a few seconds; the full log is
+   at `/userdata/system/tema-tabs-update.log`. The port stays in Ports:
+   run it again any time a new version comes out.
+4. After an update, restart EmulationStation from its menu so the new
+   theme loads.
+
+The port needs no login, so the repository must stay public.
 
 
 Based on
