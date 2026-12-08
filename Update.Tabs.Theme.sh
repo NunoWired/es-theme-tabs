@@ -1,21 +1,21 @@
 #!/bin/sh
-# Update Tabs Theme — Batocera / Knulli. Run it from the Ports menu.
+# Update Tabs Theme — Batocera / Knulli. Run it from the Tools menu.
 #
-# This is the updater port for the Tabs theme: no SSH, no terminal.
+# This is the updater tool for the Tabs theme: no SSH, no terminal.
 #
 # How to use:
 #   1. Download this file:
 #        https://raw.githubusercontent.com/NunoWired/es-theme-tabs/main/Update.Tabs.Theme.sh
 #   2. Copy it to the device's shared folder (\\KNULLI\share on Windows),
-#      folder roms/ports/ — on the device it is /userdata/roms/ports/.
+#      folder roms/tools/ — on the device it is /userdata/roms/tools/.
 #   3. On the device: Start > Game Settings > Update Gamelists, so the
-#      "Update Tabs Theme" entry shows up in Ports.
-#   4. Open Ports > Update Tabs Theme and wait. It checks the latest
+#      "Update Tabs Theme" entry shows up in Tools.
+#   4. Open Tools > Update Tabs Theme and wait. It checks the latest
 #      Tabs theme release on GitHub and, when there is a newer version,
 #      downloads it and replaces the installed theme. At the end it
 #      shows the result for a few seconds and closes BY ITSELF — it
 #      never waits for a keypress, because a handheld has no keyboard.
-#      This port stays in Ports: run it again any time a new version
+#      This tool lives in Tools: run it again any time a new version
 #      comes out.
 #
 # What it does:
@@ -28,21 +28,28 @@
 #     can answer 403 when its unauthenticated limit (60/hour per IP)
 #     is spent
 #   - when there is a newer version, downloads the release tarball,
-#     checks that it really is a Tabs theme of that version, keeps a
-#     backup of the old theme in /userdata/system/backup/ (never
-#     inside the themes folder, where EmulationStation could load it
-#     as a second theme) and swaps the folders
+#     checks that it really is a Tabs theme of that version, and only
+#     then deletes the old theme folder and moves the new one in.
+#     There is NO backup of the theme on the device: the theme can
+#     always be downloaded again from GitHub. (A backup inside the
+#     themes folder would become a second theme that EmulationStation
+#     could load instead of the new one.)
 #   - after a successful update it also updates itself: the new
-#     Update.Tabs.Theme.sh from the release replaces this port (via a
-#     temp file and an atomic rename, never copied over the running
-#     script). To update to version 1.0.2, copy the new
-#     Update.Tabs.Theme.sh once by hand, because the older port cannot
-#     update itself yet; from 1.0.2 on it updates itself.
-#   - on every run it moves any stray <folder>.bak left inside
-#     /userdata/themes/ to the backup folder, so a leftover backup
-#     can never be loaded as a theme again
-#   - on its first run it also adds itself to roms/ports/gamelist.xml
-#     (with a backup), so it shows up as "Update Tabs Theme"
+#     Update.Tabs.Theme.sh from the release replaces this tool, in
+#     the folder it runs from (via a temp file and an atomic rename,
+#     never copied over the running script). To update to version
+#     1.0.3, copy the new Update.Tabs.Theme.sh once by hand to
+#     roms/tools/, because the older tool (in Ports) cannot update
+#     itself or move itself; from 1.0.3 on it updates itself.
+#   - on every run it deletes any stray <folder>.bak left inside
+#     /userdata/themes/, so a leftover backup can never be loaded
+#     as a theme again
+#   - on every run it also removes its old traces from Ports, when it
+#     runs from Tools: the <game> entry in roms/ports/gamelist.xml
+#     and any old copy of the script in roms/ports/
+#   - on its first run it also adds itself to the gamelist of the
+#     system it runs in (roms/tools/gamelist.xml when run from
+#     Tools), with a backup, so it shows up as "Update Tabs Theme"
 #   - logs everything to /userdata/system/tema-tabs-update.log
 # After an update, restart EmulationStation from its menu so the new
 # theme loads. The updater never restarts it by itself.
@@ -50,10 +57,10 @@
 # NOTE on the executable bit: files copied to the device over the
 # network share arrive without the executable bit (Batocera's Samba
 # share creates files as 0600), and EmulationStation needs it to
-# launch a .sh port (see the Batocera wiki, systems:ports — "Don't
+# launch a .sh tool (see the Batocera wiki, systems:ports — "Don't
 # forget to mark them as executable!"). If the "Update Tabs Theme"
 # entry does not start, set the bit once over SSH:
-#   chmod +x /userdata/roms/ports/Update.Tabs.Theme.sh
+#   chmod +x /userdata/roms/tools/Update.Tabs.Theme.sh
 #
 # NOTE on the download: it is done without any login, so this repository must be public — make it public in the repository settings before the first run.
 #
@@ -67,12 +74,18 @@ RELEASE_URL="${TABS_RELEASE_URL:-https://github.com/NunoWired/es-theme-tabs/rele
 TARBALL_BASE="${TABS_TARBALL_BASE:-https://codeload.github.com/NunoWired/es-theme-tabs/tar.gz/refs/tags}"
 
 TMPDIR_ROOT="${TMPDIR:-/tmp}"
+# The folder this tool runs from (Tools, or the old Ports home). The
+# gamelist entry and the self-update both use it, so the tool works
+# wherever it lives — never a fixed folder.
+case "$0" in
+    */*) SELF_DIR=${0%/*} ;;
+    *) SELF_DIR="$PWD" ;;
+esac
+SELF_DIR=$(cd "$SELF_DIR" 2>/dev/null && pwd) || SELF_DIR="$PWD"
+# The old home of this tool (before 1.0.3): only used to clean up its
+# old traces there.
 PORTS_DIR="$USERDATA/roms/ports"
 THEMES_DIR="$USERDATA/themes"
-# Old themes are kept here, never inside the themes folder (a backup
-# there becomes a second theme that EmulationStation may load instead
-# of the new one).
-BACKUP_DIR="$USERDATA/system/backup"
 
 # Full log of this run (everything the updater prints).
 LOG="$USERDATA/system/tema-tabs-update.log"
@@ -83,11 +96,11 @@ LOG="$USERDATA/system/tema-tabs-update.log"
 _STATUS_FILE="$TMPDIR_ROOT/tabs-update-status.$$"
 _SUMMARY_FILE="$TMPDIR_ROOT/tabs-update-summary.$$"
 # Written by main() when a new theme version was installed (new version
-# on the first line, path of the new port script on the second), so the
-# part after the pipeline can update this port itself.
+# on the first line, path of the new tool script on the second), so the
+# part after the pipeline can update this tool itself.
 _UPDATE_FILE="$TMPDIR_ROOT/tabs-update-port.$$"
 
-# dialog needs TERM; EmulationStation may launch ports without it.
+# dialog needs TERM; EmulationStation may launch tools without it.
 : "${TERM:=linux}"
 
 # The visible console, following Batocera's own scripts (S02resize):
@@ -314,30 +327,74 @@ read_installed_version() {
 }
 
 
-# Move any stray <folder>.bak left inside the themes folder to the
-# backup folder. A backup inside /userdata/themes/ is a second theme
-# for EmulationStation, which may load it instead of the new one (that
-# is why the 1.0.0 updates did not show up until the .bak was moved
-# out by hand). The folder that was just found as the installed theme
-# is never moved. Runs on every run, even when there is no update.
-migrar_backups_perdidos() {
-    mkdir -p "$BACKUP_DIR" 2>/dev/null || return 0
+# Delete any stray <folder>.bak left inside the themes folder. A
+# backup inside /userdata/themes/ is a second theme for
+# EmulationStation, which may load it instead of the new one (that is
+# why the 1.0.0 updates did not show up until the .bak was moved out
+# by hand). There is no backup of the theme anywhere else: the theme
+# can always be downloaded again from GitHub. The folder that was
+# just found as the installed theme is never deleted. Runs on every
+# run, even when there is no update.
+limpar_backups_perdidos() {
     for _b in "$THEMES_DIR"/*.bak; do
         [ -d "$_b" ] || continue
         case "$_b" in "$THEME_DIR") continue ;; esac
-        _nome=$(basename "$_b")
-        rm -rf "$BACKUP_DIR/$_nome"
-        if mv "$_b" "$BACKUP_DIR/$_nome"; then
-            echo "Moved stray backup $_b to $BACKUP_DIR/$_nome."
+        if rm -rf "$_b"; then
+            echo "Deleted stray backup $_b from $THEMES_DIR (a leftover from the old updater)."
         else
-            echo "WARNING: could not move stray backup $_b out of $THEMES_DIR."
+            echo "WARNING: could not delete stray backup $_b from $THEMES_DIR."
         fi
     done
 }
 
 
-# The <game> block for this port, merged into roms/ports/gamelist.xml
-# on the first run (see merge_gamelist).
+# The tool used to live in roms/ports/. When it now runs from
+# somewhere else (roms/tools/), remove its old traces from Ports on
+# every run: the <game> entry in roms/ports/gamelist.xml and any old
+# copy of the script left in roms/ports/. The script that is running
+# is never deleted (the folders are compared first). When the tool
+# still runs from Ports itself, nothing is migrated — its entry there
+# is the live one.
+migrar_de_ports() {
+    [ "$SELF_DIR" = "$PORTS_DIR" ] && return 0
+    _gl_ports="$PORTS_DIR/gamelist.xml"
+    if [ -f "$_gl_ports" ] && grep -q '<path>./Update.Tabs.Theme.sh</path>' "$_gl_ports" 2>/dev/null; then
+        if ! cp "$_gl_ports" "$_gl_ports.bak" 2>/dev/null; then
+            echo "WARNING: could not back up $_gl_ports; the old Ports entry was left as it was."
+        else
+            _tmp="$_gl_ports.tmp.$$"
+            if awk '
+                /<game>/ { dentro=1; bloco=""; }
+                dentro {
+                    bloco = bloco $0 "\n"
+                    if (/<\/game>/) {
+                        dentro=0
+                        if (bloco !~ /Update\.Tabs\.Theme\.sh/) printf "%s", bloco
+                    }
+                    next
+                }
+                { print }
+            ' "$_gl_ports" > "$_tmp" && mv "$_tmp" "$_gl_ports"; then
+                echo "Removed the old Update Tabs Theme entry from $_gl_ports (the tool lives in Tools now)."
+            else
+                rm -f "$_tmp"
+                echo "WARNING: could not remove the old entry from $_gl_ports."
+            fi
+        fi
+    fi
+    _copia_antiga="$PORTS_DIR/Update.Tabs.Theme.sh"
+    if [ -f "$_copia_antiga" ]; then
+        if rm -f "$_copia_antiga"; then
+            echo "Removed the old copy of the tool in $_copia_antiga (the tool lives in Tools now)."
+        else
+            echo "WARNING: could not remove the old copy in $_copia_antiga."
+        fi
+    fi
+}
+
+
+# The <game> block for this tool, merged into the gamelist of the
+# system it runs in (see merge_gamelist).
 game_block() {
     cat <<'XMLEOF'
 	<game>
@@ -352,13 +409,14 @@ XMLEOF
 }
 
 
-# Add this port to roms/ports/gamelist.xml on the first run (never
-# replacing the whole file): copy a fresh gamelist when there is none,
-# merge the <game> block when there is one (with a backup). If the
-# entry is already there, or the merge fails, the gamelist is left
-# as it was (apart from its backup).
+# Add this tool to the gamelist of the system it runs in
+# (roms/tools/gamelist.xml when run from Tools) on the first run
+# (never replacing the whole file): copy a fresh gamelist when there
+# is none, merge the <game> block when there is one (with a backup).
+# If the entry is already there, or the merge fails, the gamelist is
+# left as it was (apart from its backup).
 merge_gamelist() {
-    _gl="$PORTS_DIR/gamelist.xml"
+    _gl="$SELF_DIR/gamelist.xml"
     if [ ! -f "$_gl" ]; then
         {
             printf '%s\n' '<?xml version="1.0"?>' '<gameList>'
@@ -470,10 +528,11 @@ mostrar_resumo() {
 }
 
 
-# After a successful theme update, replace this port with the new
-# Update.Tabs.Theme.sh that came in the release tarball. This runs
-# AFTER the result screen, at the very end: the shell reads this file
-# as it runs, so the new file is first written to a temp file and then
+# After a successful theme update, replace this tool with the new
+# Update.Tabs.Theme.sh that came in the release tarball, in the folder
+# it runs from (Tools, or wherever it lives). This runs AFTER the
+# result screen, at the very end: the shell reads this file as it
+# runs, so the new file is first written to a temp file and then
 # moved over the old one (an atomic rename). It is NEVER copied over
 # the running script, because that would corrupt the execution.
 # main() records the update in $_UPDATE_FILE (new version on the first
@@ -484,7 +543,7 @@ self_update_port() {
     _versao_port=$(sed -n '1p' "$_UPDATE_FILE" 2>/dev/null)
     _origem_port=$(sed -n '2p' "$_UPDATE_FILE" 2>/dev/null)
     [ -n "$_versao_port" ] && [ -n "$_origem_port" ] || return 0
-    _destino_port="$PORTS_DIR/Update.Tabs.Theme.sh"
+    _destino_port="$SELF_DIR/Update.Tabs.Theme.sh"
     if [ ! -f "$_origem_port" ]; then
         echo "Port self-update: the new theme has no Update.Tabs.Theme.sh; the port was left unchanged." >> "$LOG" 2>/dev/null || true
         return 0
@@ -529,17 +588,20 @@ main() {
     fi
     echo "Theme found: $THEME_DIR"
 
-    # 3b. Move any stray backup out of the themes folder (see above).
-    migrar_backups_perdidos
+    # 3b. Delete any stray backup from the themes folder (see above).
+    limpar_backups_perdidos
 
-    # 4. Add this port to the Ports gamelist on the first run.
+    # 4. Remove the old Ports traces when this tool runs from Tools.
+    migrar_de_ports
+
+    # 5. Add this tool to the gamelist of the system it runs in.
     merge_gamelist
 
-    # 5. Installed version.
+    # 6. Installed version.
     INSTALLED=$(read_installed_version "$THEME_DIR")
     echo "Installed version: $INSTALLED"
 
-    # 6. Latest release on GitHub.
+    # 7. Latest release on GitHub.
     if command -v dialog >/dev/null 2>&1 && [ -n "$CONSOLA" ]; then
         dialog --infobox "Checking for a Tabs theme update...\nPlease wait." 5 42 < "$CONSOLA" > "$CONSOLA" 2>&1
     fi
@@ -571,7 +633,7 @@ main() {
     fi
     echo "A new version is available: $NOVA_VERSAO (installed: $INSTALLED)."
 
-    # 7. Download the release tarball to a temp folder (next to the
+    # 8. Download the release tarball to a temp folder (next to the
     #    themes, so the swap below stays on the same filesystem).
     THEMES_PARENT=$(dirname "$THEME_DIR")
     TMP=$(mktemp -d "$THEMES_PARENT/.tabs-update.XXXXXX" 2>/dev/null) || {
@@ -585,7 +647,7 @@ main() {
         erro_sair "the download failed. Check the Wi-Fi and run Update Tabs Theme again."
     fi
 
-    # 8. Check the download really is a Tabs theme of the new version.
+    # 9. Check the download really is a Tabs theme of the new version.
     if ! tar -tzf "$TGZ" 2>/dev/null | grep -q 'theme.xml$'; then
         rm -rf "$TMP"
         erro_sair "the downloaded file is not a valid theme package (no theme.xml inside). Try again."
@@ -616,34 +678,30 @@ main() {
         erro_sair "the downloaded theme says version '$_versao_pacote', but the release is '$NOVA_VERSAO'. Try again."
     fi
 
-    # 9. Swap the folders, keeping a backup of the old theme in the
-    #    backup folder (never inside the themes folder).
+    # 10. Replace the installed theme with the new one. There is NO
+    #     backup: the old folder is deleted only after the download
+    #     was validated above, and the theme can always be downloaded
+    #     again from GitHub.
     echo "Installing version $NOVA_VERSAO..."
-    mkdir -p "$BACKUP_DIR" || {
-        rm -rf "$TMP"
-        erro_sair "could not create the backup folder ($BACKUP_DIR). Nothing was changed."
-    }
-    _backup="$BACKUP_DIR/$(basename "$THEME_DIR").bak"
-    rm -rf "$_backup"
-    if ! mv "$THEME_DIR" "$_backup"; then
-        rm -rf "$TMP"
-        erro_sair "could not move the old theme aside. Nothing was changed."
-    fi
+    rm -rf "$THEME_DIR"
     if ! mv "$SRC" "$THEME_DIR"; then
-        mv "$_backup" "$THEME_DIR" 2>/dev/null || true
-        rm -rf "$TMP"
-        erro_sair "could not install the new theme. The old theme was put back."
+        # The move failed after the old theme was deleted: try to copy
+        # the new theme instead, so the device is not left without one.
+        if ! cp -r "$SRC" "$THEME_DIR"; then
+            rm -rf "$TMP"
+            erro_sair "could not install the new theme (the old theme was already deleted). Download the theme from GitHub and install it by hand."
+        fi
     fi
     rm -rf "$TMP"
-    echo "Installed version $NOVA_VERSAO in $THEME_DIR (old theme kept as $_backup)."
+    echo "Installed version $NOVA_VERSAO in $THEME_DIR (no backup kept: the theme can always be downloaded again from GitHub)."
     printf '%s\n%s\n' "$NOVA_VERSAO" "$THEME_DIR/Update.Tabs.Theme.sh" > "$_UPDATE_FILE" 2>/dev/null || true
     resumo_final 0 "Tabs theme updated to $NOVA_VERSAO!
 
 Please restart EmulationStation from its menu
 so the new theme loads.
 
-The old theme was kept as:
-$_backup"
+No backup was kept on the device: the theme
+can always be downloaded again from GitHub."
     exit 0
 }
 
@@ -677,8 +735,8 @@ fi
 printf '%s\n' "$_RESUMO" >> "$LOG" 2>/dev/null || true
 mostrar_resumo "$_RESUMO"
 
-# After the result screen, update this port itself when the theme was
-# updated (see self_update_port). This port stays in Ports: run it
+# After the result screen, update this tool itself when the theme was
+# updated (see self_update_port). This tool lives in Tools: run it
 # again any time a new version comes out.
 self_update_port
 rm -f "$_STATUS_FILE" "$_SUMMARY_FILE" "$_UPDATE_FILE"

@@ -2,7 +2,7 @@
 
 <!--
 theme name:     Tabs
-version:        1.0.2
+version:        1.0.3
 author:         NunoWired
 based on:       Retrofix Mini, by 20goto10 (CC BY-NC-SA 4.0)
 System      	Batocera, Knulli 5.41+
@@ -764,6 +764,11 @@ Structure:
 	     The system tab sits on the left (0 to 0.06) and the folder body, in the same
 	     color, goes from 0.06 to 1.0 (pasta-aberta.svg). Everything else is centered
 	     on the body: x = 0.53.
+	     With the system tab hidden (gamesSystemTab:off) the folder and the grid
+	     stretch to the full width (0 to 1.0) and everything is centered on the
+	     screen (x = 0.5); the covers keep the same size as with the tab shown
+	     (the gridtile padding grows to take up the freed width), so nothing
+	     is left in a black void and no cover grows off screen.
 	     Game carousel: 3 games on screen, the selected one in the middle, large; the
 	     previous and next ones on the sides, smaller and darkened. -->
 
@@ -786,6 +791,11 @@ Structure:
 			<pos>0.075 0.018</pos>
 			<pos ifSubset="aspect-ratio:4-3">0.10 0.018</pos>
 			<pos ifSubset="aspect-ratio:1-1">0.135 0.018</pos>
+			<!-- Tab hidden: shift left by the tab width so the row stays
+			     at the same place inside the (now full width) folder. -->
+			<pos ifSubset="gamesSystemTab:off">0.015 0.018</pos>
+			<pos ifSubset="gamesSystemTab:off, aspect-ratio:4-3">0.02 0.018</pos>
+			<pos ifSubset="gamesSystemTab:off, aspect-ratio:1-1">0.028 0.018</pos>
 			<origin>0 0</origin>
 			<size>0.0516 0.0917</size>
 			<size ifSubset="aspect-ratio:4-3">0.0688 0.0917</size>
@@ -799,6 +809,10 @@ Structure:
 			<pos>0.075 0.018</pos>
 			<pos ifSubset="aspect-ratio:4-3">0.10 0.018</pos>
 			<pos ifSubset="aspect-ratio:1-1">0.135 0.018</pos>
+			<!-- Tab hidden: shift left by the tab width (see usuario-padrao). -->
+			<pos ifSubset="gamesSystemTab:off">0.015 0.018</pos>
+			<pos ifSubset="gamesSystemTab:off, aspect-ratio:4-3">0.02 0.018</pos>
+			<pos ifSubset="gamesSystemTab:off, aspect-ratio:1-1">0.028 0.018</pos>
 			<origin>0 0</origin>
 			<size>0.0516 0.0917</size>
 			<size ifSubset="aspect-ratio:4-3">0.0688 0.0917</size>
@@ -813,6 +827,10 @@ Structure:
 			<pos>0.137 0.0417</pos>
 			<pos ifSubset="aspect-ratio:4-3">0.18 0.0417</pos>
 			<pos ifSubset="aspect-ratio:1-1">0.24 0.0417</pos>
+			<!-- Tab hidden: shift left by the tab width (see usuario-padrao). -->
+			<pos ifSubset="gamesSystemTab:off">0.077 0.0417</pos>
+			<pos ifSubset="gamesSystemTab:off, aspect-ratio:4-3">0.10 0.0417</pos>
+			<pos ifSubset="gamesSystemTab:off, aspect-ratio:1-1">0.133 0.0417</pos>
 			<origin>0 0</origin>
 			<size>0.4 0.045</size>
 			<alignment>left</alignment>
@@ -856,10 +874,13 @@ Structure:
 			<pos>0.06 0</pos>
 			<pos ifSubset="aspect-ratio:4-3">0.0802 0</pos>
 			<pos ifSubset="aspect-ratio:1-1">0.1069 0</pos>
+			<!-- Tab hidden: the folder fills the whole screen (no black void). -->
+			<pos ifSubset="gamesSystemTab:off">0 0</pos>
 			<origin>0 0</origin>
 			<size>0.94 1.0</size>
 			<size ifSubset="aspect-ratio:4-3">0.9198 1.0</size>
 			<size ifSubset="aspect-ratio:1-1">0.8931 1.0</size>
+			<size ifSubset="gamesSystemTab:off">1 1.0</size>
 			<zIndex>2</zIndex>
 		</image>
 
@@ -870,7 +891,7 @@ Structure:
 			<path>./_inc/images/estrela.svg</path>
 			<pos>0 0</pos>
 			<origin>0.5 0.5</origin>
-			<maxSize>0.17 0.17</maxSize>
+			<maxSize>0.15 0.15</maxSize>
 			<linearSmooth>true</linearSmooth>
 			<color>4a4a4a00</color>
 			<visible>false</visible>
@@ -879,7 +900,7 @@ Structure:
 			<path>./_inc/images/estrela.svg</path>
 			<pos>0 0</pos>
 			<origin>0.5 0.5</origin>
-			<maxSize>0.17 0.17</maxSize>
+			<maxSize>0.15 0.15</maxSize>
 			<linearSmooth>true</linearSmooth>
 			<color>ffffffff</color>
 			<visible>true</visible>
@@ -894,7 +915,7 @@ Structure:
 			<path>./_inc/images/selo-branco.svg</path>
 			<pos>1 0</pos>
 			<origin>0.5 0.5</origin>
-			<maxSize>0.17 0.17</maxSize>
+			<maxSize>0.15 0.15</maxSize>
 			<linearSmooth>true</linearSmooth>
 			<color>4a4a4a00</color>
 			<visible>false</visible>
@@ -903,7 +924,7 @@ Structure:
 			<path>./_inc/images/selo-branco.svg</path>
 			<pos>1 0</pos>
 			<origin>0.5 0.5</origin>
-			<maxSize>0.17 0.17</maxSize>
+			<maxSize>0.15 0.15</maxSize>
 			<linearSmooth>true</linearSmooth>
 			<color>ffffffff</color>
 			<visible>true</visible>
@@ -916,16 +937,21 @@ Structure:
 			<pos>0.06 0</pos>
 			<pos ifSubset="aspect-ratio:4-3">0.0802 0</pos>
 			<pos ifSubset="aspect-ratio:1-1">0.1069 0</pos>
+			<!-- Tab hidden: the grid fills the whole screen (no black void). -->
+			<pos ifSubset="gamesSystemTab:off">0 0</pos>
 			<size>0.94 0.85</size>
 			<size ifSubset="aspect-ratio:4-3">0.9198 0.82</size>
 			<size ifSubset="aspect-ratio:1-1">0.8931 0.81</size>
+			<size ifSubset="gamesSystemTab:off">1 0.85</size>
+			<size ifSubset="gamesSystemTab:off, aspect-ratio:4-3">1 0.82</size>
+			<size ifSubset="gamesSystemTab:off, aspect-ratio:1-1">1 0.81</size>
 			<padding>0 0.10 0 0</padding>
 			<margin>0 0</margin>
 			<!-- Grid columns option: odd numbers only (1, 3 or 5), so the
 			     selected game stays in the middle. Base is 3, as before. -->
 			<autoLayout>3 1</autoLayout>
 			<autoLayout ifSubset="gridColumns:1">1 1</autoLayout>
-			<autoLayoutSelectedZoom>1.45</autoLayoutSelectedZoom>
+			<autoLayoutSelectedZoom>1.38</autoLayoutSelectedZoom>
 			<centerSelection>true</centerSelection>
 			<scrollLoop>true</scrollLoop>
 			<scrollDirection>horizontal</scrollDirection>
@@ -950,10 +976,19 @@ Structure:
 		<gridtile name="default">
 			<!-- In pixels: Knulli's EmulationStation does not scale fractions here
 			     (they end up as almost no margin and the covers grow off screen).
-			     4:3 and 1:1 values are for 640 x 480 and 720 x 720 screens. -->
-			<padding>60 95</padding>
-			<padding ifSubset="aspect-ratio:4-3">29 60</padding>
-			<padding ifSubset="aspect-ratio:1-1">32 94</padding>
+			     4:3 and 1:1 values are for 640 x 480 and 720 x 720 screens.
+			     With the system tab hidden the grid is wider, so the horizontal
+			     padding grows by the tab width (half per side, per column) and
+			     the covers keep the same size as with the tab shown. -->
+			<padding>70 112</padding>
+			<padding ifSubset="aspect-ratio:4-3">35 75</padding>
+			<padding ifSubset="aspect-ratio:1-1">39 112</padding>
+			<padding ifSubset="gamesSystemTab:off">83 112</padding>
+			<padding ifSubset="gamesSystemTab:off, aspect-ratio:4-3">44 75</padding>
+			<padding ifSubset="gamesSystemTab:off, aspect-ratio:1-1">52 112</padding>
+			<padding ifSubset="gamesSystemTab:off, gridColumns:1">108 112</padding>
+			<padding ifSubset="gamesSystemTab:off, gridColumns:1, aspect-ratio:4-3">61 75</padding>
+			<padding ifSubset="gamesSystemTab:off, gridColumns:1, aspect-ratio:1-1">78 112</padding>
 			<imageSizeMode>maxSize</imageSizeMode>
 			<backgroundColor>00000000</backgroundColor>
 			<backgroundCornerSize>0 0</backgroundCornerSize>
@@ -964,10 +999,19 @@ Structure:
 		<gridtile name="selected">
 			<!-- In pixels: Knulli's EmulationStation does not scale fractions here
 			     (they end up as almost no margin and the covers grow off screen).
-			     4:3 and 1:1 values are for 640 x 480 and 720 x 720 screens. -->
-			<padding>60 95</padding>
-			<padding ifSubset="aspect-ratio:4-3">29 60</padding>
-			<padding ifSubset="aspect-ratio:1-1">32 94</padding>
+			     4:3 and 1:1 values are for 640 x 480 and 720 x 720 screens.
+			     With the system tab hidden the grid is wider, so the horizontal
+			     padding grows by the tab width (half per side, per column) and
+			     the covers keep the same size as with the tab shown. -->
+			<padding>70 112</padding>
+			<padding ifSubset="aspect-ratio:4-3">35 75</padding>
+			<padding ifSubset="aspect-ratio:1-1">39 112</padding>
+			<padding ifSubset="gamesSystemTab:off">83 112</padding>
+			<padding ifSubset="gamesSystemTab:off, aspect-ratio:4-3">44 75</padding>
+			<padding ifSubset="gamesSystemTab:off, aspect-ratio:1-1">52 112</padding>
+			<padding ifSubset="gamesSystemTab:off, gridColumns:1">108 112</padding>
+			<padding ifSubset="gamesSystemTab:off, gridColumns:1, aspect-ratio:4-3">61 75</padding>
+			<padding ifSubset="gamesSystemTab:off, gridColumns:1, aspect-ratio:1-1">78 112</padding>
 			<imageSizeMode>maxSize</imageSizeMode>
 			<backgroundColor>00000000</backgroundColor>
 			<backgroundCornerSize>0 0</backgroundCornerSize>
@@ -983,6 +1027,8 @@ Structure:
 			<pos>0.53 0.90</pos>
 			<pos ifSubset="aspect-ratio:4-3">0.54 0.90</pos>
 			<pos ifSubset="aspect-ratio:1-1">0.553 0.90</pos>
+			<!-- Tab hidden: centered on the full screen. -->
+			<pos ifSubset="gamesSystemTab:off">0.5 0.90</pos>
 			<size>0.85 0.08</size>
 			<!-- Long names scroll sideways instead of being cut -->
 			<autoScroll>horizontal</autoScroll>
@@ -1008,6 +1054,8 @@ Structure:
 			<pos>0.53 0.97</pos>
 			<pos ifSubset="aspect-ratio:4-3">0.54 0.97</pos>
 			<pos ifSubset="aspect-ratio:1-1">0.553 0.97</pos>
+			<!-- Tab hidden: centered on the full screen. -->
+			<pos ifSubset="gamesSystemTab:off">0.5 0.97</pos>
 			<size>0.85 0.05</size>
 			<autoScroll>horizontal</autoScroll>
 			<autoScrollDelay>1500</autoScrollDelay>
@@ -1064,6 +1112,8 @@ Structure:
 			<pos>0.53 0.5</pos>
 			<pos ifSubset="aspect-ratio:4-3">0.54 0.5</pos>
 			<pos ifSubset="aspect-ratio:1-1">0.553 0.5</pos>
+			<!-- Tab hidden: centered on the full screen. -->
+			<pos ifSubset="gamesSystemTab:off">0.5 0.5</pos>
 			<maxSize>0.78 0.78</maxSize>
 			<roundCorners>0.015</roundCorners>
 			<showSnapshotNoVideo>false</showSnapshotNoVideo>
