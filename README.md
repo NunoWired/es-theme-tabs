@@ -6,6 +6,8 @@ Tabs - A folder-style theme for Batocera and Knulli handhelds
 =============================================================
 ![Version](https://img.shields.io/github/v/release/NunoWired/es-theme-tabs)
 ![Platform](https://img.shields.io/badge/platform-Batocera%20%7C%20Knulli-orange)
+![Downloads](https://img.shields.io/github/downloads/NunoWired/es-theme-tabs/total)
+![Last commit](https://img.shields.io/github/last-commit/NunoWired/es-theme-tabs)
 
 Version 1.0.20
 
