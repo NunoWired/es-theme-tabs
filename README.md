@@ -1,5 +1,13 @@
+<p align="center">
+  <img src="tools/images/Update-Tabs-Theme-thumb-quadrado.png" width="360" alt="Tabs Theme square cover">
+</p>
+
 Tabs - A folder-style theme for Batocera and Knulli handhelds
 =============================================================
+![Version](https://img.shields.io/github/v/release/NunoWired/es-theme-tabs)
+![Platform](https://img.shields.io/badge/platform-Batocera%20%7C%20Knulli-orange)
+![Last commit](https://img.shields.io/github/last-commit/NunoWired/es-theme-tabs)
+
 Version 1.0.20
 
 Theme by NunoWired.
