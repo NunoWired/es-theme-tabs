@@ -17,11 +17,22 @@ one on the home screen and its folder opens to show your games, with covers,
 a short info line, and RetroAchievements and favorite badges. Launch a game
 and its cover appears on the system's folder.
 
-<!-- Screenshots: put device captures in screenshots/ and uncomment.
-| Home screen | Games screen | Launching a game |
-| --- | --- | --- |
-| ![Home screen](screenshots/home.png) | ![Games screen](screenshots/games.png) | ![Launching a game](screenshots/launch.png) |
--->
+Screenshots
+-----------
+
+Real captures from a Trimui Smart Pro (1280 x 720).
+
+![Super Nintendo grid](screenshots/01-grid-super-nintendo.png)
+*Super Nintendo grid — Super Mario RPG selected, RetroAchievements badge on the cover.*
+
+![Mega Drive home, tabs on the right](screenshots/02-home-megadrive-right-tabs.png)
+*Mega Drive home screen with the tabs on the right.*
+
+![All Games collection](screenshots/03-collection-all-games.png)
+*All Games collection — 518 games.*
+
+![Sonic video playing](screenshots/05-video-sonic.png)
+*Sonic the Hedgehog video playing in the grid.*
 
 Made for handheld screens. Tested on a Trimui Smart Pro (16:9, 1280 x 720),
 with layouts for 4:3 (640 x 480) and square 1:1 (720 x 720) screens, picked
