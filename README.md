@@ -1,6 +1,6 @@
 Tabs - A folder-style theme for Batocera and Knulli handhelds
 =============================================================
-Version 1.0.19
+Version 1.0.20
 
 Theme by NunoWired.
 
@@ -304,6 +304,11 @@ To install or update the theme on the device, use the **Update Tabs Theme** tool
    because the older tool, in Ports, could not update itself or move itself
    to Tools; on its first run from Tools it removes the old Ports entry
    and the old Ports copy by itself.)
+
+   On every run the tool also makes sure its own entry in
+   `roms/tools/gamelist.xml` shows as "Update Tabs Theme", with its cover
+   and logo: it fixes the name when EmulationStation created the entry
+   from the file name, and installs the images from the theme.
 
 If an update fails, the tool says so on screen and in the log
 (`/userdata/system/tema-tabs-update.log`) — it never reports success

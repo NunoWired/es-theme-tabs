@@ -99,6 +99,12 @@
 #   - on its first run it also adds itself to the gamelist of the
 #     system it runs in (roms/tools/gamelist.xml when run from
 #     Tools), with a backup, so it shows up as "Update Tabs Theme"
+#   - on every run it also fixes its own gamelist entry when it is
+#     already there: the name back to "Update Tabs Theme" (an entry
+#     created by EmulationStation itself from the file name shows up
+#     as "Update.Tabs.Theme") and the cover and logo, installed from
+#     the theme's tools/images/ — with a backup, and without
+#     duplicating the entry or touching anything else in it
 #   - logs everything to /userdata/system/tema-tabs-update.log
 # After an update or an install, it restarts EmulationStation by
 # itself, a few seconds after the result screen — so the new theme
@@ -568,6 +574,9 @@ game_block() {
 		<path>./Update.Tabs.Theme.sh</path>
 		<name>Update Tabs Theme</name>
 		<desc>Installs or updates the Tabs theme and CoverSwap (in Tools) to the latest releases on GitHub. EmulationStation restarts by itself after installing or updating, so the new theme loads and CoverSwap shows up in Tools.</desc>
+		<image>./images/Update-Tabs-Theme-thumb.png</image>
+		<thumbnail>./images/Update-Tabs-Theme-thumb.png</thumbnail>
+		<marquee>./images/Update-Tabs-Theme-marquee.png</marquee>
 		<developer>NunoWired</developer>
 		<genre>Tool</genre>
 		<players>1</players>
@@ -576,13 +585,110 @@ XMLEOF
 }
 
 
+# Fix the <game> entry for a tool that is already in a gamelist ($1):
+# its <name> must be the display name ($4) and its image tags must be
+# the ones in the canonical <game> block (printed by the function in
+# $3) — an entry created by EmulationStation itself from the file
+# name shows up as "Update.Tabs.Theme" (with dots), and an entry from
+# before the tool had a cover has no image tags at all. The entry is
+# never duplicated and nothing else in it is touched; the gamelist is
+# only rewritten (with a backup first) when something actually
+# changed. Best-effort: a warning, and the gamelist is left as it
+# was, when the fix cannot be applied. Sets _GAMELIST_CORRIGIDO=1
+# when the entry was changed, so the caller knows EmulationStation
+# must restart to show it.
+corrigir_entrada_gamelist() {
+    _gl_fix="$1"
+    _marcador_fix="$2"
+    _bloco_fn_fix="$3"
+    _nome_fix="$4"
+    _bloco_fix=$(mktemp "$TMPDIR_ROOT/tabs-bloco.XXXXXX" 2>/dev/null || echo "$TMPDIR_ROOT/tabs-bloco.$$")
+    if ! "$_bloco_fn_fix" > "$_bloco_fix" 2>/dev/null; then
+        echo "WARNING: could not read the gamelist entry for $_nome_fix; $_gl_fix left unchanged."
+        rm -f "$_bloco_fix"
+        return 0
+    fi
+    # Canonical tag texts (without indentation: the fix keeps the
+    # indentation the entry already has, so a correct entry is left
+    # byte for byte alone).
+    _nome_tag=$(sed -n 's/^[[:space:]]*\(<name>[^<]*<\/name>\).*/\1/p' "$_bloco_fix" | head -n 1)
+    _img_tag=$(sed -n 's/^[[:space:]]*\(<image>[^<]*<\/image>\).*/\1/p' "$_bloco_fix" | head -n 1)
+    _thumb_tag=$(sed -n 's/^[[:space:]]*\(<thumbnail>[^<]*<\/thumbnail>\).*/\1/p' "$_bloco_fix" | head -n 1)
+    _marq_tag=$(sed -n 's/^[[:space:]]*\(<marquee>[^<]*<\/marquee>\).*/\1/p' "$_bloco_fix" | head -n 1)
+    rm -f "$_bloco_fix"
+    [ -n "$_nome_tag" ] || {
+        echo "WARNING: the gamelist entry for $_nome_fix has no <name>; $_gl_fix left unchanged."
+        return 0
+    }
+    _novo_fix=$(mktemp "$TMPDIR_ROOT/tabs-gamelist-fix.XXXXXX" 2>/dev/null || echo "$TMPDIR_ROOT/tabs-gamelist-fix.$$")
+    if ! awk -v marcador="$_marcador_fix" -v nome="$_nome_tag" -v img="$_img_tag" -v thumb="$_thumb_tag" -v marquee="$_marq_tag" '
+        function ident(s) { match(s, /^[[:space:]]*/); return substr(s, 1, RLENGTH) }
+        /^[[:space:]]*<game>[[:space:]]*$/ { em_jogo=1; n=0; alvo=0; tem_nome=0; tem_img=0; tem_thumb=0; tem_marq=0 }
+        em_jogo {
+            buf[++n]=$0
+            if (index($0, "<path>" marcador "</path>") > 0) alvo=1
+            if (index($0, "<name>") > 0) tem_nome=1
+            if (index($0, "<image>") > 0) tem_img=1
+            if (index($0, "<thumbnail>") > 0) tem_thumb=1
+            if (index($0, "<marquee>") > 0) tem_marq=1
+            if ($0 ~ /^[[:space:]]*<\/game>[[:space:]]*$/) {
+                for (i=1; i<=n; i++) {
+                    linha=buf[i]
+                    if (alvo) {
+                        if (index(linha, "<name>") > 0) linha=ident(linha) nome
+                        else if (img != "" && index(linha, "<image>") > 0) linha=ident(linha) img
+                        else if (thumb != "" && index(linha, "<thumbnail>") > 0) linha=ident(linha) thumb
+                        else if (marquee != "" && index(linha, "<marquee>") > 0) linha=ident(linha) marquee
+                    }
+                    print linha
+                    if (alvo && (index(buf[i], "<name>") > 0 || (!tem_nome && index(buf[i], "<path>") > 0))) {
+                        ind=ident(buf[i])
+                        if (!tem_nome && index(buf[i], "<path>") > 0) print ind nome
+                        if (img != "" && !tem_img) print ind img
+                        if (thumb != "" && !tem_thumb) print ind thumb
+                        if (marquee != "" && !tem_marq) print ind marquee
+                    }
+                }
+                em_jogo=0
+            }
+            next
+        }
+        { print }
+        END { if (em_jogo) { for (i=1; i<=n; i++) print buf[i] } }
+    ' "$_gl_fix" > "$_novo_fix"; then
+        echo "WARNING: could not check the entry for $_nome_fix in $_gl_fix; the gamelist was left unchanged."
+        rm -f "$_novo_fix"
+        return 0
+    fi
+    if cmp -s "$_novo_fix" "$_gl_fix"; then
+        echo "$_nome_fix entry in $_gl_fix is already correct."
+        rm -f "$_novo_fix"
+        return 0
+    fi
+    if ! cp "$_gl_fix" "$_gl_fix.bak"; then
+        echo "WARNING: could not back up $_gl_fix; the entry was left unchanged."
+        rm -f "$_novo_fix"
+        return 0
+    fi
+    if mv "$_novo_fix" "$_gl_fix"; then
+        echo "Fixed the $_nome_fix entry in $_gl_fix (backup: gamelist.xml.bak)."
+        _GAMELIST_CORRIGIDO=1
+    else
+        echo "WARNING: could not write the fixed entry to $_gl_fix; the gamelist was left unchanged."
+        rm -f "$_novo_fix"
+    fi
+}
+
+
 # Merge a <game> block (printed by the function named in $1) into a
 # gamelist ($2): copy a fresh gamelist when there is none, merge the
 # block when there is one (with a backup, and never duplicating the
 # entry whose <path> is $3). $4 is the display name for the log. If
-# the entry is already there, or the merge fails, the gamelist is
-# left as it was (apart from its backup). Best-effort: warnings only
-# — the caller checks afterwards whether the entry is really there.
+# the entry is already there, its name and image tags are fixed when
+# they differ from the block (see corrigir_entrada_gamelist); if the
+# merge fails, the gamelist is left as it was (apart from its
+# backup). Best-effort: warnings only — the caller checks afterwards
+# whether the entry is really there.
 merge_game_block() {
     _bloco_fn="$1"
     _gl="$2"
@@ -597,7 +703,8 @@ merge_game_block() {
         return 0
     fi
     if grep -q "<path>$_marcador</path>" "$_gl"; then
-        echo "$_nome is already in $_gl — nothing to merge."
+        echo "$_nome is already in $_gl — checking its name and images."
+        corrigir_entrada_gamelist "$_gl" "$_marcador" "$_bloco_fn" "$_nome"
         return 0
     fi
     if ! cp "$_gl" "$_gl.bak"; then
@@ -632,10 +739,47 @@ merge_game_block() {
 # (roms/tools/gamelist.xml when run from Tools) on the first run
 # (never replacing the whole file): copy a fresh gamelist when there
 # is none, merge the <game> block when there is one (with a backup).
-# If the entry is already there, or the merge fails, the gamelist is
-# left as it was (apart from its backup).
+# If the entry is already there, its name and image tags are fixed
+# when they differ from the block (see merge_game_block).
 merge_gamelist() {
     merge_game_block game_block "$SELF_DIR/gamelist.xml" './Update.Tabs.Theme.sh' 'Update Tabs Theme'
+}
+
+
+# Install this tool's cover and logo in the system it runs in
+# (roms/tools/images/ when run from Tools). The images ship inside
+# the installed theme (tools/images/), so they are there after the
+# theme step installed the new theme, or when the installed theme is
+# already the latest one. The square cover is installed too, for
+# later use, even though the gamelist entry points at the
+# rectangular one. When the installed theme does not have the images
+# yet (an older theme version), the old ones are kept. Best-effort:
+# warnings only — the update never fails because of the images.
+# Sets _IMAGENS_PORT=1 when at least one image was installed, so the
+# caller knows EmulationStation must restart to show them.
+instalar_imagens_port() {
+    [ -n "$THEME_DIR" ] || {
+        echo "WARNING: no theme folder known; the tool cover and logo were not installed."
+        return 0
+    }
+    _origem_img="$THEME_DIR/tools/images"
+    _destino_img="$SELF_DIR/images"
+    mkdir -p "$_destino_img" 2>/dev/null || {
+        echo "WARNING: could not create $_destino_img; the tool cover and logo were not installed."
+        return 0
+    }
+    for _img in Update-Tabs-Theme-thumb.png Update-Tabs-Theme-thumb-quadrado.png Update-Tabs-Theme-marquee.png; do
+        if [ -f "$_origem_img/$_img" ]; then
+            if cp "$_origem_img/$_img" "$_destino_img/$_img" 2>/dev/null; then
+                echo "Installed $_img in $_destino_img."
+                _IMAGENS_PORT=1
+            else
+                echo "WARNING: could not install $_img in $_destino_img."
+            fi
+        else
+            echo "WARNING: $_img is not in the installed theme; the old one was kept."
+        fi
+    done
 }
 
 
@@ -1163,6 +1307,15 @@ passo_tema() {
     _cmp=$(ver_cmp "$NOVA_VERSAO" "$INSTALLED")
     if [ "$_cmp" -le 0 ]; then
         echo "Tabs theme is already on the latest version ($INSTALLED)."
+        # The entry fix in step 5 and the images below may still be
+        # new: the theme was already latest, but this tool's own entry
+        # and images only change when this code runs (the run that
+        # installed the new theme used the old tool, which did not
+        # have them yet).
+        instalar_imagens_port
+        if [ "$_GAMELIST_CORRIGIDO" = 1 ] || [ "$_IMAGENS_PORT" = 1 ]; then
+            printf '1' > "$_TEMA_MUDOU_FILE" 2>/dev/null || true
+        fi
         printf '%s' "already on the latest version ($INSTALLED)" > "$_TEMA_SUMMARY_FILE" 2>/dev/null
         exit 0
     fi
@@ -1296,6 +1449,8 @@ passo_tema() {
             echo "NOTE: the old theme is still in $STAGING; it will be moved aside on the next run."
         fi
     fi
+    # Install this tool's cover and logo from the new theme.
+    instalar_imagens_port
     echo "Installed version $NOVA_VERSAO in $THEME_DIR (no backup kept: the theme can always be downloaded again from GitHub)."
     printf '%s\n%s\n' "$NOVA_VERSAO" "$THEME_DIR/Update.Tabs.Theme.sh" > "$_UPDATE_FILE" 2>/dev/null || true
     # Something changed: EmulationStation must restart (see main).
