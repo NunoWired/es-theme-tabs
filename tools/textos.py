@@ -261,6 +261,10 @@ ABAS = {
                          'Durchgespielt', 'Completati', 'クリア済み', '클리어 완료', '已通关'],
     'auto/Masterizados': ['Mastered', 'Maîtrisés', 'Dominados', 'Masterizados',
                           'Gemeistert', 'Padroneggiati', 'マスター済み', '마스터 완료', '全成就'],
+    # Native Emulators system (standalone emulators such as PPSSPP and
+    # ScummVM): translated tab and logo names, like the Tools system.
+    'systems/emulators': ['Emulators', 'Émulateurs', 'Emuladores', 'Emuladores',
+                          'Emulatoren', 'Emulatori', 'エミュレータ', '에뮬레이터', '模拟器'],
 }
 
 
