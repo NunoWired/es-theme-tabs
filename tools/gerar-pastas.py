@@ -18,7 +18,9 @@ systems that are not in the table, and _inc/assets/logo-tabs.svg.
 Collections (tools/textos.py, ABAS): aba-<lang>.svg with the translated name, and
 logo-branco-<lang>.svg (star + "Favorites") for auto-favorites, (trophy +
 "RetroAchievements") for auto-retroachievements, (wrench + "Ferramentas") for
-auto/Ferramentas; logo-branco.svg is the English one. The native Tools system
+auto/Ferramentas and (chip + "Emulators") for the native Emulators system
+(systems/emulators, deep violet #512a84); logo-branco.svg is the English one.
+The native Tools system
 (systems/tools) gets the same teal and translated wrench art as the Ferramentas
 collection, so it does not keep the default grey folder.
 Japanese, Korean and Chinese use Noto Sans JP/KR/SC Bold (OFL license), only to
@@ -65,7 +67,9 @@ SISTEMAS = {
     'systems/psx':          ('PlayStation',          '#5f6b7a', BRANCO),
     'systems/psp':          ('PSP',                  '#222831', BRANCO),
     'auto/auto-allgames':   ('Todos os Jogos',       '#455a64', BRANCO),
-    'auto/auto-favorites':  ('Favoritos',            '#b8901e', BRANCO),
+    # Dark text on the golden folder, like Pokémon Mini and Masterizados:
+    # white was hard to read on #b8901e.
+    'auto/auto-favorites':  ('Favoritos',            '#b8901e', ESCURO),
     'auto/auto-retroachievements': ('Conquistas Retrô', '#1d3f73', BRANCO),
     # Fixed collection for the tools (Ports / PortMaster games and similar):
     # a custom collection the user creates in EmulationStation with this name
@@ -77,7 +81,9 @@ SISTEMAS = {
     # Colors chosen for this version, distinct from every faixa already in
     # the theme. See tools/textos.py ABAS for the translated names.
     'auto/Finalizados':     ('Finalizados',          '#009e60', BRANCO),
-    'auto/Masterizados':    ('Masterizados',         '#e8a90c', BRANCO),
+    # Dark text on the golden folder, like Pokémon Mini: white was hard
+    # to read on #e8a90c.
+    'auto/Masterizados':    ('Masterizados',         '#e8a90c', ESCURO),
     # New genre collections (1.0.17): colors chosen for this version, distinct
     # from every faixa already in the theme. The ES genre key is the folder
     # name (auto-<key>); see tools/textos.py ABAS for the translated names.
@@ -174,6 +180,11 @@ for i, p in enumerate(q for q in outros if q not in SISTEMAS):
 # while the collection is teal. Overridden here, after the enumeration, so
 # no other folder's generated color changes.
 TODOS['systems/tools'] = ('Tools', '#00796b', BRANCO)
+
+# Native Emulators system: its own deep violet (#512a84), instead of a
+# generated color. Overridden here, after the enumeration, so no other
+# folder's generated color changes.
+TODOS['systems/emulators'] = ('Emulators', '#512a84', BRANCO)
 
 for pasta_sis, (nome, cor, cor_texto) in TODOS.items():
     base = os.path.join(RAIZ, pasta_sis, '_inc')
@@ -311,17 +322,24 @@ CHAVE = ('<g transform="translate(6 6) scale(1.17)"><path d="M22.7 19l-9.1-9.1c.
          '6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z" '
          'fill="#ffffff"/></g>')
 
-def logo_icone(nome, f, icone=None, comentario='Favorites collection'):
-    """Icon (star by default) + name, white, in italics."""
+# Chip (Material Design "memory" icon, Apache 2.0), 24 x 24, for Emulators
+CHIP = ('<g transform="translate(6 6) scale(1.17)"><path d="M15 9H9v6h6V9zm-2 4h-2v-2h2v2zm8-2V9h-2V7c0-1.1-.9-2-2-2h-2V3h-2v2h-2V3H9v2H7c-1.1 0-2 .9-2 2v2H3v2h2v2H3v2h2v2c0 1.1.9 2 2 2h2v2h2v-2h2v2h2v-2h2c1.1 0 2-.9 2-2v-2h2v-2h-2v-2h2zm-4 6H7V7h10v10z" '
+        'fill="#ffffff"/></g>')
+
+def logo_icone(nome, f, icone=None, comentario='Favorites collection', cor='#ffffff'):
+    """Icon (star by default) + name, in italics, in the given color
+    (white, except Favorites: dark, to read on its golden folder)."""
     tamanho = 22
     larg = 40 + f.largura(nome, tamanho) + 8
     d = f.contorno(nome, tamanho, 0, 0)
+    icone = icone or ESTRELA.replace('#ffffff', cor)
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {larg:.1f} 40">\n'
-            f'  <!-- {comentario} -->\n  {icone or ESTRELA}\n'
-            f'  <g transform="translate(40 27.5) skewX(-10)"><path d="{d}" fill="#ffffff"/></g>\n</svg>\n')
+            f'  <!-- {comentario} -->\n  {icone}\n'
+            f'  <g transform="translate(40 27.5) skewX(-10)"><path d="{d}" fill="{cor}"/></g>\n</svg>\n')
 
 def logo_favoritos(nome, f):
-    return logo_icone(nome, f)
+    # Dark star and name: white was hard to read on the golden folder.
+    return logo_icone(nome, f, cor=ESCURO)
 
 # RetroAchievements collection art (folder image): golden trophy in a badge,
 # like the RetroAchievements badge on the covers
@@ -352,11 +370,14 @@ for pasta_sis, nomes in ABAS.items():
             continue
         grava(os.path.join(base, f'aba-{codigo}.svg'), aba(nome, cor, cor_texto, f))
         grava(os.path.join(base, f'aba-direita-{codigo}.svg'), aba_direita(nome, cor, cor_texto, f))
-        if pasta_sis in ('auto/auto-favorites', 'auto/auto-retroachievements', 'auto/Ferramentas'):
+        if pasta_sis in ('auto/auto-favorites', 'auto/auto-retroachievements',
+                         'auto/Ferramentas', 'systems/emulators'):
             if pasta_sis == 'auto/auto-favorites':
                 logo = logo_favoritos(nome, f)
             elif pasta_sis == 'auto/auto-retroachievements':
                 logo = logo_icone(nome, f, TROFEU, 'RetroAchievements collection')
+            elif pasta_sis == 'systems/emulators':
+                logo = logo_icone(nome, f, CHIP, 'Emulators system')
             else:
                 logo = logo_icone(nome, f, CHAVE, 'Ferramentas collection')
             grava(os.path.join(base, f'logo-branco-{codigo}.svg'), logo)
