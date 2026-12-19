@@ -265,6 +265,10 @@ ABAS = {
     # ScummVM): translated tab and logo names, like the Tools system.
     'systems/emulators': ['Emulators', 'Émulateurs', 'Emuladores', 'Emuladores',
                           'Emulatoren', 'Emulatori', 'エミュレータ', '에뮬레이터', '模拟器'],
+    # Native Screenshots system (imageviewer): translated tab and logo
+    # names, like the Emulators system.
+    'systems/imageviewer': ['Screenshots', 'Captures', 'Capturas', 'Capturas de Tela',
+                            'Screenshots', 'Screenshot', 'スクリーンショット', '스크린샷', '截图'],
 }
 
 
