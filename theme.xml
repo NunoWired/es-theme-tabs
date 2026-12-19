@@ -2,7 +2,7 @@
 
 <!--
 theme name:     Tabs
-version:        1.0.20
+version:        1.0.22
 author:         NunoWired
 based on:       Retrofix Mini, by 20goto10 (CC BY-NC-SA 4.0)
 System      	Batocera, Knulli 5.41+
@@ -1706,7 +1706,8 @@ Structure:
 
 	<!-- ================= Per-system adjustments =================
 	     <folder>/<system>/system.xml (when the file does not exist, the include is
-	     ignored). Today only Pokemon Mini uses it: yellow folder, dark text. -->
+	     ignored). Pokemon Mini, Masterizados and Favorites use it: light
+	     folders, dark statistics texts. -->
 	<include>./systems/${system.theme}/system.xml</include>
 	<include>./auto/${system.theme}/system.xml</include>
 

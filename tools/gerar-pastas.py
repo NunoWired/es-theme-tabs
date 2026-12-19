@@ -18,8 +18,10 @@ systems that are not in the table, and _inc/assets/logo-tabs.svg.
 Collections (tools/textos.py, ABAS): aba-<lang>.svg with the translated name, and
 logo-branco-<lang>.svg (star + "Favorites") for auto-favorites, (trophy +
 "RetroAchievements") for auto-retroachievements, (wrench + "Ferramentas") for
-auto/Ferramentas and (chip + "Emulators") for the native Emulators system
-(systems/emulators, deep violet #512a84); logo-branco.svg is the English one.
+auto/Ferramentas, (chip + "Emulators") for the native Emulators system
+(systems/emulators, deep violet #512a84) and (picture + "Screenshots") for
+the native Screenshots system (systems/imageviewer, green #308847);
+logo-branco.svg is the English one.
 The native Tools system
 (systems/tools) gets the same teal and translated wrench art as the Ferramentas
 collection, so it does not keep the default grey folder.
@@ -186,6 +188,12 @@ TODOS['systems/tools'] = ('Tools', '#00796b', BRANCO)
 # folder's generated color changes.
 TODOS['systems/emulators'] = ('Emulators', '#512a84', BRANCO)
 
+# Native Screenshots system (imageviewer): its current green (#308847, the
+# color it already had) fixed as its own, instead of a generated color that
+# could shift if folders are added. Overridden here, after the enumeration,
+# so no other folder's generated color changes.
+TODOS['systems/imageviewer'] = ('Screenshots', '#308847', BRANCO)
+
 for pasta_sis, (nome, cor, cor_texto) in TODOS.items():
     base = os.path.join(RAIZ, pasta_sis, '_inc')
     grava(os.path.join(base, 'aba.svg'), aba(nome, cor, cor_texto))
@@ -326,6 +334,10 @@ CHAVE = ('<g transform="translate(6 6) scale(1.17)"><path d="M22.7 19l-9.1-9.1c.
 CHIP = ('<g transform="translate(6 6) scale(1.17)"><path d="M15 9H9v6h6V9zm-2 4h-2v-2h2v2zm8-2V9h-2V7c0-1.1-.9-2-2-2h-2V3h-2v2h-2V3H9v2H7c-1.1 0-2 .9-2 2v2H3v2h2v2H3v2h2v2c0 1.1.9 2 2 2h2v2h2v-2h2v2h2v-2h2c1.1 0 2-.9 2-2v-2h2v-2h-2v-2h2zm-4 6H7V7h10v10z" '
         'fill="#ffffff"/></g>')
 
+# Picture (Material Design "image" icon, Apache 2.0), 24 x 24, for Screenshots
+IMAGEM = ('<g transform="translate(6 6) scale(1.17)"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2z'
+          'M8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z" fill="#ffffff"/></g>')
+
 def logo_icone(nome, f, icone=None, comentario='Favorites collection', cor='#ffffff'):
     """Icon (star by default) + name, in italics, in the given color
     (white, except Favorites: dark, to read on its golden folder)."""
@@ -371,13 +383,16 @@ for pasta_sis, nomes in ABAS.items():
         grava(os.path.join(base, f'aba-{codigo}.svg'), aba(nome, cor, cor_texto, f))
         grava(os.path.join(base, f'aba-direita-{codigo}.svg'), aba_direita(nome, cor, cor_texto, f))
         if pasta_sis in ('auto/auto-favorites', 'auto/auto-retroachievements',
-                         'auto/Ferramentas', 'systems/emulators'):
+                         'auto/Ferramentas', 'systems/emulators',
+                         'systems/imageviewer'):
             if pasta_sis == 'auto/auto-favorites':
                 logo = logo_favoritos(nome, f)
             elif pasta_sis == 'auto/auto-retroachievements':
                 logo = logo_icone(nome, f, TROFEU, 'RetroAchievements collection')
             elif pasta_sis == 'systems/emulators':
                 logo = logo_icone(nome, f, CHIP, 'Emulators system')
+            elif pasta_sis == 'systems/imageviewer':
+                logo = logo_icone(nome, f, IMAGEM, 'Screenshots system')
             else:
                 logo = logo_icone(nome, f, CHAVE, 'Ferramentas collection')
             grava(os.path.join(base, f'logo-branco-{codigo}.svg'), logo)
