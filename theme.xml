@@ -1406,7 +1406,7 @@ Structure:
 		     relative to the drawn image (imageSizeMode maxSize), so the badge
 		     follows the corner of wide (SNES) or tall (Master System) covers. -->
 		<image name="gridtile.cheevos">
-			<path>./_inc/images/selo-branco.svg</path>
+			<path>./_inc/images/selo-dourado.svg</path>
 			<pos>1 0</pos>
 			<origin>0.5 0.5</origin>
 			<maxSize>0.15 0.15</maxSize>
@@ -1415,7 +1415,7 @@ Structure:
 			<visible>false</visible>
 		</image>
 		<image name="gridtile.cheevos:selected">
-			<path>./_inc/images/selo-branco.svg</path>
+			<path>./_inc/images/selo-dourado.svg</path>
 			<pos>1 0</pos>
 			<origin>0.5 0.5</origin>
 			<maxSize>0.15 0.15</maxSize>
